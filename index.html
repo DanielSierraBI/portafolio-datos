@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automatización de reportes y dashboards Power BI en Ecuador | Daniel Sierra</title>
+<meta name="description" content="Dashboards en Power BI, automatización de datos y mejora de procesos para empresas. Haz el autodiagnóstico gratis en 2 minutos. Guayaquil, Ecuador.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@110,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--petrol:#0f3d4c;--bg:#f3f6f5;--ink:#1d2428;--amber:#f2b705;--red:#b23a28;--line:#c9d5d3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.06rem/1.55 'Source Sans 3',system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:110%;line-height:1.1;margin:0 0 .6em}
+h1{font-size:clamp(2rem,7vw,3.6rem)}h2{font-size:clamp(1.5rem,4vw,2.2rem)}h3{font-size:1.15rem}
+.w{max-width:960px;margin:auto;padding-inline:20px}section{padding:52px 0}
+header{background:var(--petrol);color:#fff;padding:20px 0 52px}
+.brand{font-weight:600;margin-bottom:44px}
+.btn{display:inline-block;background:var(--amber);color:var(--ink);border:0;border-radius:4px;padding:13px 20px;font:600 1.05rem 'Source Sans 3',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.demo{margin-top:34px;background:#fff;color:var(--ink);border-radius:6px;padding:16px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:9px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 .98rem 'Source Sans 3',sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--petrol);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.bad{color:var(--red);font-weight:600}
+.bar{display:grid;grid-template-columns:70px 1fr 48px;gap:8px;align-items:center;margin:8px 0}
+.bar i{display:block;height:18px;background:var(--petrol)}.bar.low i{background:var(--red)}
+small{display:block;margin-top:10px;color:#52646a}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px}
+.cases div{border-top:4px solid var(--petrol);padding-top:14px}
+#diag{background:#fff;border-block:1px solid var(--line)}
+fieldset{border:0;padding:0;margin:0 0 26px}legend{font-weight:600;margin-bottom:8px}
+label{display:block;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:6px 0;cursor:pointer}
+label:has(:checked){border-color:var(--petrol);background:#e5efed}
+#res{margin-top:26px;border-left:6px solid var(--amber);padding:4px 18px}
+ol li{margin-bottom:10px}
+footer{background:var(--ink);color:#fff;padding:36px 0}footer a{color:#fff;margin-right:18px}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="brand">Daniel Sierra, datos y automatización</div>
+  <h1>¿Tu reporte diario todavía se arma a mano?</h1>
+  <p>Convierto hojas de Excel dispersas en indicadores que se actualizan solos, para que tu equipo decida con datos de hoy.</p>
+  <a class="btn" href="#diag">Hacer el autodiagnóstico gratis</a>
+  <div class="demo">
+    <div class="tabs"><button type="button" aria-pressed="true" data-v="antes">A mano</button><button type="button" aria-pressed="false" data-v="despues">Automatizado</button></div>
+    <div id="antes">
+      <table><tr><th>Línea</th><th>Meta</th><th>Real</th></tr><tr><td>Línea 1</td><td>1200</td><td>1150</td></tr><tr><td>linea 2</td><td>1000</td><td class="bad">#¡REF!</td></tr><tr><td>L-3</td><td>900</td><td class="bad">pendiente</td></tr></table>
+    </div>
+    <div id="despues" hidden>
+      <strong>Cumplimiento de meta por línea</strong>
+      <div class="bar"><span>Línea 1</span><span><i style="width:96%"></i></span><b>96%</b></div>
+      <div class="bar"><span>Línea 2</span><span><i style="width:91%"></i></span><b>91%</b></div>
+      <div class="bar low"><span>Línea 3</span><span><i style="width:74%"></i></span><b>74%</b></div>
+    </div>
+    <small>Ejemplo ilustrativo con datos ficticios.</small>
+  </div>
+</div></header>
+<main>
+<section class="w">
+  <h2>Problemas que resuelvo</h2>
+  <div class="cases">
+    <div><h3>Reportes que consumen la mañana</h3><p>Automatizo la carga y limpieza de datos con SQL, Python o Excel VBA.</p></div>
+    <div><h3>Cada área tiene una cifra distinta</h3><p>Defino los indicadores y una sola fuente de datos, con un dashboard en Power BI.</p></div>
+    <div><h3>Procesos que dependen de una persona</h3><p>Mapeo el proceso, ubico los cuellos de botella y propongo qué automatizar primero.</p></div>
+  </div>
+</section>
+<section id="diag"><div class="w">
+  <h2>Autodiagnóstico de reportes</h2>
+  <p>Seis preguntas. Tus respuestas no se guardan ni se envían, salvo que tú decidas mandarlas por WhatsApp.</p>
+  <form id="f"></form>
+  <div id="res" role="status" hidden></div>
+</div></section>
+<section class="w">
+  <h2>Cómo trabajamos</h2>
+  <ol>
+    <li><b>Conversación inicial.</b> Revisamos tu resultado y confirmamos el problema.</li>
+    <li><b>Diagnóstico 360.</b> Servicio pagado: mapa de tus procesos y plan en 3 fases.</li>
+    <li><b>Implementación.</b> Limpieza de datos, automatizaciones y dashboard.</li>
+  </ol>
+</section>
+</main>
+<footer><div class="w">
+  <p>Guayaquil, Ecuador</p>
+  <a href="https://wa.me/593961765439">WhatsApp</a><a href="mailto:disierra23@gmail.com">Correo</a><a href="https://linkedin.com/in/disierra23">LinkedIn</a>
+</div></footer>
+<script>
+const Q=[
+ ['¿A qué se dedica tu empresa?',['Producción o industria','Comercio o distribución','Servicios','Otro']],
+ ['¿Dónde están hoy los datos?',['Papel y mensajes','Varios archivos de Excel','Un sistema, pero se exporta a Excel','Sistema conectado a dashboards']],
+ ['¿Cada cuánto se arma el reporte principal?',['Todos los días','Cada semana','Cada mes']],
+ ['Horas por semana que tu equipo dedica a armar reportes',['Menos de 5','5 a 10','11 a 20','Más de 20']],
+ ['¿Qué te duele más?',['Se demora demasiado','Tiene errores','Las cifras no coinciden','No sirve para decidir']],
+ ['¿Cuándo quieres resolverlo?',['Este mes','En 3 meses','Solo estoy explorando']]
+];
+const f=document.getElementById('f'),res=document.getElementById('res');
+f.innerHTML=Q.map((q,i)=>`<fieldset><legend>${q[0]}</legend>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" required> ${o}</label>`).join('')}</fieldset>`).join('')+'<button class="btn">Ver mi resultado</button>';
+f.addEventListener('change',()=>res.hidden=true);
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const a=Q.map((q,i)=>+new FormData(f).get('q'+i));
+  const nivel=['Registro manual','Excel disperso','Datos en sistema, reporte manual','Reportes conectados'][a[1]];
+  const paso=['Define 3 indicadores y registra sus datos en un formato único.','Unifica columnas y nombres antes de automatizar la consolidación.','Conecta Power BI a la fuente y elimina la exportación manual.','Revisa qué indicadores se usan para decidir y automatiza alertas.'][a[1]];
+  const horas=['menos de 3','3 a 7','6 a 14','12 o más'][a[3]];
+  const msg='Hola Daniel, hice el autodiagnóstico:\n'+Q.map((q,i)=>`- ${q[0]}: ${q[1][a[i]]}`).join('\n');
+  res.innerHTML=`<h3>Tu punto de partida: ${nivel}</h3><p><b>Primer paso:</b> ${paso}</p><p><b>Tiempo que podrías recuperar:</b> ${horas} horas por semana.</p><small>Estimación orientativa: supone automatizar entre 60% y 70% del armado. Se confirma en el diagnóstico.</small><p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/593961765439?text=${encodeURIComponent(msg)}">Enviar mi resultado por WhatsApp</a></p>`;
+  res.hidden=false;res.scrollIntoView({block:'nearest'});
+});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  for(const id of ['antes','despues'])document.getElementById(id).hidden=id!==b.dataset.v;
+});
+</script>
+</body>
+</html>
