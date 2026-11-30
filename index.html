@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Automatización de reportes y dashboards Power BI en Ecuador | Daniel Sierra</title>
+<title>Ciframática | Dashboards, Power BI y automatización en Ecuador</title>
 <meta name="description" content="Dashboards en Power BI, automatización de datos y mejora de procesos para empresas. Haz el autodiagnóstico gratis en 2 minutos. Guayaquil, Ecuador.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@110,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -35,14 +35,35 @@ label:has(:checked){border-color:var(--petrol);background:#e5efed}
 #res{margin-top:26px;border-left:6px solid var(--amber);padding:4px 18px}
 ol li{margin-bottom:10px}
 footer{background:var(--ink);color:#fff;padding:36px 0}footer a{color:#fff;margin-right:18px}
+
+:root{--petrol:#102a56;--bg:#f5f7fc;--ink:#14203a;--amber:#ffb627;--line:#d5ddee;--blue:#2447d8;--teal:#0e8f83}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav .w{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding-block:12px}
+nav a{color:var(--ink);text-decoration:none}nav .logo{margin-right:auto;font:700 1.2rem Archivo,sans-serif}
+header{background:linear-gradient(135deg,#102a56,#2447d8);padding:56px 0}
+.hero{display:grid;gap:34px;align-items:center}.hero>*{min-width:0}
+@media(min-width:820px){.hero{grid-template-columns:1.1fr 1fr}}
+header h1{font-size:clamp(2rem,5vw,3.2rem)}
+.demo{margin:0;border-radius:14px;padding:20px;box-shadow:0 24px 50px #0005}
+.alt{display:inline-block;margin:10px 0 0 14px;color:#fff;white-space:nowrap}
+@media(max-width:600px){nav{position:static}nav .logo{width:100%}nav a{font-size:.95rem}nav .w{gap:4px 14px}.alt{margin-left:0;display:block}}
+.serv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.serv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.serv div:first-child{background:var(--petrol);color:#fff}
+#auto{background:var(--petrol);color:#fff}
+#auto ul{columns:2 260px;padding-left:20px}#auto li{margin-bottom:8px}
+.btn{border-radius:8px}section{scroll-margin-top:90px}
+#contacto form{display:grid;gap:10px;max-width:560px}
+#contacto input,#contacto textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit}
 </style>
 </head>
 <body>
-<header><div class="w">
-  <div class="brand">Daniel Sierra, datos y automatización</div>
+<nav aria-label="Principal"><div class="w"><a class="logo" href="#" data-marca>Ciframática</a><a href="#servicios">Servicios</a><a href="#auto">Automatización</a><a href="#diag">Diagnóstico</a><a href="#nosotros">Sobre mí</a><a href="#contacto">Contacto</a></div></nav>
+<header><div class="w hero"><div>
   <h1>¿Tu reporte diario todavía se arma a mano?</h1>
   <p>Convierto hojas de Excel dispersas en indicadores que se actualizan solos, para que tu equipo decida con datos de hoy.</p>
-  <a class="btn" href="#diag">Hacer el autodiagnóstico gratis</a>
+  <a class="btn" href="#diag">Hacer el autodiagnóstico gratis</a><a class="alt" href="#servicios">Ver servicios</a>
+  </div>
   <div class="demo">
     <div class="tabs"><button type="button" aria-pressed="true" data-v="antes">A mano</button><button type="button" aria-pressed="false" data-v="despues">Automatizado</button></div>
     <div id="antes">
@@ -58,14 +79,10 @@ footer{background:var(--ink);color:#fff;padding:36px 0}footer a{color:#fff;margi
   </div>
 </div></header>
 <main>
-<section class="w">
-  <h2>Problemas que resuelvo</h2>
-  <div class="cases">
-    <div><h3>Reportes que consumen la mañana</h3><p>Automatizo la carga y limpieza de datos con SQL, Python o Excel VBA.</p></div>
-    <div><h3>Cada área tiene una cifra distinta</h3><p>Defino los indicadores y una sola fuente de datos, con un dashboard en Power BI.</p></div>
-    <div><h3>Procesos que dependen de una persona</h3><p>Mapeo el proceso, ubico los cuellos de botella y propongo qué automatizar primero.</p></div>
-  </div>
-</section>
+<section class="w" id="servicios"><h2>Servicios</h2><div class="serv"><div><h3>Dashboards en Power BI</h3><p>Indicadores y KPIs claros, actualizados cada día.</p></div><div><h3>Automatización de reportes</h3><p>Carga y limpieza de datos sin copiar y pegar.</p></div><div><h3>Pipelines de datos (ETL)</h3><p>Une tus fuentes con SQL Server y Python.</p></div><div><h3>Mejora de procesos</h3><p>Mapa del proceso y cuellos de botella antes de automatizar.</p></div><div><h3>Modelos predictivos</h3><p>Regresión y Random Forest para anticipar resultados.</p></div><div><h3>Excel VBA avanzado</h3><p>Para cuando tu operación sigue viviendo en Excel.</p></div></div></section>
+<section id="auto"><div class="w"><h2>Automatiza lo que tu equipo repite cada semana</h2>
+<ul><li>Reportes diarios enviados automáticamente</li><li>Alertas cuando un indicador se sale de meta</li><li>Registro y seguimiento de clientes</li><li>Borradores de cotizaciones</li><li>Lectura y orden de documentos</li><li>Respuestas frecuentes por WhatsApp o correo</li></ul>
+<a class="btn" href="#contacto">Contar mi caso</a></div></section>
 <section id="diag"><div class="w">
   <h2>Autodiagnóstico de reportes</h2>
   <p>Seis preguntas. Tus respuestas no se guardan ni se envían, salvo que tú decidas mandarlas por WhatsApp.</p>
@@ -80,12 +97,23 @@ footer{background:var(--ink);color:#fff;padding:36px 0}footer a{color:#fff;margi
     <li><b>Implementación.</b> Limpieza de datos, automatizaciones y dashboard.</li>
   </ol>
 </section>
+<section class="w" id="nosotros"><h2>Sobre mí</h2>
+<p>Ciframática nace de la experiencia de Daniel Sierra, analista de datos en Guayaquil y Licenciado en Gestión de la Información Gerencial. Trabajo con SQL Server, Power BI y Python para convertir datos operativos en decisiones.</p></section>
+<section class="w" id="contacto"><h2>Hablemos de tu empresa</h2>
+<form id="c"><label for="n">Nombre</label><input id="n" required><label for="e">Empresa</label><input id="e"><label for="m">¿Qué quieres resolver?</label><textarea id="m" rows="4" required></textarea><button class="btn">Continuar en WhatsApp</button></form></section>
 </main>
 <footer><div class="w">
-  <p>Guayaquil, Ecuador</p>
+  <p><span data-marca>Ciframática</span>, Guayaquil, Ecuador</p>
   <a href="https://wa.me/593961765439">WhatsApp</a><a href="mailto:disierra23@gmail.com">Correo</a><a href="https://linkedin.com/in/disierra23">LinkedIn</a>
 </div></footer>
 <script>
+// EDITA AQUÍ tu nombre de marca y tu WhatsApp
+const MARCA='Ciframática', WHATSAPP='593961765439';
+document.querySelectorAll('[data-marca]').forEach(x=>x.textContent=MARCA);
+document.title=MARCA+' | Dashboards, Power BI y automatización en Ecuador';
+document.querySelector('footer a').href='https://wa.me/'+WHATSAPP;
+document.getElementById('c').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;
+ location.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(`Hola, soy ${v('n')} (${v('e')}). ${v('m')}`);});
 const Q=[
  ['¿A qué se dedica tu empresa?',['Producción o industria','Comercio o distribución','Servicios','Otro']],
  ['¿Dónde están hoy los datos?',['Papel y mensajes','Varios archivos de Excel','Un sistema, pero se exporta a Excel','Sistema conectado a dashboards']],
@@ -104,7 +132,7 @@ f.addEventListener('submit',e=>{
   const paso=['Define 3 indicadores y registra sus datos en un formato único.','Unifica columnas y nombres antes de automatizar la consolidación.','Conecta Power BI a la fuente y elimina la exportación manual.','Revisa qué indicadores se usan para decidir y automatiza alertas.'][a[1]];
   const horas=['menos de 3','3 a 7','6 a 14','12 o más'][a[3]];
   const msg='Hola Daniel, hice el autodiagnóstico:\n'+Q.map((q,i)=>`- ${q[0]}: ${q[1][a[i]]}`).join('\n');
-  res.innerHTML=`<h3>Tu punto de partida: ${nivel}</h3><p><b>Primer paso:</b> ${paso}</p><p><b>Tiempo que podrías recuperar:</b> ${horas} horas por semana.</p><small>Estimación orientativa: supone automatizar entre 60% y 70% del armado. Se confirma en el diagnóstico.</small><p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/593961765439?text=${encodeURIComponent(msg)}">Enviar mi resultado por WhatsApp</a></p>`;
+  res.innerHTML=`<h3>Tu punto de partida: ${nivel}</h3><p><b>Primer paso:</b> ${paso}</p><p><b>Tiempo que podrías recuperar:</b> ${horas} horas por semana.</p><small>Estimación orientativa: supone automatizar entre 60% y 70% del armado. Se confirma en el diagnóstico.</small><p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">Enviar mi resultado por WhatsApp</a></p>`;
   res.hidden=false;res.scrollIntoView({block:'nearest'});
 });
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
