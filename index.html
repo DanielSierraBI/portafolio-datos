@@ -3,142 +3,316 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ciframática | Dashboards, Power BI y automatización en Ecuador</title>
-<meta name="description" content="Dashboards en Power BI, automatización de datos y mejora de procesos para empresas. Haz el autodiagnóstico gratis en 2 minutos. Guayaquil, Ecuador.">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@110,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<title>Ciframática | Dashboards, Power BI y automatización de reportes en Ecuador</title>
+<meta name="description" content="Limpieza de datos, automatización de reportes y dashboards en Power BI para empresas en Guayaquil y Ecuador. Haz el autodiagnóstico gratis en 2 minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--petrol:#0f3d4c;--bg:#f3f6f5;--ink:#1d2428;--amber:#f2b705;--red:#b23a28;--line:#c9d5d3}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.06rem/1.55 'Source Sans 3',system-ui,sans-serif}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:110%;line-height:1.1;margin:0 0 .6em}
-h1{font-size:clamp(2rem,7vw,3.6rem)}h2{font-size:clamp(1.5rem,4vw,2.2rem)}h3{font-size:1.15rem}
-.w{max-width:960px;margin:auto;padding-inline:20px}section{padding:52px 0}
-header{background:var(--petrol);color:#fff;padding:20px 0 52px}
-.brand{font-weight:600;margin-bottom:44px}
-.btn{display:inline-block;background:var(--amber);color:var(--ink);border:0;border-radius:4px;padding:13px 20px;font:600 1.05rem 'Source Sans 3',system-ui,sans-serif;text-decoration:none;cursor:pointer}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-.demo{margin-top:34px;background:#fff;color:var(--ink);border-radius:6px;padding:16px}
-.tabs{display:flex;gap:8px;margin-bottom:12px}
-.tabs button{flex:1;padding:9px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 .98rem 'Source Sans 3',sans-serif;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--petrol);color:#fff}
-table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}
-.bad{color:var(--red);font-weight:600}
-.bar{display:grid;grid-template-columns:70px 1fr 48px;gap:8px;align-items:center;margin:8px 0}
-.bar i{display:block;height:18px;background:var(--petrol)}.bar.low i{background:var(--red)}
-small{display:block;margin-top:10px;color:#52646a}
-.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px}
-.cases div{border-top:4px solid var(--petrol);padding-top:14px}
-#diag{background:#fff;border-block:1px solid var(--line)}
-fieldset{border:0;padding:0;margin:0 0 26px}legend{font-weight:600;margin-bottom:8px}
-label{display:block;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:6px 0;cursor:pointer}
-label:has(:checked){border-color:var(--petrol);background:#e5efed}
-#res{margin-top:26px;border-left:6px solid var(--amber);padding:4px 18px}
-ol li{margin-bottom:10px}
-footer{background:var(--ink);color:#fff;padding:36px 0}footer a{color:#fff;margin-right:18px}
-
-:root{--petrol:#102a56;--bg:#f5f7fc;--ink:#14203a;--amber:#ffb627;--line:#d5ddee;--blue:#2447d8;--teal:#0e8f83}
-nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
-nav .w{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding-block:12px}
-nav a{color:var(--ink);text-decoration:none}nav .logo{margin-right:auto;font:700 1.2rem Archivo,sans-serif}
-header{background:linear-gradient(135deg,#102a56,#2447d8);padding:56px 0}
-.hero{display:grid;gap:34px;align-items:center}.hero>*{min-width:0}
-@media(min-width:820px){.hero{grid-template-columns:1.1fr 1fr}}
-header h1{font-size:clamp(2rem,5vw,3.2rem)}
-.demo{margin:0;border-radius:14px;padding:20px;box-shadow:0 24px 50px #0005}
-.alt{display:inline-block;margin:10px 0 0 14px;color:#fff;white-space:nowrap}
-@media(max-width:600px){nav{position:static}nav .logo{width:100%}nav a{font-size:.95rem}nav .w{gap:4px 14px}.alt{margin-left:0;display:block}}
-.serv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.serv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
-.serv div:first-child{background:var(--petrol);color:#fff}
-#auto{background:var(--petrol);color:#fff}
-#auto ul{columns:2 260px;padding-left:20px}#auto li{margin-bottom:8px}
-.btn{border-radius:8px}section{scroll-margin-top:90px}
-#contacto form{display:grid;gap:10px;max-width:560px}
-#contacto input,#contacto textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit}
+body{margin:0}html{scroll-behavior:smooth}section{scroll-margin-top:16px}
+a{color:#0E3B36}a:hover{color:#2F8F83}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;line-height:1.08}
+input[type=range]{width:100%;accent-color:#F2B33D}
+:focus-visible{outline:3px solid #F2B33D;outline-offset:3px}
+.tg{border:0;border-radius:6px;padding:8px 12px;font:600 14px 'IBM Plex Sans',sans-serif;cursor:pointer;background:transparent;color:#18211F}
+.opt{text-align:left;background:#fff;border:1px solid #C5CFCA;border-radius:8px;padding:13px 14px;font:inherit;color:#18211F;cursor:pointer}
+.opt:hover{border-color:#0E3B36}
+.lnk{background:transparent;border:0;padding:8px 0;color:#0E3B36;font:600 15px 'IBM Plex Sans',sans-serif;cursor:pointer;text-decoration:underline}
+@media(max-width:600px){h2{font-size:32px!important}#kpis{grid-template-columns:1fr!important}#lead{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav aria-label="Principal"><div class="w"><a class="logo" href="#" data-marca>Ciframática</a><a href="#servicios">Servicios</a><a href="#auto">Automatización</a><a href="#diag">Diagnóstico</a><a href="#nosotros">Sobre mí</a><a href="#contacto">Contacto</a></div></nav>
-<header><div class="w hero"><div>
-  <h1>¿Tu reporte diario todavía se arma a mano?</h1>
-  <p>Convierto hojas de Excel dispersas en indicadores que se actualizan solos, para que tu equipo decida con datos de hoy.</p>
-  <a class="btn" href="#diag">Hacer el autodiagnóstico gratis</a><a class="alt" href="#servicios">Ver servicios</a>
-  </div>
-  <div class="demo">
-    <div class="tabs"><button type="button" aria-pressed="true" data-v="antes">A mano</button><button type="button" aria-pressed="false" data-v="despues">Automatizado</button></div>
-    <div id="antes">
-      <table><tr><th>Línea</th><th>Meta</th><th>Real</th></tr><tr><td>Línea 1</td><td>1200</td><td>1150</td></tr><tr><td>linea 2</td><td>1000</td><td class="bad">#¡REF!</td></tr><tr><td>L-3</td><td>900</td><td class="bad">pendiente</td></tr></table>
+<div style="background:#EEF1EC;color:#18211F;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;">
+  <header style="background:#0E3B36;color:#EEF1EC;">
+    <nav aria-label="Principal" style="max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;">
+      <a href="#" style="margin-right:auto;display:flex;align-items:flex-end;gap:10px;color:#EEF1EC;text-decoration:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;">
+        <span aria-hidden="true" style="display:flex;align-items:flex-end;gap:3px;height:22px;"><i style="width:5px;height:9px;background:#2F8F83;"></i><i style="width:5px;height:15px;background:#2F8F83;"></i><i style="width:5px;height:22px;background:#F2B33D;"></i><i style="width:5px;height:12px;background:#2F8F83;"></i></span>Ciframática</a>
+      <a href="#servicios" style="color:#C9D8D2;text-decoration:none;">Servicios</a>
+      <a href="#calculadora" style="color:#C9D8D2;text-decoration:none;">Calculadora</a>
+      <a href="#metodologia" style="color:#C9D8D2;text-decoration:none;">Metodología</a>
+      <a href="#diagnostico" style="color:#C9D8D2;text-decoration:none;">Autodiagnóstico</a>
+      <a href="#contacto" style="background:#F2B33D;color:#18211F;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px;">Conversemos</a>
+    </nav>
+    <div style="max-width:1200px;margin:0 auto;padding:48px 32px 88px;display:flex;flex-wrap:wrap;gap:56px;align-items:center;">
+      <div style="flex:1 1 440px;display:flex;flex-direction:column;gap:24px;">
+        <h1 style="font-weight:800;font-size:clamp(40px,5vw,62px);letter-spacing:-1px;">Tus reportes, listos antes de que llegues a la oficina.</h1>
+        <p style="margin:0;font-size:20px;color:#C9D8D2;max-width:540px;">Limpiamos tus datos, automatizamos el armado de reportes y te entregamos KPIs en Power BI que se actualizan solos. Tener el control de tu negocio nunca fue tan simple.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+          <a href="#diagnostico" style="background:#F2B33D;color:#18211F;text-decoration:none;font-weight:600;padding:15px 24px;border-radius:8px;">Hacer el autodiagnóstico gratis</a>
+          <a href="#calculadora" style="color:#EEF1EC;font-weight:600;">Calcular mi ahorro</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:20px;border-top:1px solid #2A5A54;font-size:15px;color:#C9D8D2;">
+          <span><b style="color:#EEF1EC;">Datos limpios</b> en una sola fuente</span>
+          <span><b style="color:#EEF1EC;">Reportes</b> que se arman solos</span>
+          <span><b style="color:#EEF1EC;">Alertas</b> cuando algo sale de meta</span>
+        </div>
+      </div>
+      <div style="flex:1 1 460px;background:#FFFFFF;color:#18211F;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <b style="font-size:15px;">Centro de control</b>
+          <div role="group" aria-label="Comparar reporte" style="display:flex;background:#EEF1EC;border-radius:8px;padding:4px;">
+            <button type="button" id="bAuto" class="tg">Con Ciframática</button>
+            <button type="button" id="bManual" class="tg">Antes: a mano</button>
+          </div>
+        </div>
+        <div id="kpis" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;">
+          
+        </div>
+        <div style="background:#EEF1EC;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;"><b id="chartT"></b><span id="status" style="font-weight:600;"></span></div>
+          <div id="bars" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:110px;">
+            
+          </div>
+        </div>
+        <div id="ins" style="border-radius:10px;padding:12px 14px;border:1px solid;display:flex;flex-direction:column;gap:2px;">
+          <b id="insT" style="font-size:14px;"></b>
+          <span id="insD" style="font-size:13px;color:#2B3633;"></span>
+        </div>
+        <span style="font-size:12px;color:#4A5753;">Ejemplo ilustrativo con datos ficticios.</span>
+      </div>
     </div>
-    <div id="despues" hidden>
-      <strong>Cumplimiento de meta por línea</strong>
-      <div class="bar"><span>Línea 1</span><span><i style="width:96%"></i></span><b>96%</b></div>
-      <div class="bar"><span>Línea 2</span><span><i style="width:91%"></i></span><b>91%</b></div>
-      <div class="bar low"><span>Línea 3</span><span><i style="width:74%"></i></span><b>74%</b></div>
+  </header>
+
+  <section id="servicios" style="max-width:1200px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;gap:48px;">
+    <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px;">
+      <h2 style="font-size:40px;font-weight:800;">De datos desordenados a claridad para decidir</h2>
+      <p style="margin:0;color:#4A5753;">Cubrimos todo el ciclo del dato: desde la limpieza en la fuente hasta la automatización y los tableros ejecutivos.</p>
     </div>
-    <small>Ejemplo ilustrativo con datos ficticios.</small>
-  </div>
-</div></header>
-<main>
-<section class="w" id="servicios"><h2>Servicios</h2><div class="serv"><div><h3>Dashboards en Power BI</h3><p>Indicadores y KPIs claros, actualizados cada día.</p></div><div><h3>Automatización de reportes</h3><p>Carga y limpieza de datos sin copiar y pegar.</p></div><div><h3>Pipelines de datos (ETL)</h3><p>Une tus fuentes con SQL Server y Python.</p></div><div><h3>Mejora de procesos</h3><p>Mapa del proceso y cuellos de botella antes de automatizar.</p></div><div><h3>Modelos predictivos</h3><p>Regresión y Random Forest para anticipar resultados.</p></div><div><h3>Excel VBA avanzado</h3><p>Para cuando tu operación sigue viviendo en Excel.</p></div></div></section>
-<section id="auto"><div class="w"><h2>Automatiza lo que tu equipo repite cada semana</h2>
-<ul><li>Reportes diarios enviados automáticamente</li><li>Alertas cuando un indicador se sale de meta</li><li>Registro y seguimiento de clientes</li><li>Borradores de cotizaciones</li><li>Lectura y orden de documentos</li><li>Respuestas frecuentes por WhatsApp o correo</li></ul>
-<a class="btn" href="#contacto">Contar mi caso</a></div></section>
-<section id="diag"><div class="w">
-  <h2>Autodiagnóstico de reportes</h2>
-  <p>Seis preguntas. Tus respuestas no se guardan ni se envían, salvo que tú decidas mandarlas por WhatsApp.</p>
-  <form id="f"></form>
-  <div id="res" role="status" hidden></div>
-</div></section>
-<section class="w">
-  <h2>Cómo trabajamos</h2>
-  <ol>
-    <li><b>Conversación inicial.</b> Revisamos tu resultado y confirmamos el problema.</li>
-    <li><b>Diagnóstico 360.</b> Servicio pagado: mapa de tus procesos y plan en 3 fases.</li>
-    <li><b>Implementación.</b> Limpieza de datos, automatizaciones y dashboard.</li>
-  </ol>
-</section>
-<section class="w" id="nosotros"><h2>Sobre mí</h2>
-<p>Ciframática nace de la experiencia de Daniel Sierra, analista de datos en Guayaquil y Licenciado en Gestión de la Información Gerencial. Trabajo con SQL Server, Power BI y Python para convertir datos operativos en decisiones.</p></section>
-<section class="w" id="contacto"><h2>Hablemos de tu empresa</h2>
-<form id="c"><label for="n">Nombre</label><input id="n" required><label for="e">Empresa</label><input id="e"><label for="m">¿Qué quieres resolver?</label><textarea id="m" rows="4" required></textarea><button class="btn">Continuar en WhatsApp</button></form></section>
-</main>
-<footer><div class="w">
-  <p><span data-marca>Ciframática</span>, Guayaquil, Ecuador</p>
-  <a href="https://wa.me/593961765439">WhatsApp</a><a href="mailto:disierra23@gmail.com">Correo</a><a href="https://linkedin.com/in/disierra23">LinkedIn</a>
-</div></footer>
+    <div style="flex:2 1 560px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;">
+      <div style="border-top:2px solid #0E3B36;padding:20px 0 28px;"><h3 style="font-size:22px;margin-bottom:8px;">Limpieza y orden de datos</h3><p style="margin:0;color:#4A5753;">Quitamos duplicados y formatos inconsistentes para tener una única fuente confiable.</p></div>
+      <div style="border-top:2px solid #0E3B36;padding:20px 0 28px;"><h3 style="font-size:22px;margin-bottom:8px;">Automatización de reportes</h3><p style="margin:0;color:#4A5753;">Se acabó el copiar y pegar: el reporte se arma y se envía solo.</p></div>
+      <div style="border-top:1px solid #C5CFCA;padding:20px 0 28px;"><h3 style="font-size:22px;margin-bottom:8px;">Dashboards y KPIs en Power BI</h3><p style="margin:0;color:#4A5753;">Los indicadores que importan en producción, ventas y finanzas, actualizados cada día.</p></div>
+      <div style="border-top:1px solid #C5CFCA;padding:20px 0 28px;"><h3 style="font-size:22px;margin-bottom:8px;">Pipelines de datos</h3><p style="margin:0;color:#4A5753;">Unimos Excel, ERP y bases SQL con cargas programadas.</p></div>
+      <div style="border-top:1px solid #C5CFCA;padding:20px 0 28px;"><h3 style="font-size:22px;margin-bottom:8px;">Mejora de procesos</h3><p style="margin:0;color:#4A5753;">Mapeamos el proceso, ubicamos cuellos de botella y priorizamos qué automatizar.</p></div>
+      <div style="border-top:1px solid #C5CFCA;padding:20px 0 28px;"><h3 style="font-size:22px;margin-bottom:8px;">Análisis y modelos predictivos</h3><p style="margin:0;color:#4A5753;">Causa raíz, escenarios y pronósticos con tus propios datos.</p></div>
+    </div>
+  </section>
+
+  <section id="calculadora" style="background:#0E3B36;color:#EEF1EC;">
+    <div style="max-width:1200px;margin:0 auto;padding:88px 32px;display:flex;flex-direction:column;gap:40px;">
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:720px;">
+        <h2 style="font-size:40px;font-weight:800;">¿Cuánto tiempo recupera tu empresa?</h2>
+        <p style="margin:0;color:#C9D8D2;">Mueve los controles según la realidad de tu equipo y mira el impacto de automatizar tus reportes.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:48px;">
+        <div style="flex:1 1 400px;display:flex;flex-direction:column;gap:28px;">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;gap:12px;"><label for="h" style="font-weight:600;">Horas por semana armando reportes</label><b id="vh" style="color:#F2B33D;"></b></div>
+            <input id="h" type="range" min="2" max="60" value="15">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;gap:12px;"><label for="s" style="font-weight:600;">Fuentes de datos dispersas</label><b id="vs" style="color:#F2B33D;"></b></div>
+            <input id="s" type="range" min="1" max="15" value="5">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;gap:12px;"><label for="c" style="font-weight:600;">Costo por hora de quien arma el reporte</label><b id="vc" style="color:#F2B33D;"></b></div>
+            <input id="c" type="range" min="3" max="40" value="6">
+          </div>
+        </div>
+        <div style="flex:1 1 400px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;">
+          <div style="background:#16483F;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:4px;"><span style="font-size:14px;color:#C9D8D2;">Horas liberadas al año</span><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:40px;" id="yearly"></span><span style="font-size:14px;color:#C9D8D2;">Unas <span id="days"></span> jornadas de trabajo</span></div>
+          <div style="background:#16483F;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:4px;"><span style="font-size:14px;color:#C9D8D2;">Valor de ese tiempo al año</span><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:40px;color:#F2B33D;" id="money"></span><span style="font-size:14px;color:#C9D8D2;">Tiempo para analizar, no para copiar</span></div>
+          <div style="grid-column:1 / -1;background:#16483F;border-radius:12px;padding:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+            <span id="simMsg" style="font-weight:600;max-width:420px;"></span>
+            <a href="#contacto" style="background:#F2B33D;color:#18211F;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:8px;">Automatizar mi caso</a>
+          </div>
+          <span style="grid-column:1 / -1;font-size:13px;color:#C9D8D2;">Estimación orientativa: supone automatizar el 70% del armado durante 52 semanas. Se confirma en el diagnóstico.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodologia" style="max-width:1200px;margin:0 auto;padding:88px 32px;display:flex;flex-direction:column;gap:40px;">
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:760px;">
+      <h2 style="font-size:40px;font-weight:800;">De datos crudos a control total en 3 fases</h2>
+      <p style="margin:0;color:#4A5753;">Empezamos con una conversación gratuita y un Diagnóstico 360 con el mapa de tus procesos. De ahí sale tu plan, sin proyectos eternos ni tecnicismos.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
+      <div style="background:#FFFFFF;border:1px solid #D6DED9;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:44px;color:#2F8F83;line-height:1;">1</span><span style="font-size:13px;font-weight:600;color:#0E3B36;background:#E3F0EC;padding:4px 10px;border-radius:999px;">Orden en la fuente</span></div>
+        <h3 style="font-size:22px;">Diagnóstico y limpieza</h3>
+        <p style="margin:0;color:#4A5753;">Auditamos tus fuentes, detectamos cuellos de botella y dejamos tus datos listos para confiar en ellos.</p>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #D6DED9;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:44px;color:#2F8F83;line-height:1;">2</span><span style="font-size:13px;font-weight:600;color:#0E3B36;background:#E3F0EC;padding:4px 10px;border-radius:999px;">Cero copiar y pegar</span></div>
+        <h3 style="font-size:22px;">Automatización y flujos</h3>
+        <p style="margin:0;color:#4A5753;">Conectamos tus herramientas y automatizamos la carga y el armado de reportes, con alertas por correo o WhatsApp.</p>
+      </div>
+      <div style="background:#0E3B36;color:#EEF1EC;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:44px;color:#F2B33D;line-height:1;">3</span><span style="font-size:13px;font-weight:600;color:#18211F;background:#F2B33D;padding:4px 10px;border-radius:999px;">Decisiones claras</span></div>
+        <h3 style="font-size:22px;">KPIs y dashboard ejecutivo</h3>
+        <p style="margin:0;color:#C9D8D2;">Tus indicadores críticos en Power BI, al día, para que decidas con seguridad.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="diagnostico" style="background:#FFFFFF;border-block:1px solid #D6DED9;">
+    <div style="max-width:1200px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;">
+      <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px;">
+        <h2 style="font-size:40px;font-weight:800;">¿En qué nivel están los datos de tu empresa?</h2>
+        <p style="margin:0;color:#4A5753;">Responde 6 preguntas y recibe tu nivel de madurez de datos, las horas que podrías recuperar y un primer paso concreto. Gratis y en 2 minutos.</p>
+        <p style="margin:0;font-size:14px;color:#4A5753;">Tus respuestas no se guardan ni se envían, salvo que tú decidas mandarlas por WhatsApp.</p>
+      </div>
+      <div style="flex:1 1 460px;background:#EEF1EC;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px;">
+        <div id="quiz"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1200px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;gap:48px;align-items:center;">
+    <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:14px;">
+      <h2 style="font-size:36px;font-weight:800;">Para líderes que necesitan respuestas, no más hojas de cálculo.</h2>
+      <p style="margin:0;color:#4A5753;">Ciframática combina rigor técnico en datos con visión práctica de negocio.</p>
+    </div>
+    <div style="flex:1.4 1 480px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;">
+      <div style="display:flex;gap:14px;"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F8F83" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M5 13l4 4L19 7"/></svg><div><b>Control centralizado</b><p style="margin:4px 0 0;color:#4A5753;font-size:15px;">Todas las áreas hablando el mismo idioma de métricas.</p></div></div>
+      <div style="display:flex;gap:14px;"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F8F83" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M5 13l4 4L19 7"/></svg><div><b>A tu medida</b><p style="margin:4px 0 0;color:#4A5753;font-size:15px;">Trabajamos con tus herramientas actuales, sin obligarte a cambiar de software.</p></div></div>
+      <div style="display:flex;gap:14px;"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F8F83" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M5 13l4 4L19 7"/></svg><div><b>Horas de vuelta</b><p style="margin:4px 0 0;color:#4A5753;font-size:15px;">Tu equipo deja las tareas repetitivas y se enfoca en mejorar.</p></div></div>
+      <div style="display:flex;gap:14px;"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F8F83" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M5 13l4 4L19 7"/></svg><div><b>Crece contigo</b><p style="margin:4px 0 0;color:#4A5753;font-size:15px;">Flujos y modelos preparados para más datos y más áreas.</p></div></div>
+    </div>
+  </section>
+
+  <section style="background:#0E3B36;color:#EEF1EC;">
+    <div style="max-width:1200px;margin:0 auto;padding:72px 32px;display:flex;flex-wrap:wrap;gap:40px;align-items:center;">
+      <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:12px;">
+        <h2 style="font-size:34px;font-weight:800;">Detrás de Ciframática</h2>
+        <p style="margin:0;color:#C9D8D2;">Daniel Sierra, analista de datos en Guayaquil y Licenciado en Gestión de la Información Gerencial. Trabaja con SQL Server, Power BI y Python para convertir datos operativos en decisiones.</p>
+      </div>
+      <p style="flex:1 1 300px;margin:0;font-size:15px;color:#C9D8D2;">[Aquí irán tus casos de estudio cuando los tengas]</p>
+    </div>
+  </section>
+
+  <section id="contacto" style="max-width:1200px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;gap:48px;">
+    <div style="flex:1 1 340px;display:flex;flex-direction:column;gap:16px;">
+      <h2 style="font-size:40px;font-weight:800;">Cuéntanos qué quieres resolver</h2>
+      <p style="margin:0;color:#4A5753;">Analizamos tu caso y te proponemos una ruta clara. Respondemos en menos de 24 horas hábiles.</p>
+      <a href="https://wa.me/593961765439" style="font-weight:600;">WhatsApp: +593 96 176 5439</a>
+      <a href="mailto:disierra23@gmail.com" style="font-weight:600;">disierra23@gmail.com</a>
+    </div>
+    <div style="flex:1 1 460px;background:#FFFFFF;border:1px solid #D6DED9;border-radius:14px;padding:28px;">
+      
+        <form id="lead" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;">
+          <div style="display:flex;flex-direction:column;gap:6px;"><label for="n" style="font-weight:600;font-size:15px;">Nombre</label><input id="n" required style="padding:12px;border:1px solid #C5CFCA;border-radius:8px;font:inherit;"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;"><label for="e" style="font-weight:600;font-size:15px;">Empresa</label><input id="e" style="padding:12px;border:1px solid #C5CFCA;border-radius:8px;font:inherit;"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;"><label for="mail" style="font-weight:600;font-size:15px;">Correo</label><input id="mail" type="email" style="padding:12px;border:1px solid #C5CFCA;border-radius:8px;font:inherit;"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;"><label for="p" style="font-weight:600;font-size:15px;">Prioridad</label><select id="p" style="padding:12px;border:1px solid #C5CFCA;border-radius:8px;font:inherit;background:#FFFFFF;"><option>Todo: datos, flujos y KPIs</option><option>Limpieza de datos</option><option>Automatizar reportes</option><option>Dashboards y KPIs</option></select></div>
+          <div style="grid-column:1 / -1;display:flex;flex-direction:column;gap:6px;"><label for="m" style="font-weight:600;font-size:15px;">¿Qué quieres resolver?</label><textarea id="m" rows="3" style="padding:12px;border:1px solid #C5CFCA;border-radius:8px;font:inherit;"></textarea></div>
+          <button type="submit" style="grid-column:1 / -1;background:#F2B33D;color:#18211F;border:0;border-radius:8px;padding:15px 24px;font:600 17px 'IBM Plex Sans',sans-serif;cursor:pointer;">Enviar y continuar en WhatsApp</button>
+        </form>
+      <div id="ok" hidden style="padding:24px 0">
+        <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:24px 0;">
+          <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2F8F83" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+          <h3 style="font-size:26px;">Solicitud enviada</h3>
+          <p style="margin:0;color:#4A5753;">Gracias. Revisaremos tu caso y te escribiremos por WhatsApp para coordinar la conversación inicial.</p>
+          <button type="button" id="again" style="background:transparent;border:1px solid #0E3B36;color:#0E3B36;border-radius:8px;padding:10px 16px;font:600 15px 'IBM Plex Sans',sans-serif;cursor:pointer;">Enviar otra consulta</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#18211F;color:#C9D8D2;">
+    <div style="max-width:1200px;margin:0 auto;padding:32px;display:flex;flex-wrap:wrap;gap:16px 32px;font-size:15px;">
+      <span style="margin-right:auto;">Ciframática, Guayaquil, Ecuador. Dashboards, reportes y procesos que trabajan solos.</span>
+      <a href="https://linkedin.com/in/disierra23" style="color:#C9D8D2;">LinkedIn</a>
+      <a href="https://wa.me/593961765439" style="color:#C9D8D2;">WhatsApp</a>
+    </div>
+  </footer>
+</div>
+
 <script>
-// EDITA AQUÍ tu nombre de marca y tu WhatsApp
-const MARCA='Ciframática', WHATSAPP='593961765439';
-document.querySelectorAll('[data-marca]').forEach(x=>x.textContent=MARCA);
-document.title=MARCA+' | Dashboards, Power BI y automatización en Ecuador';
-document.querySelector('footer a').href='https://wa.me/'+WHATSAPP;
-document.getElementById('c').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;
- location.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(`Hola, soy ${v('n')} (${v('e')}). ${v('m')}`);});
+// ===== EDITA AQUÍ =====
+const WHATSAPP = '593961765439';
+// ======================
+const $ = id => document.getElementById(id);
+const G='#1E6E57', R='#B3263B';
+
+// Panel de la portada
+const views = {
+  auto:{kpis:[['Calidad de datos','99%','Validados',G,'Sin duplicados'],['Armado del reporte','0 min','Automático',G,'Listo a las 07:00'],['Indicadores','Diarios','Al día',G,'Una sola versión']],
+    bars:[55,64,72,81,90,98],chart:'Cumplimiento de producción',status:['Sincronizado hoy 07:00',G],
+    ins:['#E3F0EC','#2F8F83','#0E3B36','Alerta enviada a las 07:00','La Línea 3 está bajo meta. El jefe de planta ya fue notificado.']},
+  manual:{kpis:[['Calidad de datos','64%','Dispersos',R,'Archivos duplicados'],['Armado del reporte','3 h/día','Manual',R,'Copiar y pegar en Excel'],['Indicadores','Semanal','Atrasados',R,'Cada área con su cifra']],
+    bars:[42,35,48,31,39,28],chart:'Visibilidad por área',status:['Desactualizado',R],
+    ins:['#F7E3E6',R,R,'El reporte de ayer aún no está listo','Producción y bodega reportan cifras distintas. Nadie sabe cuál es la correcta.']}
+};
+function setView(v){
+  const d=views[v], auto=v==='auto';
+  $('kpis').innerHTML=d.kpis.map(k=>`<div style="background:#EEF1EC;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:12px;color:#4A5753">${k[0]}</span><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;line-height:1.1">${k[1]}</span><span style="font-size:12px;font-weight:600;color:${k[3]}">${k[2]}</span><span style="font-size:12px;color:#4A5753;line-height:1.35">${k[4]}</span></div>`).join('');
+  const m=['Jun','Jul','Ago','Sep','Oct','Hoy'];
+  $('bars').innerHTML=d.bars.map((h,i)=>`<div style="display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:110px"><i style="display:block;width:100%;height:${h}%;background:${auto?(i===5?'#F2B33D':'#2F8F83'):(i===5?R:'#A9B6B1')};border-radius:4px 4px 0 0;transition:height .4s"></i><span style="font-size:11px;color:#4A5753">${m[i]}</span></div>`).join('');
+  $('chartT').textContent=d.chart; $('status').textContent=d.status[0]; $('status').style.color=d.status[1];
+  const ins=$('ins'); ins.style.background=d.ins[0]; ins.style.borderColor=d.ins[1]; $('insT').style.color=d.ins[2]; $('insT').textContent=d.ins[3]; $('insD').textContent=d.ins[4];
+  $('bAuto').style.cssText=auto?'background:#0E3B36;color:#EEF1EC':''; $('bManual').style.cssText=auto?'':'background:'+R+';color:#fff';
+  $('bAuto').setAttribute('aria-pressed',auto); $('bManual').setAttribute('aria-pressed',!auto);
+}
+$('bAuto').onclick=()=>setView('auto'); $('bManual').onclick=()=>setView('manual'); setView('auto');
+
+// Calculadora
+function calc(){
+  const h=+$('h').value, s=+$('s').value, c=+$('c').value, y=Math.round(h*0.7*52);
+  $('vh').textContent=h+' h'; $('vs').textContent=s; $('vc').textContent='$'+c;
+  $('yearly').textContent=y.toLocaleString('es-EC')+' h'; $('days').textContent=Math.round(y/8);
+  $('money').textContent='$'+(y*c).toLocaleString('es-EC');
+  $('simMsg').textContent = s>=8 ? `Unificar ${s} fuentes en un solo tablero cambia cómo decide tu equipo.` : h>=25 ? 'Con tantas horas manuales, automatizar se paga rápido.' : 'De esperar el reporte a ver tus KPIs cada mañana.';
+}
+['h','s','c'].forEach(id=>$(id).addEventListener('input',calc)); calc();
+
+// Autodiagnóstico
 const Q=[
  ['¿A qué se dedica tu empresa?',['Producción o industria','Comercio o distribución','Servicios','Otro']],
- ['¿Dónde están hoy los datos?',['Papel y mensajes','Varios archivos de Excel','Un sistema, pero se exporta a Excel','Sistema conectado a dashboards']],
+ ['¿Dónde están hoy tus datos?',['Papel y mensajes','Varios archivos de Excel','Un sistema, pero se exporta a Excel','Sistema conectado a dashboards']],
  ['¿Cada cuánto se arma el reporte principal?',['Todos los días','Cada semana','Cada mes']],
- ['Horas por semana que tu equipo dedica a armar reportes',['Menos de 5','5 a 10','11 a 20','Más de 20']],
- ['¿Qué te duele más?',['Se demora demasiado','Tiene errores','Las cifras no coinciden','No sirve para decidir']],
- ['¿Cuándo quieres resolverlo?',['Este mes','En 3 meses','Solo estoy explorando']]
+ ['¿Cuántas horas por semana dedica tu equipo a armar reportes?',['Menos de 5','5 a 10','11 a 20','Más de 20']],
+ ['¿Qué te duele más de tus reportes?',['Se demoran demasiado','Tienen errores','Las cifras no coinciden entre áreas','No sirven para decidir']],
+ ['¿Cuándo quieres resolverlo?',['Este mes','En los próximos 3 meses','Solo estoy explorando']]
 ];
-const f=document.getElementById('f'),res=document.getElementById('res');
-f.innerHTML=Q.map((q,i)=>`<fieldset><legend>${q[0]}</legend>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" required> ${o}</label>`).join('')}</fieldset>`).join('')+'<button class="btn">Ver mi resultado</button>';
-f.addEventListener('change',()=>res.hidden=true);
-f.addEventListener('submit',e=>{
+const LV=['Registro manual','Excel disperso','Datos en sistema, reporte manual','Reportes conectados'];
+const STEPS=['Define 3 indicadores clave y registra sus datos en un formato único.','Unifica columnas y nombres de tus archivos antes de automatizar la consolidación.','Conecta Power BI directo a tu sistema y elimina la exportación manual.','Revisa qué indicadores se usan de verdad para decidir y automatiza alertas.'];
+const PAINS=['Automatizar la carga y el armado suele recortar más el tiempo de entrega.','Validar los datos en la fuente evita corregir el mismo error cada semana.','Una sola fuente de datos y definiciones comunes alinean las cifras de todas las áreas.','Definir pocos KPIs ligados a decisiones concretas vuelve útil el reporte.'];
+const CTAS=['Agendar mi conversación inicial','Enviar mi resultado por WhatsApp','Recibir ejemplos por WhatsApp'];
+let step=0, ans=[];
+function quiz(focus){
+  const box=$('quiz');
+  if(step<6){
+    const pct=Math.round(step/6*100)+'%';
+    box.innerHTML=`<div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;justify-content:space-between;font-size:14px;color:#4A5753"><span>Pregunta ${step+1} de 6</span><span>${pct}</span></div>
+    <div style="height:6px;background:#D6DED9;border-radius:3px"><i style="display:block;height:6px;width:${pct};background:#2F8F83;border-radius:3px;transition:width .3s"></i></div>
+    <b id="qt" tabindex="-1" style="font-size:20px;line-height:1.35">${Q[step][0]}</b>
+    ${Q[step][1].map((o,j)=>`<button type="button" class="opt" data-j="${j}" style="${ans[step]===j?'border:2px solid #0E3B36;font-weight:600':''}">${o}</button>`).join('')}
+    ${step>0?'<button type="button" class="lnk" id="qBack" style="align-self:flex-start">Volver a la pregunta anterior</button>':''}</div>`;
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[step]=+b.dataset.j; step++; quiz(true);});
+    if($('qBack')) $('qBack').onclick=()=>{step--; quiz(true);};
+  } else {
+    const lv=ans[1];
+    const msg='Hola, hice el autodiagnóstico de Ciframática:\n'+Q.map((q,i)=>'- '+q[0]+' '+q[1][ans[i]]).join('\n')+'\nNivel: '+LV[lv];
+    box.innerHTML=`<div style="display:flex;flex-direction:column;gap:16px"><span style="font-size:14px;color:#4A5753">Tu punto de partida</span>
+    <h3 id="qt" tabindex="-1" style="font-size:28px;color:#0E3B36">${LV[lv]}</h3>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">${LV.map((n,i)=>`<div style="display:flex;flex-direction:column;gap:4px"><i style="display:block;height:8px;border-radius:4px;background:${i<=lv?'#2F8F83':'#D6DED9'}"></i><span style="font-size:11px;color:#4A5753;line-height:1.3">${n}</span></div>`).join('')}</div>
+    <div style="background:#fff;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <span><b>Primer paso:</b> ${STEPS[lv]}</span>
+      <span><b>Tiempo que podrías recuperar:</b> ${['menos de 3','3 a 7','7 a 14','14 o más'][ans[3]]} horas por semana.</span>
+      <span><b>Sobre lo que más te duele:</b> ${PAINS[ans[4]]}</span></div>
+    <span style="font-size:13px;color:#4A5753">Estimación orientativa: supone automatizar entre 60% y 70% del armado. Se confirma en el diagnóstico.</span>
+    <div style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center">
+      <a target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" style="background:#F2B33D;color:#18211F;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:8px">${CTAS[ans[5]]}</a>
+      <button type="button" class="lnk" id="qAgain">Repetir el autodiagnóstico</button></div></div>`;
+    $('qAgain').onclick=()=>{step=0; ans=[]; quiz(true);};
+  }
+  if(focus) $('qt').focus({preventScroll:true});
+}
+quiz(false);
+
+// Formulario de contacto
+$('lead').addEventListener('submit',e=>{
   e.preventDefault();
-  const a=Q.map((q,i)=>+new FormData(f).get('q'+i));
-  const nivel=['Registro manual','Excel disperso','Datos en sistema, reporte manual','Reportes conectados'][a[1]];
-  const paso=['Define 3 indicadores y registra sus datos en un formato único.','Unifica columnas y nombres antes de automatizar la consolidación.','Conecta Power BI a la fuente y elimina la exportación manual.','Revisa qué indicadores se usan para decidir y automatiza alertas.'][a[1]];
-  const horas=['menos de 3','3 a 7','6 a 14','12 o más'][a[3]];
-  const msg='Hola Daniel, hice el autodiagnóstico:\n'+Q.map((q,i)=>`- ${q[0]}: ${q[1][a[i]]}`).join('\n');
-  res.innerHTML=`<h3>Tu punto de partida: ${nivel}</h3><p><b>Primer paso:</b> ${paso}</p><p><b>Tiempo que podrías recuperar:</b> ${horas} horas por semana.</p><small>Estimación orientativa: supone automatizar entre 60% y 70% del armado. Se confirma en el diagnóstico.</small><p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">Enviar mi resultado por WhatsApp</a></p>`;
-  res.hidden=false;res.scrollIntoView({block:'nearest'});
+  const v=id=>$(id).value.trim();
+  const msg=`Hola, soy ${v('n')}${v('e')?' de '+v('e'):''}. Prioridad: ${v('p')}.${v('m')?' '+v('m'):''}${v('mail')?' Correo: '+v('mail'):''}`;
+  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  $('lead').hidden=true; $('ok').hidden=false;
 });
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  for(const id of ['antes','despues'])document.getElementById(id).hidden=id!==b.dataset.v;
-});
+$('again').onclick=()=>{$('lead').reset(); $('lead').hidden=false; $('ok').hidden=true;};
+// Enlaces de WhatsApp
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{ if(!a.href.includes('?')) a.href='https://wa.me/'+WHATSAPP; });
 </script>
 </body>
 </html>
