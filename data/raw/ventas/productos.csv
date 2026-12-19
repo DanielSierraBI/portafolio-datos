@@ -1,0 +1,73 @@
+sku,producto,categoria,precio_lista,costo_unitario
+SKU-CAL01,Calzado modelo 01,Calzado,42.56,21.7
+SKU-CAL02,Calzado modelo 02,Calzado,35.47,16.84
+SKU-CAL03,Calzado modelo 03,Calzado,32.46,16.27
+SKU-CAL04,Calzado modelo 04,Calzado,30.51,16.38
+SKU-CAL05,Calzado modelo 05,Calzado,58.01,30.13
+SKU-CAL06,Calzado modelo 06,Calzado,66.59,32.84
+SKU-CAL07,Calzado modelo 07,Calzado,82.05,40.93
+SKU-CAL08,Calzado modelo 08,Calzado,33.11,17.25
+SKU-CAL09,Calzado modelo 09,Calzado,77.41,41.22
+SKU-CAL10,Calzado modelo 10,Calzado,85.23,44.29
+SKU-CAL11,Calzado modelo 11,Calzado,34.8,18.47
+SKU-CAL12,Calzado modelo 12,Calzado,58.22,29.05
+SKU-RHO01,Ropa hombre modelo 01,Ropa hombre,26.25,12.2
+SKU-RHO02,Ropa hombre modelo 02,Ropa hombre,26.03,11.35
+SKU-RHO03,Ropa hombre modelo 03,Ropa hombre,22.5,10.72
+SKU-RHO04,Ropa hombre modelo 04,Ropa hombre,51.09,23.92
+SKU-RHO05,Ropa hombre modelo 05,Ropa hombre,32.85,14.83
+SKU-RHO06,Ropa hombre modelo 06,Ropa hombre,33.76,15.71
+SKU-RHO07,Ropa hombre modelo 07,Ropa hombre,29.63,11.93
+SKU-RHO08,Ropa hombre modelo 08,Ropa hombre,40.98,18.48
+SKU-RHO09,Ropa hombre modelo 09,Ropa hombre,31.13,14.28
+SKU-RHO10,Ropa hombre modelo 10,Ropa hombre,46.53,18.56
+SKU-RHO11,Ropa hombre modelo 11,Ropa hombre,31.49,13.66
+SKU-RHO12,Ropa hombre modelo 12,Ropa hombre,16.91,7.69
+SKU-RMU01,Ropa mujer modelo 01,Ropa mujer,35.25,15.28
+SKU-RMU02,Ropa mujer modelo 02,Ropa mujer,87.31,37.15
+SKU-RMU03,Ropa mujer modelo 03,Ropa mujer,33.95,15.26
+SKU-RMU04,Ropa mujer modelo 04,Ropa mujer,23.95,8.8
+SKU-RMU05,Ropa mujer modelo 05,Ropa mujer,24.18,10.94
+SKU-RMU06,Ropa mujer modelo 06,Ropa mujer,21.99,8.73
+SKU-RMU07,Ropa mujer modelo 07,Ropa mujer,30.56,12.1
+SKU-RMU08,Ropa mujer modelo 08,Ropa mujer,34.5,14.96
+SKU-RMU09,Ropa mujer modelo 09,Ropa mujer,24.2,10.15
+SKU-RMU10,Ropa mujer modelo 10,Ropa mujer,22.08,9.57
+SKU-RMU11,Ropa mujer modelo 11,Ropa mujer,27.33,11.16
+SKU-RMU12,Ropa mujer modelo 12,Ropa mujer,24.76,10.54
+SKU-ACC01,Accesorios modelo 01,Accesorios,11.6,4.34
+SKU-ACC02,Accesorios modelo 02,Accesorios,18.85,7.57
+SKU-ACC03,Accesorios modelo 03,Accesorios,20.04,7.11
+SKU-ACC04,Accesorios modelo 04,Accesorios,11.19,4.6
+SKU-ACC05,Accesorios modelo 05,Accesorios,12.48,4.62
+SKU-ACC06,Accesorios modelo 06,Accesorios,21.05,7.95
+SKU-ACC07,Accesorios modelo 07,Accesorios,11.53,4.45
+SKU-ACC08,Accesorios modelo 08,Accesorios,8.56,3.33
+SKU-ACC09,Accesorios modelo 09,Accesorios,24.61,8.69
+SKU-ACC10,Accesorios modelo 10,Accesorios,18.79,6.67
+SKU-ACC11,Accesorios modelo 11,Accesorios,6.51,2.72
+SKU-ACC12,Accesorios modelo 12,Accesorios,16.26,5.96
+SKU-DEP01,Deportiva modelo 01,Deportiva,26.14,12.68
+SKU-DEP02,Deportiva modelo 02,Deportiva,33.66,17.44
+SKU-DEP03,Deportiva modelo 03,Deportiva,67.04,33.67
+SKU-DEP04,Deportiva modelo 04,Deportiva,33.41,14.47
+SKU-DEP05,Deportiva modelo 05,Deportiva,17.72,8.33
+SKU-DEP06,Deportiva modelo 06,Deportiva,34.24,17.59
+SKU-DEP07,Deportiva modelo 07,Deportiva,46.1,24.39
+SKU-DEP08,Deportiva modelo 08,Deportiva,26.56,14.4
+SKU-DEP09,Deportiva modelo 09,Deportiva,50.9,23.25
+SKU-DEP10,Deportiva modelo 10,Deportiva,32.68,16.47
+SKU-DEP11,Deportiva modelo 11,Deportiva,45.39,22.13
+SKU-DEP12,Deportiva modelo 12,Deportiva,37.83,18.66
+SKU-INF01,Infantil modelo 01,Infantil,17.63,8.78
+SKU-INF02,Infantil modelo 02,Infantil,19.49,8.74
+SKU-INF03,Infantil modelo 03,Infantil,26.7,11.58
+SKU-INF04,Infantil modelo 04,Infantil,16.82,8.44
+SKU-INF05,Infantil modelo 05,Infantil,19.15,8.45
+SKU-INF06,Infantil modelo 06,Infantil,33.54,14.9
+SKU-INF07,Infantil modelo 07,Infantil,17.51,8.04
+SKU-INF08,Infantil modelo 08,Infantil,22.36,10.18
+SKU-INF09,Infantil modelo 09,Infantil,19.83,9.25
+SKU-INF10,Infantil modelo 10,Infantil,11.63,5.7
+SKU-INF11,Infantil modelo 11,Infantil,17.81,7.91
+SKU-INF12,Infantil modelo 12,Infantil,19.12,9.53

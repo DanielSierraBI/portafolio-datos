@@ -1,0 +1,42 @@
+# Ejecuta el pipeline ETL cada lunes a las 07:00 (hora de Ecuador) y publica
+# los dashboards y el reporte actualizados en GitHub Pages.
+name: Pipeline ETL semanal
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"      # 12:00 UTC = 07:00 Guayaquil
+  workflow_dispatch:            # botón "Run workflow" para correrlo a mano
+
+permissions:
+  contents: write
+
+jobs:
+  etl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar pipeline (extracción → limpieza → modelo → KPIs → reportes)
+        run: python run_pipeline.py
+
+      - name: Guardar log de calidad como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ github.run_id }}
+          path: logs/
+
+      - name: Publicar dashboards y reportes actualizados
+        run: |
+          git config user.name  "pipeline-bot"
+          git config user.email "pipeline-bot@users.noreply.github.com"
+          git add dashboards/data reportes
+          git diff --cached --quiet || git commit -m "Actualización automática de indicadores $(date +%Y-%m-%d)"
+          git push

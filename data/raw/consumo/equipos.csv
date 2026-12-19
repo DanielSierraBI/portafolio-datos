@@ -1,0 +1,81 @@
+id_equipo,equipo,tipo,zona,anio_compra
+EQ-AIR-001,Aireador 001,Aireador,Zona El Oro,2016
+EQ-AIR-002,Aireador 002,Aireador,Zona Norte,2021
+EQ-AIR-003,Aireador 003,Aireador,Zona Sur,2024
+EQ-AIR-004,Aireador 004,Aireador,Zona Sur,2024
+EQ-AIR-005,Aireador 005,Aireador,Zona Centro,2018
+EQ-AIR-006,Aireador 006,Aireador,Zona Península,2024
+EQ-AIR-007,Aireador 007,Aireador,Zona Centro,2016
+EQ-AIR-008,Aireador 008,Aireador,Zona Norte,2021
+EQ-AIR-009,Aireador 009,Aireador,Zona Centro,2023
+EQ-AIR-010,Aireador 010,Aireador,Zona El Oro,2020
+EQ-AIR-011,Aireador 011,Aireador,Zona Centro,2024
+EQ-AIR-012,Aireador 012,Aireador,Zona Sur,2024
+EQ-AIR-013,Aireador 013,Aireador,Zona Norte,2023
+EQ-AIR-014,Aireador 014,Aireador,Zona Sur,2017
+EQ-AIR-015,Aireador 015,Aireador,Zona Península,2020
+EQ-AIR-016,Aireador 016,Aireador,Zona Centro,2023
+EQ-AIR-017,Aireador 017,Aireador,Zona Centro,2020
+EQ-AIR-018,Aireador 018,Aireador,Zona Centro,2021
+EQ-AIR-019,Aireador 019,Aireador,Zona Península,2024
+EQ-AIR-020,Aireador 020,Aireador,Zona El Oro,2024
+EQ-AIR-021,Aireador 021,Aireador,Zona Península,2024
+EQ-AIR-022,Aireador 022,Aireador,Zona Norte,2019
+EQ-AIR-023,Aireador 023,Aireador,Zona Norte,2020
+EQ-AIR-024,Aireador 024,Aireador,Zona Centro,2023
+EQ-AIR-025,Aireador 025,Aireador,Zona Península,2016
+EQ-AIR-026,Aireador 026,Aireador,Zona Centro,2023
+EQ-AIR-027,Aireador 027,Aireador,Zona Sur,2016
+EQ-AIR-028,Aireador 028,Aireador,Zona Sur,2021
+EQ-AIR-029,Aireador 029,Aireador,Zona Península,2021
+EQ-AIR-030,Aireador 030,Aireador,Zona Centro,2021
+EQ-AIR-031,Aireador 031,Aireador,Zona Sur,2022
+EQ-AIR-032,Aireador 032,Aireador,Zona El Oro,2024
+EQ-AIR-033,Aireador 033,Aireador,Zona Sur,2016
+EQ-AIR-034,Aireador 034,Aireador,Zona El Oro,2019
+EQ-AIR-035,Aireador 035,Aireador,Zona Centro,2019
+EQ-AIR-036,Aireador 036,Aireador,Zona El Oro,2024
+EQ-AIR-037,Aireador 037,Aireador,Zona Centro,2024
+EQ-AIR-038,Aireador 038,Aireador,Zona Península,2019
+EQ-AIR-039,Aireador 039,Aireador,Zona Centro,2016
+EQ-AIR-040,Aireador 040,Aireador,Zona Norte,2023
+EQ-BOM-001,Bomba de agua 001,Bomba de agua,Zona Península,2016
+EQ-BOM-002,Bomba de agua 002,Bomba de agua,Zona Norte,2016
+EQ-BOM-003,Bomba de agua 003,Bomba de agua,Zona Península,2017
+EQ-BOM-004,Bomba de agua 004,Bomba de agua,Zona Sur,2016
+EQ-BOM-005,Bomba de agua 005,Bomba de agua,Zona Centro,2022
+EQ-BOM-006,Bomba de agua 006,Bomba de agua,Zona Norte,2024
+EQ-BOM-007,Bomba de agua 007,Bomba de agua,Zona Sur,2021
+EQ-BOM-008,Bomba de agua 008,Bomba de agua,Zona Sur,2021
+EQ-BOM-009,Bomba de agua 009,Bomba de agua,Zona Península,2018
+EQ-BOM-010,Bomba de agua 010,Bomba de agua,Zona Norte,2022
+EQ-BOM-011,Bomba de agua 011,Bomba de agua,Zona Centro,2018
+EQ-BOM-012,Bomba de agua 012,Bomba de agua,Zona Centro,2024
+EQ-BOM-013,Bomba de agua 013,Bomba de agua,Zona El Oro,2021
+EQ-BOM-014,Bomba de agua 014,Bomba de agua,Zona Sur,2023
+EQ-GEN-001,Generador diésel 001,Generador diésel,Zona Península,2016
+EQ-GEN-002,Generador diésel 002,Generador diésel,Zona Norte,2023
+EQ-GEN-003,Generador diésel 003,Generador diésel,Zona Península,2016
+EQ-GEN-004,Generador diésel 004,Generador diésel,Zona Sur,2022
+EQ-GEN-005,Generador diésel 005,Generador diésel,Zona Sur,2024
+EQ-GEN-006,Generador diésel 006,Generador diésel,Zona Sur,2016
+EQ-GEN-007,Generador diésel 007,Generador diésel,Zona El Oro,2024
+EQ-GEN-008,Generador diésel 008,Generador diésel,Zona Norte,2024
+EQ-TRA-001,Tractor 001,Tractor,Zona Península,2017
+EQ-TRA-002,Tractor 002,Tractor,Zona El Oro,2020
+EQ-TRA-003,Tractor 003,Tractor,Zona Norte,2018
+EQ-TRA-004,Tractor 004,Tractor,Zona Centro,2020
+EQ-TRA-005,Tractor 005,Tractor,Zona Norte,2019
+EQ-TRA-006,Tractor 006,Tractor,Zona El Oro,2021
+EQ-EXC-001,Excavadora 001,Excavadora,Zona El Oro,2016
+EQ-EXC-002,Excavadora 002,Excavadora,Zona Sur,2023
+EQ-EXC-003,Excavadora 003,Excavadora,Zona Norte,2024
+EQ-EXC-004,Excavadora 004,Excavadora,Zona Sur,2023
+EQ-CAM-001,Camión 001,Camión,Zona Península,2023
+EQ-CAM-002,Camión 002,Camión,Zona Centro,2019
+EQ-CAM-003,Camión 003,Camión,Zona Sur,2021
+EQ-CAM-004,Camión 004,Camión,Zona Norte,2020
+EQ-CAM-005,Camión 005,Camión,Zona Sur,2018
+EQ-CAM-006,Camión 006,Camión,Zona El Oro,2022
+EQ-CAM-007,Camión 007,Camión,Zona El Oro,2019
+EQ-CAM-008,Camión 008,Camión,Zona Península,2021

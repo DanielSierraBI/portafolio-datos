@@ -1,0 +1,15 @@
+cuenta,nombre_cuenta,grupo
+4101,Ventas producto nacional,Ingresos
+4102,Ventas exportación,Ingresos
+4201,Otros ingresos,Ingresos
+5101,Materia prima,Costo de ventas
+5102,Mano de obra directa,Costo de ventas
+5103,Energía y combustible,Costo de ventas
+6101,Sueldos administrativos,Gastos operativos
+6102,Arriendos,Gastos operativos
+6103,Mantenimiento,Gastos operativos
+6104,Logística y fletes,Gastos operativos
+6105,Marketing,Gastos operativos
+6106,Servicios profesionales,Gastos operativos
+6201,Depreciación,Depreciación
+7101,Intereses bancarios,Gastos financieros

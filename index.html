@@ -1,1719 +1,371 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ciframática | Dashboards, Power BI y automatización de reportes en Ecuador</title>
-<meta name="description" content="Limpieza de datos, automatización de reportes y dashboards en Power BI para empresas en Guayaquil y Ecuador. Haz el autodiagnóstico gratis en 2 minutos.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Sierra · Analista de Datos</title>
+<meta name="description" content="Portafolio de Daniel Sierra, analista de datos en Guayaquil: dashboards en Power BI, pipelines ETL con Python y SQL Server, y modelos predictivos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg-dark: #071917;
-    --bg-dark-2: #0D2925;
-    --bg-dark-card: rgba(18, 52, 46, 0.58);
-    --bg-light: #F4F7F5;
-    --bg-white: #FFFFFF;
-    --ink-dark: #0F1E1C;
-    --ink-muted: #4A5D59;
-    --ink-light: #EDF3F0;
-    --ink-light-muted: #A9C2BC;
-    --teal: #22A08E;
-    --teal-bright: #2DD4BF;
-    --teal-soft: #E3F4F0;
-    --amber: #F2B33D;
-    --amber-hover: #F7C25B;
-    --danger: #D9384F;
-    --danger-soft: #FDECEF;
-    --border-light: #DCE5E1;
-    --border-dark: rgba(169, 194, 188, 0.16);
-    --radius-sm: 8px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
-    --shadow-sm: 0 2px 10px rgba(7, 25, 23, 0.05);
-    --shadow-md: 0 12px 32px rgba(7, 25, 23, 0.10);
-    --shadow-lg: 0 24px 60px rgba(4, 16, 15, 0.35);
-    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  :root{
+    --bg:#0b1220; --panel:#111a2e; --line:#1f2b45; --text:#e6ecf5; --muted:#8fa0bd;
+    --accent:#2dd4bf; --accent2:#f5b942; --radius:14px;
   }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"IBM Plex Mono",monospace}
 
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg-light);
-    color: var(--ink-dark);
-    font-family: var(--font-body);
-    font-size: 16.5px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  section { scroll-margin-top: 84px; }
-  h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.08; letter-spacing: -0.02em; }
-  p { margin: 0; }
-  a { color: #0E3B36; transition: color 0.2s var(--ease); }
-  a:hover { color: var(--teal); }
-  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+  nav{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .brand{font-weight:700;color:var(--text)}
+  nav .brand span{color:var(--accent)}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:.92rem}
+  nav ul a{color:var(--muted)}
+  nav ul a:hover{color:var(--text);text-decoration:none}
 
-  .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
-  .mono { font-family: var(--font-mono); }
+  header{padding:96px 0 72px;border-bottom:1px solid var(--line);
+    background:radial-gradient(900px 400px at 85% 0%,rgba(45,212,191,.12),transparent 60%)}
+  .tag{display:inline-block;font-size:.8rem;color:var(--accent);border:1px solid rgba(45,212,191,.35);
+    padding:4px 12px;border-radius:999px;margin-bottom:20px}
+  h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{max-width:640px;margin-top:20px;font-size:1.12rem;color:var(--muted)}
+  .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+  .btn{padding:12px 22px;border-radius:10px;font-weight:600;font-size:.95rem}
+  .btn.primary{background:var(--accent);color:#04201c}
+  .btn.ghost{border:1px solid var(--line);color:var(--text)}
+  .btn:hover{text-decoration:none;opacity:.9}
 
-  /* ===== EYEBROW & PILLS ===== */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    padding: 6px 12px;
-    border-radius: 999px;
-    width: fit-content;
-  }
-  .eyebrow-dark {
-    background: rgba(45, 212, 191, 0.12);
-    color: var(--teal-bright);
-    border: 1px solid rgba(45, 212, 191, 0.24);
-  }
-  .eyebrow-light {
-    background: var(--teal-soft);
-    color: #0E4D44;
-    border: 1px solid #C5E5DD;
-  }
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:56px}
+  .stat{border-left:2px solid var(--accent);padding-left:14px}
+  .stat b{display:block;font-size:1.05rem}
+  .stat small{color:var(--muted)}
 
-  .pulse-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--teal-bright);
-    position: relative;
-    flex: none;
-  }
-  .pulse-dot::after {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 2px solid currentColor;
-    opacity: 0;
-    animation: pulseRing 2s infinite;
-  }
-  .pulse-dot.danger { background: var(--danger); color: var(--danger); }
-  .pulse-dot.ok { background: #10B981; color: #10B981; }
+  section{padding:80px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:1.8rem;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:36px}
 
-  @keyframes pulseRing {
-    0% { transform: scale(0.7); opacity: 0.7; }
-    100% { transform: scale(1.9); opacity: 0; }
-  }
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .skill{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .skill h3{font-size:1rem;margin-bottom:8px}
+  .skill p{color:var(--muted);font-size:.92rem}
 
-  /* ===== BUTTONS ===== */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 15.5px;
-    padding: 13px 22px;
-    border-radius: 10px;
-    border: 0;
-    text-decoration: none;
-    cursor: pointer;
-    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
-  }
-  .btn:active { transform: translateY(1px) scale(0.99); }
-  .btn-primary {
-    background: var(--amber);
-    color: var(--ink-dark);
-    box-shadow: 0 6px 20px rgba(242, 179, 61, 0.25);
-  }
-  .btn-primary:hover {
-    background: var(--amber-hover);
-    color: var(--ink-dark);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(242, 179, 61, 0.36);
-  }
-  .btn-ghost-dark {
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--ink-light);
-    border: 1px solid var(--border-dark);
-  }
-  .btn-ghost-dark:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-    border-color: rgba(45, 212, 191, 0.45);
-    transform: translateY(-2px);
-  }
-  .btn-outline {
-    background: transparent;
-    color: #0E3B36;
-    border: 1px solid #0E3B36;
-  }
-  .btn-outline:hover {
-    background: #0E3B36;
-    color: #fff;
-  }
-  .btn-link {
-    background: transparent;
-    border: 0;
-    padding: 6px 0;
-    color: #0E3B36;
-    font: 600 14.5px var(--font-body);
-    cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .btn-link:hover { color: var(--teal); }
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .filters button{background:transparent;border:1px solid var(--line);color:var(--muted);
+    padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem}
+  .filters button.on{border-color:var(--accent);color:var(--accent)}
 
-  /* ===== NAVBAR (STICKY GLASS) ===== */
-  .nav-wrap {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(7, 25, 23, 0.84);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border-dark);
-  }
-  .nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    height: 72px;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--ink-light);
-    text-decoration: none;
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 22px;
-    letter-spacing: -0.02em;
-  }
-  .brand:hover { color: #fff; }
-  .brand-bars {
-    display: inline-flex;
-    align-items: flex-end;
-    gap: 3px;
-    height: 22px;
-  }
-  .brand-bars i {
-    display: block;
-    width: 5px;
-    border-radius: 2px 2px 1px 1px;
-    transition: transform 0.3s var(--ease);
-  }
-  .brand:hover .brand-bars i:nth-child(1) { transform: scaleY(1.25); transform-origin: bottom; }
-  .brand:hover .brand-bars i:nth-child(2) { transform: scaleY(1.15); transform-origin: bottom; }
-  .brand:hover .brand-bars i:nth-child(4) { transform: scaleY(1.3); transform-origin: bottom; }
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(45,212,191,.45)}
+  .thumb{aspect-ratio:16/9;background:#0e1628;display:flex;align-items:center;justify-content:center;
+    border-bottom:1px solid var(--line);color:var(--muted);font-size:.8rem;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .kind{font-size:.75rem;color:var(--accent2);text-transform:uppercase;letter-spacing:.08em}
+  .card h3{font-size:1.12rem;line-height:1.3}
+  .card p{color:var(--muted);font-size:.92rem}
+  .impact{font-size:.88rem;background:rgba(45,212,191,.07);border-left:2px solid var(--accent);padding:8px 12px;border-radius:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+  .chip{font-size:.75rem;padding:3px 10px;border-radius:999px;background:#18233b;color:#c5d2e8}
+  .links{display:flex;gap:16px;font-size:.88rem;font-weight:600}
 
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-  }
-  .nav-links a:not(.btn) {
-    color: var(--ink-light-muted);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-    position: relative;
-  }
-  .nav-links a:not(.btn)::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -4px;
-    width: 0;
-    height: 2px;
-    background: var(--teal-bright);
-    transition: width 0.25s var(--ease);
-  }
-  .nav-links a:not(.btn):hover { color: #fff; }
-  .nav-links a:not(.btn):hover::after { width: 100%; }
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+  .about p{color:var(--muted);margin-bottom:14px}
+  .facts{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;font-size:.92rem}
+  .facts div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .facts div:last-child{border:none}
+  .facts span{color:var(--muted)}
 
-  .nav-toggle {
-    display: none;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid var(--border-dark);
-    color: var(--ink-light);
-    border-radius: 8px;
-    width: 42px;
-    height: 42px;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
+  .contact{text-align:center}
+  .contact .cta{justify-content:center}
+  footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.85rem}
 
-  /* ===== HERO ===== */
-  .hero {
-    position: relative;
-    background:
-      radial-gradient(800px 460px at 80% 15%, rgba(34, 160, 142, 0.22), transparent 65%),
-      radial-gradient(600px 420px at 10% 85%, rgba(242, 179, 61, 0.10), transparent 65%),
-      linear-gradient(180deg, #071917 0%, #0B2521 100%);
-    color: var(--ink-light);
-    overflow: hidden;
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(169, 194, 188, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(169, 194, 188, 0.05) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 40%, transparent 100%);
-    pointer-events: none;
-  }
-  .hero-grid {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 52px;
-    align-items: center;
-    padding: 64px 0 80px;
-  }
-  .hero-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-  }
-  .hero-copy h1 {
-    font-weight: 800;
-    font-size: clamp(38px, 4.6vw, 58px);
-    line-height: 1.05;
-    color: #fff;
-  }
-  .hero-copy h1 span {
-    background: linear-gradient(95deg, #2DD4BF 0%, #F2B33D 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .hero-lead {
-    font-size: 18.5px;
-    color: var(--ink-light-muted);
-    max-width: 530px;
-  }
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    align-items: center;
-    margin-top: 4px;
-  }
-  .hero-pillars {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    padding-top: 22px;
-    margin-top: 6px;
-    border-top: 1px solid var(--border-dark);
-    font-size: 14px;
-    color: var(--ink-light-muted);
-  }
-  .hero-pillars b { color: #fff; display: block; font-size: 14.5px; margin-bottom: 2px; }
 
-  /* ===== INTERACTIVE DASHBOARD MOCKUP ===== */
-  .dash-shell {
-    position: relative;
-  }
-  .dash-shell::before {
-    content: "";
-    position: absolute;
-    inset: -14px;
-    background: radial-gradient(circle at 60% 35%, rgba(45, 212, 191, 0.22), rgba(242, 179, 61, 0.08) 50%, transparent 72%);
-    filter: blur(22px);
-    z-index: 0;
-    pointer-events: none;
-  }
-  .dash {
-    position: relative;
-    z-index: 1;
-    background: rgba(255, 255, 255, 0.98);
-    color: var(--ink-dark);
-    border-radius: var(--radius-lg);
-    padding: 22px;
-    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.14);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .dash-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-  .dash-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 700;
-    font-size: 15px;
-  }
-  .dash-dots { display: inline-flex; gap: 5px; }
-  .dash-dots i { width: 9px; height: 9px; border-radius: 50%; background: #D2DDD9; }
-  .dash-dots i:first-child { background: #F2B33D; }
-  .dash-dots i:nth-child(2) { background: #22A08E; }
+  .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .ico.lg{width:34px;height:34px}
+  .badge{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:rgba(45,212,191,.09);border:1px solid rgba(45,212,191,.25);color:var(--accent);margin-bottom:14px}
+  .skill .tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .stat{display:flex;gap:12px;align-items:flex-start;border-left:none;padding-left:0}
+  .stat .ico{color:var(--accent);margin-top:2px}
+  .kind{display:flex;align-items:center;gap:6px}
+  .kind .ico{width:16px;height:16px}
+  .thumb{position:relative} .thumb img{object-position:top}
+  .thumb .live{position:absolute;top:10px;right:10px;background:rgba(11,18,32,.85);border:1px solid rgba(45,212,191,.4);
+    color:var(--accent);font-size:.72rem;padding:3px 9px;border-radius:999px}
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:8px 0 28px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative}
+  .step:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);color:var(--accent);font-size:1.1rem}
+  .step .n{font-size:.72rem;color:var(--accent2);letter-spacing:.08em}
+  .step h3{font-size:.98rem;margin:6px 0} .step p{color:var(--muted);font-size:.84rem}
+  .step .ico{display:block;color:var(--accent);margin-bottom:8px}
+  .pipe-cta{display:flex;gap:12px;flex-wrap:wrap}
+  @media (max-width:900px){.flow{grid-template-columns:1fr 1fr}.step::after{display:none}}
 
-  .segmented {
-    display: inline-flex;
-    background: #E8EFEC;
-    border-radius: 9px;
-    padding: 4px;
-    gap: 4px;
-  }
-  .tg {
-    border: 0;
-    border-radius: 6px;
-    padding: 7px 12px;
-    font: 600 13px var(--font-body);
-    cursor: pointer;
-    background: transparent;
-    color: var(--ink-muted);
-    transition: all 0.22s var(--ease);
-  }
-  .tg.active-auto { background: #0E3B36; color: #fff; box-shadow: 0 2px 8px rgba(14, 59, 54, 0.25); }
-  .tg.active-manual { background: var(--danger); color: #fff; box-shadow: 0 2px 8px rgba(217, 56, 79, 0.25); }
-
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .kpi-card {
-    background: #F4F7F5;
-    border: 1px solid #E3EBE7;
-    border-radius: 12px;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
-  }
-  .kpi-card:hover { transform: translateY(-2px); border-color: #BDD5CE; }
-  .kpi-label { font-size: 11.5px; color: var(--ink-muted); font-weight: 500; }
-  .kpi-val {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 23px;
-    line-height: 1.15;
-    color: var(--ink-dark);
-  }
-  .kpi-badge { font-size: 11.5px; font-weight: 600; font-family: var(--font-mono); }
-  .kpi-sub { font-size: 11.5px; color: var(--ink-muted); line-height: 1.3; }
-
-  .chart-box {
-    background: #F4F7F5;
-    border: 1px solid #E3EBE7;
-    border-radius: 12px;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .chart-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-  }
-  .status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .bars {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 10px;
-    align-items: end;
-    height: 116px;
-    padding-top: 8px;
-    background-image: repeating-linear-gradient(
-      to top,
-      rgba(15, 30, 28, 0.06) 0px,
-      rgba(15, 30, 28, 0.06) 1px,
-      transparent 1px,
-      transparent 28px
-    );
-  }
-  .bar-col {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 5px;
-    height: 100%;
-  }
-  .bar-val {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--ink-muted);
-    transition: opacity 0.25s;
-  }
-  .bar-fill {
-    display: block;
-    width: 100%;
-    max-width: 44px;
-    border-radius: 6px 6px 2px 2px;
-    transition: height 0.55s var(--ease), background 0.35s var(--ease);
-  }
-  .bar-lbl { font-size: 11px; color: var(--ink-muted); font-weight: 500; }
-
-  .insight-box {
-    border-radius: 12px;
-    padding: 12px 14px;
-    border: 1px solid;
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
-  }
-  .insight-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    margin-top: 1px;
-  }
-  .dash-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    color: var(--ink-muted);
-  }
-
-  /* ===== TECH STACK STRIP ===== */
-  .stack-strip {
-    background: #0D2925;
-    border-top: 1px solid var(--border-dark);
-    border-bottom: 1px solid var(--border-dark);
-    padding: 18px 0;
-  }
-  .stack-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px 24px;
-  }
-  .stack-label {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-light-muted);
-  }
-  .stack-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .stack-tag {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--ink-light);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--border-dark);
-    padding: 6px 12px;
-    border-radius: 8px;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .stack-tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-bright); }
-
-  /* ===== SECTION WRAPPERS ===== */
-  .sec-pad { padding: 92px 0; }
-  .sec-head {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    max-width: 720px;
-  }
-  .sec-head h2 { font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; }
-  .sec-head p { color: var(--ink-muted); font-size: 17px; }
-
-  /* ===== SERVICES ===== */
-  .services-layout {
-    display: grid;
-    grid-template-columns: 0.85fr 1.55fr;
-    gap: 48px;
-    align-items: start;
-  }
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-  .svc-card {
-    background: var(--bg-white);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-md);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
-  }
-  .svc-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-    border-color: rgba(34, 160, 142, 0.45);
-  }
-  .svc-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: var(--teal-soft);
-    color: #0E4D44;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 4px;
-  }
-  .svc-card h3 { font-size: 20px; font-weight: 700; }
-  .svc-card p { color: var(--ink-muted); font-size: 15px; }
-
-  /* ===== CALCULATOR (DARK TECH) ===== */
-  .calc-sec {
-    position: relative;
-    background:
-      radial-gradient(700px 420px at 15% 20%, rgba(34, 160, 142, 0.18), transparent 65%),
-      linear-gradient(180deg, #071917 0%, #0C2622 100%);
-    color: var(--ink-light);
-    overflow: hidden;
-  }
-  .calc-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.08fr;
-    gap: 44px;
-    align-items: center;
-    margin-top: 38px;
-  }
-  .calc-controls {
-    background: var(--bg-dark-card);
-    border: 1px solid var(--border-dark);
-    border-radius: var(--radius-lg);
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    backdrop-filter: blur(10px);
-  }
-  .slider-group { display: flex; flex-direction: column; gap: 10px; }
-  .slider-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .slider-head label { font-weight: 500; font-size: 15.5px; color: var(--ink-light); }
-  .slider-val {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: 17px;
-    color: var(--amber);
-    background: rgba(242, 179, 61, 0.12);
-    border: 1px solid rgba(242, 179, 61, 0.25);
-    padding: 3px 10px;
-    border-radius: 7px;
-  }
-  input[type="range"] {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 8px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--amber) var(--pct, 50%), rgba(255,255,255,0.16) var(--pct, 50%));
-    outline: none;
-    cursor: pointer;
-  }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: #fff;
-    border: 4px solid var(--amber);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-    transition: transform 0.18s var(--ease);
-  }
-  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
-  input[type="range"]::-moz-range-thumb {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: #fff;
-    border: 4px solid var(--amber);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-  }
-
-  .calc-results {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .metric-card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--border-dark);
-    border-radius: var(--radius-md);
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .metric-card.highlight {
-    background: linear-gradient(145deg, rgba(242, 179, 61, 0.14), rgba(18, 52, 46, 0.55));
-    border-color: rgba(242, 179, 61, 0.35);
-  }
-  .metric-lbl { font-size: 13.5px; color: var(--ink-light-muted); }
-  .metric-num {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(32px, 3vw, 42px);
-    line-height: 1.05;
-    color: #fff;
-  }
-  .metric-card.highlight .metric-num { color: var(--amber); }
-  .metric-sub { font-size: 13.5px; color: var(--ink-light-muted); }
-  .calc-cta-bar {
-    grid-column: 1 / -1;
-    background: rgba(45, 212, 191, 0.08);
-    border: 1px solid rgba(45, 212, 191, 0.25);
-    border-radius: var(--radius-md);
-    padding: 20px 22px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-  }
-  .calc-note { grid-column: 1 / -1; font-size: 13px; color: var(--ink-light-muted); opacity: 0.85; }
-
-  /* ===== METHODOLOGY TIMELINE ===== */
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    margin-top: 40px;
-    position: relative;
-  }
-  .step-card {
-    background: var(--bg-white);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-lg);
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    box-shadow: var(--shadow-sm);
-    position: relative;
-    transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
-  }
-  .step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-  .step-card.featured {
-    background: linear-gradient(155deg, #0B2521 0%, #123B34 100%);
-    color: var(--ink-light);
-    border-color: rgba(45, 212, 191, 0.28);
-  }
-  .step-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .step-num {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: 15px;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--teal-soft);
-    color: #0E4D44;
-  }
-  .step-card.featured .step-num { background: rgba(242, 179, 61, 0.16); color: var(--amber); border: 1px solid rgba(242, 179, 61, 0.35); }
-  .step-pill {
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: var(--bg-light);
-    color: #0E4D44;
-  }
-  .step-card.featured .step-pill { background: var(--amber); color: var(--ink-dark); }
-  .step-card h3 { font-size: 22px; }
-  .step-card p { color: var(--ink-muted); font-size: 15.5px; }
-  .step-card.featured p { color: var(--ink-light-muted); }
-
-  /* ===== DIAGNOSTIC QUIZ ===== */
-  .quiz-sec {
-    background: var(--bg-white);
-    border-block: 1px solid var(--border-light);
-  }
-  .quiz-layout {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 48px;
-    align-items: start;
-  }
-  .quiz-box {
-    background: var(--bg-light);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-lg);
-    padding: 30px;
-    box-shadow: var(--shadow-sm);
-  }
-  .quiz-anim { animation: fadeSlide 0.32s var(--ease); }
-  @keyframes fadeSlide {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .progress-track {
-    height: 7px;
-    background: #DCE5E1;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--teal), var(--teal-bright));
-    border-radius: 999px;
-    transition: width 0.35s var(--ease);
-  }
-  .opt {
-    width: 100%;
-    text-align: left;
-    background: var(--bg-white);
-    border: 1.5px solid #D1DDD8;
-    border-radius: 11px;
-    padding: 14px 16px;
-    font: 500 15.5px var(--font-body);
-    color: var(--ink-dark);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    transition: all 0.2s var(--ease);
-  }
-  .opt:hover {
-    border-color: var(--teal);
-    background: #FAFCFB;
-    transform: translateX(3px);
-  }
-  .opt.selected {
-    border-color: #0E3B36;
-    background: var(--teal-soft);
-    font-weight: 600;
-  }
-  .opt-radio {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 2px solid #B6C7C1;
-    flex: none;
-    display: grid;
-    place-items: center;
-  }
-  .opt.selected .opt-radio { border-color: #0E3B36; background: #0E3B36; }
-  .opt.selected .opt-radio::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
-
-  /* ===== BENEFITS ===== */
-  .benefits-layout {
-    display: grid;
-    grid-template-columns: 0.85fr 1.35fr;
-    gap: 48px;
-    align-items: center;
-  }
-  .benefits-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-  .benefit-item {
-    background: var(--bg-white);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-md);
-    padding: 20px;
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-  }
-  .check-badge {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: var(--teal-soft);
-    color: #0E4D44;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-  }
-
-  /* ===== ABOUT & TYPICAL SCENARIOS ===== */
-  .about-sec {
-    background: linear-gradient(180deg, #0B2521 0%, #071917 100%);
-    color: var(--ink-light);
-  }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: 44px;
-    align-items: center;
-  }
-  .profile-card {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .profile-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 4px;
-  }
-  .scenarios-card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border-dark);
-    border-radius: var(--radius-lg);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .scenario-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 14px;
-    background: rgba(255, 255, 255, 0.04);
-    border-radius: 10px;
-    border: 1px solid rgba(169, 194, 188, 0.1);
-  }
-  .scenario-row b { display: block; font-size: 14.5px; color: #fff; }
-  .scenario-row span { font-size: 13.5px; color: var(--ink-light-muted); }
-  .scenario-tag {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--teal-bright);
-    background: rgba(45, 212, 191, 0.12);
-    padding: 4px 9px;
-    border-radius: 6px;
-    white-space: nowrap;
-  }
-
-  /* ===== CONTACT ===== */
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 48px;
-    align-items: start;
-  }
-  .contact-card {
-    background: var(--bg-white);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-lg);
-    padding: 30px;
-    box-shadow: var(--shadow-md);
-  }
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .field { display: flex; flex-direction: column; gap: 6px; }
-  .field.full { grid-column: 1 / -1; }
-  .field label { font-weight: 600; font-size: 14.5px; color: var(--ink-dark); }
-  .field input, .field select, .field textarea {
-    padding: 12px 14px;
-    border: 1.5px solid #CEDAD5;
-    border-radius: 10px;
-    font: inherit;
-    font-size: 15.5px;
-    color: var(--ink-dark);
-    background: #FAFDFC;
-    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-  }
-  .field input:focus, .field select:focus, .field textarea:focus {
-    outline: none;
-    border-color: var(--teal);
-    background: #fff;
-    box-shadow: 0 0 0 4px rgba(34, 160, 142, 0.14);
-  }
-  .contact-links {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 8px;
-  }
-  .contact-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 16px;
-    background: var(--bg-white);
-    border: 1px solid var(--border-light);
-    border-radius: 12px;
-    text-decoration: none;
-    font-weight: 600;
-    color: var(--ink-dark);
-    width: fit-content;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .contact-pill:hover { border-color: var(--teal); transform: translateX(3px); }
-
-  /* ===== FOOTER ===== */
-  footer {
-    background: #061311;
-    color: var(--ink-light-muted);
-    border-top: 1px solid var(--border-dark);
-    padding: 32px 0;
-    font-size: 14.5px;
-  }
-  .foot-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 28px;
-  }
-  .foot-links { display: flex; gap: 22px; }
-  .foot-links a { color: var(--ink-light-muted); text-decoration: none; }
-  .foot-links a:hover { color: var(--teal-bright); }
-
-  /* ===== SCROLL REVEAL ===== */
-  .reveal {
-    opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
-  }
-  .reveal.in { opacity: 1; transform: translateY(0); }
-
-  /* ===== RESPONSIVE ===== */
-  @media (max-width: 960px) {
-    .hero-grid, .services-layout, .calc-grid, .quiz-layout, .benefits-layout, .about-grid, .contact-grid {
-      grid-template-columns: 1fr;
-    }
-    .steps-grid { grid-template-columns: 1fr; }
-    .hero-grid { padding: 44px 0 60px; gap: 38px; }
-    .sec-pad { padding: 68px 0; }
-  }
-  @media (max-width: 720px) {
-    .nav-toggle { display: inline-flex; }
-    .nav-links {
-      display: none;
-      position: absolute;
-      top: 72px;
-      left: 0;
-      right: 0;
-      background: #071917;
-      border-bottom: 1px solid var(--border-dark);
-      flex-direction: column;
-      align-items: stretch;
-      padding: 18px 28px 24px;
-      gap: 14px;
-    }
-    .nav-links.open { display: flex; }
-    .services-grid, .benefits-grid, .kpi-grid, .calc-results, .form-grid {
-      grid-template-columns: 1fr;
-    }
-    .hero-pillars { grid-template-columns: 1fr; gap: 12px; }
-    .container { padding: 0 20px; }
-    .scenario-row { flex-direction: column; align-items: flex-start; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .pulse-dot::after { animation: none; }
-    * { transition-duration: 0.01ms !important; }
+  @media (max-width:760px){
+    nav ul{display:none}
+    .about{grid-template-columns:1fr}
+    header{padding:64px 0 48px}
   }
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+  <symbol id="i-code" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8h19"/><path d="M7 12.5l2.5 2-2.5 2M12 16.5h4.5"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 20.5h18"/><rect x="5" y="12" width="3" height="6" rx=".8"/><rect x="10.5" y="8" width="3" height="10" rx=".8"/><rect x="16" y="4" width="3" height="14" rx=".8"/></symbol>
+  <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M17.5 5H6.5l6 7-6 7h11"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M6.8 7l3.4 4M6.8 17l3.4-4M13.8 11l3.4-3M13.8 13l3.4 3"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 4v16M15 4v16"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="6" height="5" rx="1.2"/><rect x="15.5" y="9.5" width="6" height="5" rx="1.2"/><rect x="2.5" y="15.5" width="6" height="5" rx="1.2"/><path d="M8.5 6h3.5v6h3.5M8.5 18h3.5v-6"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.3"/></symbol>
+  <symbol id="i-etl" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 2.5 2L17 7.5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2.1 2.8.9 2.8 2.1-1.2 2-2.8 2c-1.2 0-2.3-.5-2.8-1.4M12 6v1.8M12 16.2V18"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 4.5a4.5 4.5 0 00-4.2 6.1L4 16.9 7.1 20l6.3-6.3a4.5 4.5 0 006.1-4.2l-2.7 2.7-2.6-.6-.6-2.6z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 15.5h6M9 19h4"/></symbol>
+  </defs>
+</svg>
 
-  <!-- NAVBAR -->
-  <div class="nav-wrap">
-    <nav class="container nav" aria-label="Principal">
-      <a href="#" class="brand">
-        <span class="brand-bars" aria-hidden="true">
-          <i style="height:9px;background:#22A08E;"></i>
-          <i style="height:15px;background:#2DD4BF;"></i>
-          <i style="height:22px;background:#F2B33D;"></i>
-          <i style="height:12px;background:#22A08E;"></i>
-        </span>
-        Ciframática
-      </a>
-      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <div class="nav-links" id="navLinks">
-        <a href="#servicios">Servicios</a>
-        <a href="#calculadora">Calculadora</a>
-        <a href="#metodologia">Metodología</a>
-        <a href="#diagnostico">Autodiagnóstico</a>
-        <a href="#contacto" class="btn btn-primary" style="padding:9px 18px;font-size:14.5px;">Conversemos</a>
-      </div>
-    </nav>
+<nav>
+  <div class="wrap">
+    <a class="brand mono" href="#">daniel<span>.sierra</span></a>
+    <ul>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
   </div>
+</nav>
 
-  <!-- HERO -->
-  <header class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow eyebrow-dark">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          Analítica &amp; Automatización · Ecuador
-        </span>
-        <h1>Tus reportes, listos <span>antes de que llegues</span> a la oficina.</h1>
-        <p class="hero-lead">Limpiamos tus datos, automatizamos el armado de reportes y te entregamos KPIs en Power BI que se actualizan solos. Tener el control de tu negocio nunca fue tan simple.</p>
-        <div class="hero-actions">
-          <a href="#diagnostico" class="btn btn-primary">
-            Hacer el autodiagnóstico gratis
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-          <a href="#calculadora" class="btn btn-ghost-dark">Calcular mi ahorro</a>
-        </div>
-        <div class="hero-pillars">
-          <div><b>Datos limpios</b>En una sola fuente confiable</div>
-          <div><b>Reportes automáticos</b>Sin copiar y pegar cada mañana</div>
-          <div><b>Alertas a tiempo</b>Aviso cuando algo sale de meta</div>
-        </div>
-      </div>
+<header>
+  <div class="wrap">
+    <span class="tag mono">● Analista de Datos · Guayaquil, Ecuador</span>
+    <h1>Convierto datos operativos en <em>decisiones de negocio</em>.</h1>
+    <p class="lead">Construyo dashboards, pipelines ETL con Python y SQL Server, y modelos predictivos que ayudan a gerencia y operaciones a ver lo que pasa y actuar a tiempo.</p>
+    <div class="cta">
+      <a class="btn primary" href="#proyectos">Ver dashboards</a>
+      <a class="btn ghost" href="https://github.com/DanielSierraBI" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/disierra23" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg><div><b>Power BI · DAX</b><small>Dashboards gerenciales</small></div></div>
+      <div class="stat"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg><div><b>SQL Server</b><small>T-SQL, modelado y auditoría</small></div></div>
+      <div class="stat"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><div><b>Python</b><small>ETL, pandas, automatización</small></div></div>
+      <div class="stat"><svg class="ico" aria-hidden="true"><use href="#i-net"/></svg><div><b>Modelos predictivos</b><small>Random Forest, regresión</small></div></div>
+    </div>
+  </div>
+</header>
 
-      <!-- INTERACTIVE DASHBOARD -->
-      <div class="dash-shell">
-        <div class="dash">
-          <div class="dash-top">
-            <div class="dash-title">
-              <span class="dash-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              Centro de control
-            </div>
-            <div role="group" aria-label="Comparar reporte" class="segmented">
-              <button type="button" id="bAuto" class="tg">Con Ciframática</button>
-              <button type="button" id="bManual" class="tg">Antes: a mano</button>
-            </div>
-          </div>
+<section id="proyectos">
+  <div class="wrap">
+    <h2>Proyectos</h2>
+    <p class="sub">Dashboards de distintas áreas del negocio. Algunos parten de mi trabajo real en el sector acuícola; todos usan datos sintéticos o anonimizados.</p>
 
-          <div id="kpis" class="kpi-grid"></div>
-
-          <div class="chart-box">
-            <div class="chart-head">
-              <b id="chartT"></b>
-              <span id="statusWrap" class="status-pill">
-                <span id="statusDot" class="pulse-dot ok" aria-hidden="true"></span>
-                <span id="status"></span>
-              </span>
-            </div>
-            <div id="bars" class="bars" aria-hidden="true"></div>
-          </div>
-
-          <div id="ins" class="insight-box">
-            <div id="insIcon" class="insight-icon" aria-hidden="true"></div>
-            <div>
-              <b id="insT" style="font-size:14px;display:block;margin-bottom:2px;"></b>
-              <span id="insD" style="font-size:13px;color:#2B3D39;"></span>
-            </div>
-          </div>
-
-          <div class="dash-foot">
-            <span>Ejemplo ilustrativo con datos ficticios.</span>
-            <span class="mono" style="font-size:11.5px;opacity:0.8;">LIVE PREVIEW</span>
-          </div>
-        </div>
-      </div>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">Todos</button>
+      <button data-f="ger">Gerencial</button>
+      <button data-f="com">Comercial</button>
+      <button data-f="sc">Cadena de suministro</button>
+      <button data-f="fin">Finanzas</button>
+      <button data-f="ops">Operaciones</button>
+      <button data-f="ml">Modelos predictivos</button>
     </div>
 
-    <!-- TECH STACK STRIP -->
-    <div class="stack-strip">
-      <div class="container stack-inner">
-        <span class="stack-label">Conectamos y potenciamos tu ecosistema</span>
-        <div class="stack-tags">
-          <span class="stack-tag"><i></i>Power BI</span>
-          <span class="stack-tag"><i></i>SQL Server</span>
-          <span class="stack-tag"><i></i>Python</span>
-          <span class="stack-tag"><i></i>Excel &amp; Power Query</span>
-          <span class="stack-tag"><i></i>ERPs</span>
-          <span class="stack-tag"><i></i>Alertas WhatsApp / Email</span>
+    <div class="grid" id="grid">
+
+      <article class="card" data-k="ger">
+        <div class="thumb"><img src="proyectos/01-gerencial-comparativo-2025-2026/img/portada.png" alt="Gestión anual y comparativo 2025 vs 2026" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <div class="body">
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-brief"/></svg>Dashboard gerencial · Dashboard</span>
+          <h3>Gestión anual y comparativo 2025 vs 2026</h3>
+          <p>Resumen ejecutivo para gerencia general: indicadores clave de la división, pedidos por rubro y zona, y variación entre periodos en una sola vista.</p>
+          <div class="impact"><b>KPIs:</b> Variación interanual por rubro y zona, top proveedores, cumplimiento del plan</div>
+          <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Time intelligence</span><span class="chip">Python</span></div>
+          <div class="links"><a href="dashboards/gerencial.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/01-gerencial-comparativo-2025-2026/">Ver código</a></div>
         </div>
-      </div>
+      </article>
+
+      <article class="card" data-k="sc">
+        <div class="thumb"><img src="proyectos/02-tiempos-entrega-supply-chain/img/portada.png" alt="Tiempos de entrega y cumplimiento de pedidos" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <div class="body">
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Cadena de suministro · Dashboard</span>
+          <h3>Tiempos de entrega y cumplimiento de pedidos</h3>
+          <p>Seguimiento del ciclo pedido → despacho → entrega para un e-commerce: lead time, entregas a tiempo, retrasos por transportista, ciudad y categoría.</p>
+          <div class="impact"><b>KPIs:</b> Lead time promedio, % OTIF (a tiempo y completo), pedidos atrasados, costo de envío</div>
+          <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">SQL Server</span><span class="chip">Datos sintéticos</span></div>
+          <div class="links"><a href="dashboards/entregas.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/02-tiempos-entrega-supply-chain/">Ver código</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-k="com">
+        <div class="thumb"><img src="proyectos/03-ventas-retail/img/portada.png" alt="Dashboard comercial de ventas retail" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <div class="body">
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>Comercial · Dashboard</span>
+          <h3>Dashboard comercial de ventas retail</h3>
+          <p>Desempeño de ventas por tienda, vendedor, categoría y canal, con comparación contra meta y contra el año anterior.</p>
+          <div class="impact"><b>KPIs:</b> Ventas vs meta, ticket promedio, margen bruto, top productos, ventas por canal</div>
+          <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Modelo estrella</span><span class="chip">Datos sintéticos</span></div>
+          <div class="links"><a href="dashboards/ventas.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/03-ventas-retail/">Ver código</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-k="sc">
+        <div class="thumb"><img src="proyectos/04-inventario-proveedores/img/portada.png" alt="Análisis de inventario, compras y proveedores" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <div class="body">
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Inventario y compras · Dashboard</span>
+          <h3>Análisis de inventario, compras y proveedores</h3>
+          <p>Movimientos de inventario (entradas, salidas, ajustes), rotación de materiales, stock crítico y desempeño de proveedores en precio y plazo.</p>
+          <div class="impact"><b>KPIs:</b> Rotación, días de inventario, stock bajo mínimo, compras por proveedor, variación de precio</div>
+          <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Python</span><span class="chip">pandas</span></div>
+          <div class="links"><a href="dashboards/inventario.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/04-inventario-proveedores/">Ver código</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-k="fin">
+        <div class="thumb"><img src="proyectos/05-financiero/img/portada.png" alt="Dashboard financiero" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <div class="body">
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Finanzas · Dashboard</span>
+          <h3>Dashboard financiero</h3>
+          <p>Estado de resultados, presupuesto vs real, gastos por centro de costo y flujo de caja mensual, con detalle desde el total hasta la cuenta.</p>
+          <div class="impact"><b>KPIs:</b> Ingresos, EBITDA, margen neto, desviación presupuestaria, gasto por centro de costo</div>
+          <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Excel</span><span class="chip">Datos sintéticos</span></div>
+          <div class="links"><a href="dashboards/financiero.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/05-financiero/">Ver código</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-k="ops">
+        <div class="thumb"><img src="proyectos/06-operatividad-mantenimiento/img/portada.png" alt="Control de operatividad y mantenimiento de maquinaria" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <div class="body">
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg>Operaciones · Dashboard</span>
+          <h3>Control de operatividad y mantenimiento de maquinaria</h3>
+          <p>Disponibilidad de equipos, horas de operación, paradas, mantenimientos preventivos vs correctivos y órdenes pendientes por equipo y zona.</p>
+          <div class="impact"><b>KPIs:</b> Disponibilidad %, MTBF, MTTR, cumplimiento del plan preventivo, costo de mantenimiento</div>
+          <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">SQL Server</span></div>
+          <div class="links"><a href="dashboards/mantenimiento.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/06-operatividad-mantenimiento/">Ver código</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-k="ops">
+        <div class="thumb"><img src="proyectos/07-consumo-combustible-energia/img/portada.png" alt="Monitoreo de consumo de combustible y energía" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <div class="body">
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>Consumo de recursos · Dashboard</span>
+          <h3>Monitoreo de consumo de combustible y energía</h3>
+          <p>Consumo de diésel y energía eléctrica por equipo, zona y periodo: rendimiento, costo y alertas cuando un consumo se sale de lo normal.</p>
+          <div class="impact"><b>KPIs:</b> Galones y kWh por periodo, costo por unidad producida, consumo vs línea base, desvíos</div>
+          <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Python</span><span class="chip">Datos sintéticos</span></div>
+          <div class="links"><a href="dashboards/consumo.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/07-consumo-combustible-energia/">Ver código</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-k="ml">
+        <div class="thumb"><img src="proyectos/08-modelo-predictivo/img/portada.png" alt="[Nombre de tu modelo predictivo]" onerror="this.replaceWith('Captura pendiente')"></div>
+        <div class="body">
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-net"/></svg>Modelo predictivo · Python</span>
+          <h3>[Nombre de tu modelo predictivo]</h3>
+          <p>[Qué se predice, con qué datos y para qué decisión. Ejemplo: Random Forest para anticipar fallas de equipos o el consumo de combustible.]</p>
+          <div class="impact"><b>KPIs:</b> [Métrica del modelo: R², MAE, precisión]</div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">Random Forest</span></div>
+          <div class="links"><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/08-modelo-predictivo/">Ver caso →</a></div>
+        </div>
+      </article>
+
     </div>
-  </header>
+  </div>
+</section>
 
-  <!-- SERVICIOS -->
-  <section id="servicios" class="sec-pad">
-    <div class="container services-layout">
-      <div class="sec-head reveal">
-        <span class="eyebrow eyebrow-light">Servicios</span>
-        <h2>De datos desordenados a claridad para decidir</h2>
-        <p>Cubrimos todo el ciclo del dato: desde la limpieza en la fuente hasta la automatización y los tableros ejecutivos.</p>
-      </div>
-      <div class="services-grid">
-        <article class="svc-card reveal">
-          <div class="svc-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
-          </div>
-          <h3>Limpieza y orden de datos</h3>
-          <p>Quitamos duplicados y formatos inconsistentes para tener una única fuente confiable.</p>
-        </article>
-        <article class="svc-card reveal">
-          <div class="svc-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          </div>
-          <h3>Automatización de reportes</h3>
-          <p>Se acabó el copiar y pegar: el reporte se arma y se envía solo.</p>
-        </article>
-        <article class="svc-card reveal">
-          <div class="svc-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 16v-5M12 16V8M16 16v-3"/></svg>
-          </div>
-          <h3>Dashboards y KPIs en Power BI</h3>
-          <p>Los indicadores que importan en producción, ventas y finanzas, actualizados cada día.</p>
-        </article>
-        <article class="svc-card reveal">
-          <div class="svc-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5L11 15M15.5 7.5L13 15"/></svg>
-          </div>
-          <h3>Pipelines de datos</h3>
-          <p>Unimos Excel, ERP y bases SQL con cargas programadas.</p>
-        </article>
-        <article class="svc-card reveal">
-          <div class="svc-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
-          </div>
-          <h3>Mejora de procesos</h3>
-          <p>Mapeamos el proceso, ubicamos cuellos de botella y priorizamos qué automatizar.</p>
-        </article>
-        <article class="svc-card reveal">
-          <div class="svc-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>
-          </div>
-          <h3>Análisis y modelos predictivos</h3>
-          <p>Causa raíz, escenarios y pronósticos con tus propios datos.</p>
-        </article>
-      </div>
+<section id="pipeline">
+  <div class="wrap">
+    <h2>Pipeline ETL automatizado</h2>
+    <p class="sub">Los 7 dashboards se alimentan de un mismo pipeline en Python que corre solo cada semana con GitHub Actions.</p>
+    <div class="flow">
+      <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span class="n mono">01 · EXTRACCIÓN</span><h3>Fuentes crudas</h3><p>CSV y 69 archivos Excel por bodega y mes, con encabezados distintos.</p></div>
+      <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-etl"/></svg><span class="n mono">02 · LIMPIEZA</span><h3>Reglas de calidad</h3><p>Duplicados, fechas en 3 formatos, textos, números como texto, nulos y reglas de negocio.</p></div>
+      <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg><span class="n mono">03 · CARGA</span><h3>Modelo estrella</h3><p>Tablas de hechos y dimensiones listas para Power BI o SQL Server.</p></div>
+      <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg><span class="n mono">04 · INDICADORES</span><h3>KPIs por área</h3><p>OTIF, MTBF, margen, rotación, EBITDA, consumo anómalo y más.</p></div>
+      <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg><span class="n mono">05 · SALIDAS</span><h3>Dashboards y reportes</h3><p>Dashboards HTML, reporte ejecutivo HTML y Excel con el registro de calidad.</p></div>
     </div>
-  </section>
-
-  <!-- CALCULADORA -->
-  <section id="calculadora" class="calc-sec sec-pad">
-    <div class="container">
-      <div class="sec-head reveal">
-        <span class="eyebrow eyebrow-dark">Simulador de impacto</span>
-        <h2 style="color:#fff;">¿Cuánto tiempo recupera tu empresa?</h2>
-        <p style="color:var(--ink-light-muted);">Mueve los controles según la realidad de tu equipo y mira el impacto de automatizar tus reportes.</p>
-      </div>
-
-      <div class="calc-grid">
-        <div class="calc-controls reveal">
-          <div class="slider-group">
-            <div class="slider-head">
-              <label for="h">Horas por semana armando reportes</label>
-              <span id="vh" class="slider-val"></span>
-            </div>
-            <input id="h" type="range" min="2" max="60" value="15">
-          </div>
-          <div class="slider-group">
-            <div class="slider-head">
-              <label for="s">Fuentes de datos dispersas</label>
-              <span id="vs" class="slider-val"></span>
-            </div>
-            <input id="s" type="range" min="1" max="15" value="5">
-          </div>
-          <div class="slider-group">
-            <div class="slider-head">
-              <label for="c">Costo por hora de quien arma el reporte</label>
-              <span id="vc" class="slider-val"></span>
-            </div>
-            <input id="c" type="range" min="3" max="40" value="6">
-          </div>
-        </div>
-
-        <div class="calc-results reveal">
-          <div class="metric-card">
-            <span class="metric-lbl">Horas liberadas al año</span>
-            <span class="metric-num" id="yearly"></span>
-            <span class="metric-sub">Unas <b id="days" style="color:#fff;"></b> jornadas de trabajo</span>
-          </div>
-          <div class="metric-card highlight">
-            <span class="metric-lbl">Valor de ese tiempo al año</span>
-            <span class="metric-num" id="money"></span>
-            <span class="metric-sub">Tiempo para analizar, no para copiar</span>
-          </div>
-          <div class="calc-cta-bar">
-            <span id="simMsg" style="font-weight:600;max-width:360px;color:#fff;"></span>
-            <button type="button" id="applyCalc" class="btn btn-primary" style="padding:11px 18px;">Automatizar mi caso</button>
-          </div>
-          <span class="calc-note">Estimación orientativa: supone automatizar el 70% del armado durante 52 semanas. Se confirma en el diagnóstico.</span>
-        </div>
-      </div>
+    <div class="pipe-cta">
+      <a class="btn primary" href="reportes/ultimo.html">Ver último reporte automático</a>
+      <a class="btn ghost" href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/pipeline" target="_blank" rel="noopener">Ver código del pipeline</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- METODOLOGÍA -->
-  <section id="metodologia" class="sec-pad">
-    <div class="container">
-      <div class="sec-head reveal">
-        <span class="eyebrow eyebrow-light">Metodología</span>
-        <h2>De datos crudos a control total en 3 fases</h2>
-        <p>Empezamos con una conversación gratuita y un Diagnóstico 360 con el mapa de tus procesos. De ahí sale tu plan, sin proyectos eternos ni tecnicismos.</p>
-      </div>
-      <div class="steps-grid">
-        <div class="step-card reveal">
-          <div class="step-top">
-            <span class="step-num">01</span>
-            <span class="step-pill">Orden en la fuente</span>
-          </div>
-          <h3>Diagnóstico y limpieza</h3>
-          <p>Auditamos tus fuentes, detectamos cuellos de botella y dejamos tus datos listos para confiar en ellos.</p>
-        </div>
-        <div class="step-card reveal">
-          <div class="step-top">
-            <span class="step-num">02</span>
-            <span class="step-pill">Cero copiar y pegar</span>
-          </div>
-          <h3>Automatización y flujos</h3>
-          <p>Conectamos tus herramientas y automatizamos la carga y el armado de reportes, con alertas por correo o WhatsApp.</p>
-        </div>
-        <div class="step-card featured reveal">
-          <div class="step-top">
-            <span class="step-num">03</span>
-            <span class="step-pill">Decisiones claras</span>
-          </div>
-          <h3>KPIs y dashboard ejecutivo</h3>
-          <p>Tus indicadores críticos en Power BI, al día, para que decidas con seguridad.</p>
-        </div>
-      </div>
+<section id="habilidades">
+  <div class="wrap">
+    <h2>Habilidades</h2>
+    <p class="sub">Herramientas con las que trabajo a diario.</p>
+    <div class="skills">
+      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-bars"/></svg></div><h3>Business Intelligence</h3><p>Power BI, DAX con variables, modelado dimensional, Power Query, diseño de dashboards para gerencia.</p><div class="tools"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span></div></div>
+      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-db"/></svg></div><h3>Bases de datos</h3><p>SQL Server (T-SQL), CTEs, funciones de ventana, consultas eficientes y auditoría de calidad de datos.</p><div class="tools"><span class="chip">SQL Server</span><span class="chip">T-SQL</span></div></div>
+      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-code"/></svg></div><h3>Python</h3><p>pandas, openpyxl, automatización de procesos ETL, limpieza de datos con manejo seguro de nulos.</p><div class="tools"><span class="chip">pandas</span><span class="chip">openpyxl</span><span class="chip">Chart.js</span></div></div>
+      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-net"/></svg></div><h3>Modelos predictivos</h3><p>Random Forest, regresión, evaluación de modelos y traducción de resultados a impacto en el negocio.</p><div class="tools"><span class="chip">scikit-learn</span><span class="chip">Random Forest</span></div></div>
+      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-grid"/></svg></div><h3>Excel avanzado</h3><p>VBA, macros, tablas dinámicas y automatización de reportes recurrentes.</p><div class="tools"><span class="chip">VBA</span><span class="chip">Macros</span></div></div>
+      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-flow"/></svg></div><h3>Automatización</h3><p>Pipelines programados, integración de fuentes y reportes que se generan solos.</p><div class="tools"><span class="chip">GitHub Actions</span><span class="chip">n8n</span></div></div>
+      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-gauge"/></svg></div><h3>Métricas de negocio</h3><p>KPIs operativos, financieros y comerciales: OTIF, MTBF, margen, rotación, cumplimiento de meta.</p><div class="tools"><span class="chip">KPIs</span><span class="chip">OKRs</span></div></div>
+      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-etl"/></svg></div><h3>Calidad de datos</h3><p>Duplicados, formatos mezclados, nulos y reglas de negocio, con registro de cada corrección.</p><div class="tools"><span class="chip">Data quality</span><span class="chip">Logs</span></div></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- AUTODIAGNÓSTICO -->
-  <section id="diagnostico" class="quiz-sec sec-pad">
-    <div class="container quiz-layout">
-      <div class="sec-head reveal">
-        <span class="eyebrow eyebrow-light">Autodiagnóstico · 2 min</span>
-        <h2>¿En qué nivel están los datos de tu empresa?</h2>
-        <p>Responde 6 preguntas y recibe tu nivel de madurez de datos, las horas que podrías recuperar y un primer paso concreto. Gratis y al instante.</p>
-        <p style="font-size:14px;color:var(--ink-muted);display:flex;align-items:center;gap:8px;margin-top:4px;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22A08E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          Tus respuestas no se guardan ni se envían, salvo que tú decidas mandarlas por WhatsApp.
-        </p>
-      </div>
-      <div class="quiz-box reveal">
-        <div id="quiz"></div>
-      </div>
+<section id="sobre-mi">
+  <div class="wrap about">
+    <div>
+      <h2>Sobre mí</h2>
+      <p class="sub" style="margin-bottom:20px">Licenciado en Gestión de la Información Gerencial.</p>
+      <p>Soy analista de datos en una empresa del sector acuícola en Ecuador. Mi trabajo es tomar información dispersa (archivos Excel por zona, sistemas que no se hablan entre sí, registros manuales) y convertirla en bases limpias y dashboards que la gerencia usa para decidir.</p>
+      <p>Me enfoco en soluciones limpias y escalables: primero auditar la calidad de los datos, luego automatizar lo repetitivo y al final mostrar los indicadores que de verdad mueven la operación.</p>
     </div>
-  </section>
-
-  <!-- BENEFICIOS -->
-  <section class="sec-pad">
-    <div class="container benefits-layout">
-      <div class="sec-head reveal">
-        <span class="eyebrow eyebrow-light">Por qué Ciframática</span>
-        <h2>Para líderes que necesitan respuestas, no más hojas de cálculo.</h2>
-        <p>Ciframática combina rigor técnico en datos con visión práctica de negocio.</p>
-      </div>
-      <div class="benefits-grid">
-        <div class="benefit-item reveal">
-          <div class="check-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
-          <div><b>Control centralizado</b><p style="color:var(--ink-muted);font-size:14.5px;margin-top:4px;">Todas las áreas hablando el mismo idioma de métricas.</p></div>
-        </div>
-        <div class="benefit-item reveal">
-          <div class="check-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
-          <div><b>A tu medida</b><p style="color:var(--ink-muted);font-size:14.5px;margin-top:4px;">Trabajamos con tus herramientas actuales, sin obligarte a cambiar de software.</p></div>
-        </div>
-        <div class="benefit-item reveal">
-          <div class="check-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
-          <div><b>Horas de vuelta</b><p style="color:var(--ink-muted);font-size:14.5px;margin-top:4px;">Tu equipo deja las tareas repetitivas y se enfoca en mejorar.</p></div>
-        </div>
-        <div class="benefit-item reveal">
-          <div class="check-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
-          <div><b>Crece contigo</b><p style="color:var(--ink-muted);font-size:14.5px;margin-top:4px;">Flujos y modelos preparados para más datos y más áreas.</p></div>
-        </div>
-      </div>
+    <div class="facts">
+      <div><span>Ubicación</span><b>Guayaquil, Ecuador</b></div>
+      <div><span>Rol</span><b>Analista de Datos</b></div>
+      <div><span>Sector</span><b>Acuicultura / Industria</b></div>
+      <div><span>Formación</span><b>Lic. Gestión de la Información</b></div>
+      <div><span>Universidad</span><b>Universidad de Guayaquil</b></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- DETRÁS DE CIFRAMÁTICA -->
-  <section class="about-sec sec-pad" style="padding:76px 0;">
-    <div class="container about-grid">
-      <div class="profile-card reveal">
-        <span class="eyebrow eyebrow-dark">Quién lidera tu proyecto</span>
-        <h2 style="font-size:clamp(28px,3vw,36px);color:#fff;">Detrás de Ciframática</h2>
-        <p style="color:var(--ink-light-muted);">Daniel Sierra, analista de datos en Guayaquil y Licenciado en Gestión de la Información Gerencial. Trabaja con SQL Server, Power BI y Python para convertir datos operativos en decisiones.</p>
-        <div class="profile-meta">
-          <span class="stack-tag">SQL Server</span>
-          <span class="stack-tag">Power BI</span>
-          <span class="stack-tag">Python</span>
-          <span class="stack-tag">Guayaquil · Remoto</span>
-        </div>
-      </div>
-
-      <div class="scenarios-card reveal">
-        <span class="mono" style="font-size:12px;color:var(--teal-bright);letter-spacing:0.06em;text-transform:uppercase;">Escenarios típicos que resolvemos</span>
-        <div class="scenario-row">
-          <div><b>Producción y planta</b><span>Consolidación de turnos, merma y cumplimiento de meta por línea.</span></div>
-          <span class="scenario-tag">Power BI + SQL</span>
-        </div>
-        <div class="scenario-row">
-          <div><b>Ventas y distribución</b><span>Cruce automático de facturación, cartera y cobertura por vendedor.</span></div>
-          <span class="scenario-tag">ERP → Reporte</span>
-        </div>
-        <div class="scenario-row">
-          <div><b>Finanzas y gerencia</b><span>Cierre semanal sin copiar Excels, con alertas automáticas de desvíos.</span></div>
-          <span class="scenario-tag">Flujo 07:00 AM</span>
-        </div>
-      </div>
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <h2>¿Hablamos?</h2>
+    <p class="sub">Estoy abierto a proyectos de dashboards, automatización y análisis de datos.</p>
+    <p class="sub" style="margin-top:-20px">¿Necesitas esto para tu empresa? Conoce <a href="ciframatica/">Ciframática</a>, mi servicio de dashboards y automatización para negocios.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:disierra23@gmail.com">disierra23@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/disierra23" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/DanielSierraBI" target="_blank" rel="noopener">GitHub</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- CONTACTO -->
-  <section id="contacto" class="sec-pad">
-    <div class="container contact-grid">
-      <div class="sec-head reveal">
-        <span class="eyebrow eyebrow-light">Contacto directo</span>
-        <h2>Cuéntanos qué quieres resolver</h2>
-        <p>Analizamos tu caso y te proponemos una ruta clara. Respondemos en menos de 24 horas hábiles.</p>
-        <div class="contact-links">
-          <a href="https://wa.me/593961765439" target="_blank" rel="noopener" class="contact-pill">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22A08E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            WhatsApp: +593 96 176 5439
-          </a>
-          <a href="mailto:disierra23@gmail.com" class="contact-pill">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22A08E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
-            disierra23@gmail.com
-          </a>
-        </div>
-      </div>
-
-      <div class="contact-card reveal">
-        <form id="lead" class="form-grid">
-          <div class="field">
-            <label for="n">Nombre</label>
-            <input id="n" required placeholder="Ej. María Pérez">
-          </div>
-          <div class="field">
-            <label for="e">Empresa</label>
-            <input id="e" placeholder="Ej. Distribuidora del Pacífico">
-          </div>
-          <div class="field">
-            <label for="mail">Correo</label>
-            <input id="mail" type="email" placeholder="nombre@empresa.com">
-          </div>
-          <div class="field">
-            <label for="p">Prioridad</label>
-            <select id="p">
-              <option>Todo: datos, flujos y KPIs</option>
-              <option>Limpieza de datos</option>
-              <option>Automatizar reportes</option>
-              <option>Dashboards y KPIs</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="m">¿Qué quieres resolver?</label>
-            <textarea id="m" rows="3" placeholder="Cuéntanos brevemente qué reportes te quitan más tiempo hoy..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary full" style="width:100%;padding:15px 24px;font-size:16px;">
-            Enviar y continuar en WhatsApp
-          </button>
-        </form>
-
-        <div id="ok" hidden style="padding:12px 0;">
-          <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;">
-            <div class="check-badge" style="width:44px;height:44px;border-radius:12px;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
-            </div>
-            <h3 style="font-size:26px;">Solicitud lista para WhatsApp</h3>
-            <p style="color:var(--ink-muted);">Gracias. Revisaremos tu caso y te escribiremos para coordinar la conversación inicial.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:4px;">
-              <a id="waFallback" href="#" target="_blank" rel="noopener" class="btn btn-primary">Abrir WhatsApp ahora</a>
-              <button type="button" id="again" class="btn btn-outline">Enviar otra consulta</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="container foot-inner">
-      <span>© Ciframática · Guayaquil, Ecuador. Dashboards, reportes y procesos que trabajan solos.</span>
-      <div class="foot-links">
-        <a href="https://linkedin.com/in/disierra23" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://wa.me/593961765439" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-    </div>
-  </footer>
+<footer><div class="wrap mono">© 2026 Daniel Sierra · Hecho con HTML y publicado en GitHub Pages</div></footer>
 
 <script>
-// ===== EDITA AQUÍ =====
-const WHATSAPP = '593961765439';
-// ======================
-const $ = id => document.getElementById(id);
-const G = '#127A64', R = '#D9384F';
-
-// Menú móvil
-const navToggle = $('navToggle'), navLinks = $('navLinks');
-navToggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', open);
-});
-navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  navLinks.classList.remove('open');
-  navToggle.setAttribute('aria-expanded', 'false');
-}));
-
-// Scroll reveal
-const io = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting) {
-      en.target.classList.add('in');
-      io.unobserve(en.target);
-    }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach((el, idx) => {
-  el.style.transitionDelay = (idx % 3) * 60 + 'ms';
-  io.observe(el);
-});
-
-// Panel interactivo de portada (con barras persistentes para animar altura)
-const MONTHS = ['Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Hoy'];
-$('bars').innerHTML = MONTHS.map((m, i) => `
-  <div class="bar-col">
-    <span class="bar-val" id="bv${i}"></span>
-    <i class="bar-fill" id="bf${i}" style="height:10%;"></i>
-    <span class="bar-lbl">${m}</span>
-  </div>
-`).join('');
-
-const views = {
-  auto: {
-    kpis: [
-      ['Calidad de datos', '99%', 'Validados', G, 'Sin duplicados'],
-      ['Armado del reporte', '0 min', 'Automático', G, 'Listo a las 07:00'],
-      ['Indicadores', 'Diarios', 'Al día', G, 'Una sola versión']
-    ],
-    bars: [55, 64, 72, 81, 90, 98],
-    chart: 'Cumplimiento de producción',
-    status: ['Sincronizado hoy 07:00', G],
-    ins: ['#E5F6F2', '#22A08E', '#0E4D44', 'Alerta enviada a las 07:00', 'La Línea 3 está bajo meta. El jefe de planta ya fue notificado.']
-  },
-  manual: {
-    kpis: [
-      ['Calidad de datos', '64%', 'Dispersos', R, 'Archivos duplicados'],
-      ['Armado del reporte', '3 h/día', 'Manual', R, 'Copiar y pegar en Excel'],
-      ['Indicadores', 'Semanal', 'Atrasados', R, 'Cada área con su cifra']
-    ],
-    bars: [42, 35, 48, 31, 39, 28],
-    chart: 'Visibilidad por área',
-    status: ['Desactualizado', R],
-    ins: ['#FDECEF', R, '#991B2E', 'El reporte de ayer aún no está listo', 'Producción y bodega reportan cifras distintas. Nadie sabe cuál es la correcta.']
-  }
-};
-
-function setView(v) {
-  const d = views[v], auto = v === 'auto';
-  $('kpis').innerHTML = d.kpis.map(k => `
-    <div class="kpi-card">
-      <span class="kpi-label">${k[0]}</span>
-      <span class="kpi-val">${k[1]}</span>
-      <span class="kpi-badge" style="color:${k[3]}">${k[2]}</span>
-      <span class="kpi-sub">${k[4]}</span>
-    </div>
-  `).join('');
-
-  d.bars.forEach((h, i) => {
-    const fill = $('bf' + i), val = $('bv' + i);
-    fill.style.height = h + '%';
-    fill.style.background = auto
-      ? (i === 5 ? 'linear-gradient(180deg,#F7C25B,#F2B33D)' : 'linear-gradient(180deg,#2DD4BF,#1E8E7E)')
-      : (i === 5 ? R : '#B4C1BC');
-    val.textContent = h + '%';
-  });
-
-  $('chartT').textContent = d.chart;
-  $('status').textContent = d.status[0];
-  $('status').style.color = d.status[1];
-  $('statusDot').className = 'pulse-dot ' + (auto ? 'ok' : 'danger');
-
-  const ins = $('ins');
-  ins.style.background = d.ins[0];
-  ins.style.borderColor = d.ins[1];
-  $('insT').style.color = d.ins[2];
-  $('insT').textContent = d.ins[3];
-  $('insD').textContent = d.ins[4];
-  $('insIcon').style.background = auto ? 'rgba(34,160,142,0.16)' : 'rgba(217,56,79,0.15)';
-  $('insIcon').style.color = d.ins[2];
-  $('insIcon').innerHTML = auto
-    ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>'
-    : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
-
-  $('bAuto').className = 'tg' + (auto ? ' active-auto' : '');
-  $('bManual').className = 'tg' + (!auto ? ' active-manual' : '');
-  $('bAuto').setAttribute('aria-pressed', auto);
-  $('bManual').setAttribute('aria-pressed', !auto);
-}
-$('bAuto').onclick = () => setView('auto');
-$('bManual').onclick = () => setView('manual');
-requestAnimationFrame(() => setView('auto'));
-
-// Calculadora con barra de progreso en sliders
-let lastCalcSummary = '';
-function updateSliderTrack(el) {
-  const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
-  el.style.setProperty('--pct', pct + '%');
-}
-function calc() {
-  const hEl = $('h'), sEl = $('s'), cEl = $('c');
-  [hEl, sEl, cEl].forEach(updateSliderTrack);
-  const h = +hEl.value, s = +sEl.value, c = +cEl.value;
-  const y = Math.round(h * 0.7 * 52);
-  const money = y * c;
-  $('vh').textContent = h + ' h/sem';
-  $('vs').textContent = s + (s === 1 ? ' fuente' : ' fuentes');
-  $('vc').textContent = '$' + c + '/h';
-  $('yearly').textContent = y.toLocaleString('es-EC') + ' h';
-  $('days').textContent = Math.round(y / 8);
-  $('money').textContent = '$' + money.toLocaleString('es-EC');
-  $('simMsg').textContent = s >= 8
-    ? `Unificar ${s} fuentes en un solo tablero cambia cómo decide tu equipo.`
-    : h >= 25
-      ? 'Con tantas horas manuales, automatizar se paga rápido.'
-      : 'De esperar el reporte a ver tus KPIs cada mañana.';
-  lastCalcSummary = `Estimamos ${h} h/sem armando reportes con ${s} fuentes de datos (ahorro estimado: ~${y.toLocaleString('es-EC')} h/año / $${money.toLocaleString('es-EC')}).`;
-}
-['h', 's', 'c'].forEach(id => $(id).addEventListener('input', calc));
-calc();
-
-$('applyCalc').addEventListener('click', () => {
-  $('p').value = 'Automatizar reportes';
-  $('m').value = lastCalcSummary;
-  $('contacto').scrollIntoView({ behavior: 'smooth' });
-  setTimeout(() => $('n').focus({ preventScroll: true }), 450);
-});
-
-// Autodiagnóstico
-const Q = [
-  ['¿A qué se dedica tu empresa?', ['Producción o industria', 'Comercio o distribución', 'Servicios', 'Otro']],
-  ['¿Dónde están hoy tus datos?', ['Papel y mensajes', 'Varios archivos de Excel', 'Un sistema, pero se exporta a Excel', 'Sistema conectado a dashboards']],
-  ['¿Cada cuánto se arma el reporte principal?', ['Todos los días', 'Cada semana', 'Cada mes']],
-  ['¿Cuántas horas por semana dedica tu equipo a armar reportes?', ['Menos de 5', '5 a 10', '11 a 20', 'Más de 20']],
-  ['¿Qué te duele más de tus reportes?', ['Se demoran demasiado', 'Tienen errores', 'Las cifras no coinciden entre áreas', 'No sirven para decidir']],
-  ['¿Cuándo quieres resolverlo?', ['Este mes', 'En los próximos 3 meses', 'Solo estoy explorando']]
-];
-const LV = ['Registro manual', 'Excel disperso', 'Datos en sistema, reporte manual', 'Reportes conectados'];
-const STEPS = [
-  'Define 3 indicadores clave y registra sus datos en un formato único.',
-  'Unifica columnas y nombres de tus archivos antes de automatizar la consolidación.',
-  'Conecta Power BI directo a tu sistema y elimina la exportación manual.',
-  'Revisa qué indicadores se usan de verdad para decidir y automatiza alertas.'
-];
-const PAINS = [
-  'Automatizar la carga y el armado suele recortar más el tiempo de entrega.',
-  'Validar los datos en la fuente evita corregir el mismo error cada semana.',
-  'Una sola fuente de datos y definiciones comunes alinean las cifras de todas las áreas.',
-  'Definir pocos KPIs ligados a decisiones concretas vuelve útil el reporte.'
-];
-const CTAS = ['Agendar mi conversación inicial', 'Enviar mi resultado por WhatsApp', 'Recibir ejemplos por WhatsApp'];
-
-let step = 0, ans = [];
-function quiz(focus) {
-  const box = $('quiz');
-  if (step < 6) {
-    const pct = Math.round((step / 6) * 100) + '%';
-    box.innerHTML = `
-      <div class="quiz-anim" style="display:flex;flex-direction:column;gap:14px;">
-        <div style="display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink-muted);">
-          <span class="mono" style="font-weight:600;">PREGUNTA ${step + 1} / 6</span>
-          <span class="mono">${pct}</span>
-        </div>
-        <div class="progress-track"><div class="progress-fill" style="width:${pct};"></div></div>
-        <b id="qt" tabindex="-1" style="font-size:20px;line-height:1.35;margin:4px 0 2px;">${Q[step][0]}</b>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          ${Q[step][1].map((o, j) => `
-            <button type="button" class="opt ${ans[step] === j ? 'selected' : ''}" data-j="${j}">
-              <span>${o}</span>
-              <span class="opt-radio" aria-hidden="true"></span>
-            </button>
-          `).join('')}
-        </div>
-        ${step > 0 ? '<button type="button" class="btn-link" id="qBack" style="align-self:flex-start;">← Volver a la pregunta anterior</button>' : ''}
-      </div>`;
-    box.querySelectorAll('.opt').forEach(b => b.onclick = () => { ans[step] = +b.dataset.j; step++; quiz(true); });
-    if ($('qBack')) $('qBack').onclick = () => { step--; quiz(true); };
-  } else {
-    const lv = ans[1];
-    const msg = 'Hola, hice el autodiagnóstico de Ciframática:\n' + Q.map((q, i) => '- ' + q[0] + ' ' + q[1][ans[i]]).join('\n') + '\nNivel: ' + LV[lv];
-    box.innerHTML = `
-      <div class="quiz-anim" style="display:flex;flex-direction:column;gap:16px;">
-        <span class="mono" style="font-size:12px;color:var(--teal);font-weight:600;text-transform:uppercase;">Tu punto de partida</span>
-        <h3 id="qt" tabindex="-1" style="font-size:28px;color:#0E3B36;">${LV[lv]}</h3>
-        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;">
-          ${LV.map((n, i) => `
-            <div style="display:flex;flex-direction:column;gap:5px;">
-              <i style="display:block;height:8px;border-radius:4px;background:${i <= lv ? 'linear-gradient(90deg,#22A08E,#2DD4BF)' : '#D6DFDB'};"></i>
-              <span style="font-size:11px;color:var(--ink-muted);line-height:1.3;">${n}</span>
-            </div>
-          `).join('')}
-        </div>
-        <div style="background:#fff;border:1px solid var(--border-light);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:15px;">
-          <span><b>Primer paso:</b> ${STEPS[lv]}</span>
-          <span><b>Tiempo que podrías recuperar:</b> ${['menos de 3', '3 a 7', '7 a 14', '14 o más'][ans[3]]} horas por semana.</span>
-          <span><b>Sobre lo que más te duele:</b> ${PAINS[ans[4]]}</span>
-        </div>
-        <span style="font-size:12.5px;color:var(--ink-muted);">Estimación orientativa: supone automatizar entre 60% y 70% del armado. Se confirma en el diagnóstico.</span>
-        <div style="display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;">
-          <a target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" class="btn btn-primary">${CTAS[ans[5]]}</a>
-          <button type="button" class="btn-link" id="qAgain">Repetir el autodiagnóstico</button>
-        </div>
-      </div>`;
-    $('qAgain').onclick = () => { step = 0; ans = []; quiz(true); };
-  }
-  if (focus) $('qt').focus({ preventScroll: true });
-}
-quiz(false);
-
-// Formulario de contacto
-$('lead').addEventListener('submit', e => {
-  e.preventDefault();
-  const v = id => $(id).value.trim();
-  const msg = `Hola, soy ${v('n')}${v('e') ? ' de ' + v('e') : ''}. Prioridad: ${v('p')}.${v('m') ? ' ' + v('m') : ''}${v('mail') ? ' Correo: ' + v('mail') : ''}`;
-  const url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
-  $('waFallback').href = url;
-  window.open(url, '_blank', 'noopener');
-  $('lead').hidden = true;
-  $('ok').hidden = false;
-});
-$('again').onclick = () => { $('lead').reset(); $('lead').hidden = false; $('ok').hidden = true; };
-
-// Sincronizar enlaces de WhatsApp sin query
-document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
-  if (!a.href.includes('?')) a.href = 'https://wa.me/' + WHATSAPP;
-});
+  const btns = document.querySelectorAll('#filters button');
+  const cards = document.querySelectorAll('#grid .card');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    const f = b.dataset.f;
+    cards.forEach(c => {
+      c.style.display = (f === 'all' || c.dataset.k.split(' ').includes(f)) ? '' : 'none';
+    });
+  }));
 </script>
 </body>
 </html>

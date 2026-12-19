@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Daniel Sierra</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/dashboard.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body class="viz-root" data-proyecto="entregas">
+<div class="wrap">
+  <header class="top">
+    <div>
+      <a class="back" href="../index.html#proyectos">← Volver al portafolio</a>
+      <h1 id="titulo">Cargando…</h1>
+      <p class="sub" id="subtitulo"></p>
+      <p class="upd" id="upd"></p>
+    </div>
+    <div class="filtro" id="filtro" role="group" aria-label="Filtro"></div>
+  </header>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid" id="graficos"></div>
+  <footer>Dashboard generado automáticamente desde el pipeline ETL · <a href="https://github.com/DanielSierraBI/portafolio-datos">ver código</a></footer>
+</div>
+<script src="assets/dashboard.js"></script>
+</body>
+</html>

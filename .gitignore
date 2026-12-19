@@ -1,0 +1,9 @@
+# Datos limpios: se regeneran con `python run_pipeline.py`
+data/processed/
+logs/
+
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+~$*.xlsx
