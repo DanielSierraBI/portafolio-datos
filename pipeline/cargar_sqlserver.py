@@ -79,7 +79,17 @@ def preparar(df: pd.DataFrame) -> pd.DataFrame:
 def cargar(servidor: str = r"(localdb)\MSSQLLocalDB"):
     t0 = time.time()
     with motor(servidor).connect().execution_options(isolation_level="AUTOCOMMIT") as c:
-        c.execute(text(f"IF DB_ID('{BASE}') IS NULL CREATE DATABASE [{BASE}]"))
+        # LocalDB puede "olvidar" una base al reiniciarse aunque sus archivos sigan en disco:
+        # si los archivos existen se vuelve a adjuntar; si no, se crea.
+        if c.execute(text(f"SELECT DB_ID('{BASE}')")).scalar() is None:
+            ruta = c.execute(text("SELECT CAST(SERVERPROPERTY('InstanceDefaultDataPath') AS nvarchar(400))")).scalar()
+            mdf, ldf = f"{ruta}{BASE}.mdf", f"{ruta}{BASE}_log.ldf"
+            existe = c.execute(text("EXEC master.dbo.xp_fileexist :p"), {"p": mdf}).first()[0]
+            if existe:
+                c.execute(text(f"CREATE DATABASE [{BASE}] ON (FILENAME = N'{mdf}'), (FILENAME = N'{ldf}') FOR ATTACH"))
+                log.info("Base %s re-adjuntada desde %s", BASE, mdf)
+            else:
+                c.execute(text(f"CREATE DATABASE [{BASE}]"))
     eng = motor(servidor, BASE)
     with eng.begin() as c:
         for esq in ESQUEMAS.values():
