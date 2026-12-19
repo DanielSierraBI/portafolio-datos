@@ -4,6 +4,7 @@ Orquestador del pipeline.
     python run_pipeline.py                 # ETL + indicadores + reportes (usa data/raw existente)
     python run_pipeline.py --generar       # regenera primero los datos sintéticos
     python run_pipeline.py -p ventas       # solo un proyecto
+    python run_pipeline.py --sql           # además carga todo en SQL Server (LocalDB)
 
 Etapas:
   1. Extracción   data/raw/*          (CSV y Excel crudos)
@@ -38,6 +39,8 @@ def main():
     ap = argparse.ArgumentParser(description="Pipeline ETL del portafolio")
     ap.add_argument("--generar", action="store_true", help="regenerar datos sintéticos antes del ETL")
     ap.add_argument("-p", "--proyecto", choices=list(ETLS), help="ejecutar solo un proyecto")
+    ap.add_argument("--sql", metavar="SERVIDOR", nargs="?", const=r"(localdb)\MSSQLLocalDB",
+                    help=r"cargar el modelo en SQL Server (por defecto (localdb)\MSSQLLocalDB)")
     args = ap.parse_args()
     log = configurar_log()
     t0 = time.time()
@@ -69,6 +72,9 @@ def main():
     if datos:
         out = reportes.generar(datos, calidad, time.time() - t0)
         log.info("Reportes: %s | %s", out["html"].name, out["xlsx"].name)
+    if args.sql and datos:
+        from pipeline.cargar_sqlserver import cargar
+        cargar(args.sql)
     log.info("Pipeline terminado en %.1f s · %d ok · %d con error", time.time() - t0, len(datos), len(fallos))
     if fallos:
         raise SystemExit(1)
