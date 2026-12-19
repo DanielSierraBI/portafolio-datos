@@ -42,8 +42,8 @@ def generar(datos: dict[str, dict], calidad: pd.DataFrame, duracion_s: float) ->
     kpis = pd.DataFrame(filas, columns=["Proyecto", "Indicador", "Valor 2026", "Variación vs 2025", "Unidad variación", "Nota"])
     xlsx = REPORTES / f"reporte_{sello}.xlsx"
     with pd.ExcelWriter(xlsx, engine="openpyxl") as w:
-        kpis.to_excel(w, "KPIs 2026", index=False)
-        calidad.to_excel(w, "Calidad de datos", index=False)
+        kpis.to_excel(w, sheet_name="KPIs 2026", index=False)
+        calidad.to_excel(w, sheet_name="Calidad de datos", index=False)
         for ws in w.book.worksheets:
             for col in ws.columns:
                 ws.column_dimensions[col[0].column_letter].width = min(60, max(12, max(len(str(c.value or "")) for c in col) + 2))
