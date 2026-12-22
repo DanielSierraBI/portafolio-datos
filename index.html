@@ -272,14 +272,26 @@
       </article>
 
       <article class="card" data-k="ml">
-        <div class="thumb"><img src="proyectos/08-modelo-predictivo/img/portada.png" alt="[Nombre de tu modelo predictivo]" onerror="this.replaceWith('Captura pendiente')"></div>
+        <div class="thumb"><img src="proyectos/08-pronostico-demanda/img/portada.png" alt="Pronóstico de demanda a 13 semanas" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
         <div class="body">
-          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-net"/></svg>Modelo predictivo · Python</span>
-          <h3>[Nombre de tu modelo predictivo]</h3>
-          <p>[Qué se predice, con qué datos y para qué decisión. Ejemplo: Random Forest para anticipar fallas de equipos o el consumo de combustible.]</p>
-          <div class="impact"><b>KPIs:</b> [Métrica del modelo: R², MAE, precisión]</div>
-          <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">Random Forest</span></div>
-          <div class="links"><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/08-modelo-predictivo/">Ver caso →</a></div>
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-net"/></svg>Modelo predictivo · Dashboard</span>
+          <h3>Pronóstico de demanda a 13 semanas</h3>
+          <p>Cuánto se va a vender por familia y región en el próximo trimestre, con rango mínimo y máximo para planificar compras. Se probó en meses que el modelo no conocía.</p>
+          <div class="impact"><b>KPIs:</b> Error del pronóstico, demanda esperada, semana pico, sesgo, mejora frente a repetir el año anterior</div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">Random Forest</span><span class="chip">Datos sintéticos</span></div>
+          <div class="links"><a href="dashboards/pronostico.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/08-pronostico-demanda/">Ver código</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-k="fin ml">
+        <div class="thumb"><img src="proyectos/09-riesgo-credito-fraude/img/portada.png" alt="Riesgo de crédito y detección de fraude" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <div class="body">
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Riesgo financiero · Dashboard</span>
+          <h3>Riesgo de crédito y detección de fraude</h3>
+          <p>Morosidad de la cartera, score para aprobar créditos y alertas de transacciones sospechosas, pensado para bancos, cooperativas y empresas que venden a crédito.</p>
+          <div class="impact"><b>KPIs:</b> Cartera en mora, pérdida esperada, impago por banda de riesgo, fraudes detectados, falsas alarmas</div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">SQL Server</span><span class="chip">Datos sintéticos</span></div>
+          <div class="links"><a href="dashboards/riesgo.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/09-riesgo-credito-fraude/">Ver código</a></div>
         </div>
       </article>
 
@@ -290,12 +302,12 @@
 <section id="pipeline">
   <div class="wrap">
     <h2>Pipeline ETL automatizado</h2>
-    <p class="sub">Los 7 dashboards se alimentan de un mismo pipeline en Python que corre solo cada semana con GitHub Actions.</p>
+    <p class="sub">Los 9 dashboards se alimentan de un mismo pipeline en Python que corre solo cada semana con GitHub Actions.</p>
     <div class="flow">
       <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span class="n mono">01 · EXTRACCIÓN</span><h3>Fuentes crudas</h3><p>CSV y 69 archivos Excel por bodega y mes, con encabezados distintos.</p></div>
       <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-etl"/></svg><span class="n mono">02 · LIMPIEZA</span><h3>Reglas de calidad</h3><p>Duplicados, fechas en 3 formatos, textos, números como texto, nulos y reglas de negocio.</p></div>
       <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg><span class="n mono">03 · CARGA</span><h3>Modelo estrella</h3><p>Tablas de hechos y dimensiones listas para Power BI o SQL Server.</p></div>
-      <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg><span class="n mono">04 · INDICADORES</span><h3>KPIs por área</h3><p>OTIF, MTBF, margen, rotación, EBITDA, consumo anómalo y más.</p></div>
+      <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg><span class="n mono">04 · INDICADORES</span><h3>KPIs por área</h3><p>OTIF, MTBF, margen, rotación, EBITDA, pronóstico, morosidad, fraude y más.</p></div>
       <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg><span class="n mono">05 · SALIDAS</span><h3>Dashboards y reportes</h3><p>Dashboards HTML, reporte ejecutivo HTML y Excel con el registro de calidad.</p></div>
     </div>
     <div class="pipe-cta">

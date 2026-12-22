@@ -90,6 +90,8 @@
 
   // tabla equivalente de un gráfico (vista accesible)
   function tablaDeGrafico(g) {
+    const extra = g.banda ? [{ nombre: 'Mínimo', datos: g.banda.min }, { nombre: 'Máximo', datos: g.banda.max }] : [];
+    g = { ...g, series: [...g.series, ...extra] };
     const cols = [{ nombre: '', fmt: 'txt' }, ...g.series.map(s => ({ nombre: s.nombre, fmt: g.fmt }))];
     const filas = g.labels.map((l, i) => [l, ...g.series.map(s => s.datos[i])]);
     return tablaHTML(cols, filas);
@@ -102,13 +104,17 @@
       if (g.tipo === 'linea') return {
         ...base, borderColor: SERIES[i], backgroundColor: SERIES[i], borderWidth: 2, tension: .25,
         pointRadius: g.labels.length > 14 ? 0 : 3, pointHoverRadius: 5, pointHitRadius: 12,
-        pointBorderColor: C.surface, pointBorderWidth: 2, spanGaps: false
+        pointBorderColor: C.surface, pointBorderWidth: 2, spanGaps: false, borderDash: s.punteado ? [6, 4] : []
       };
       let color = SERIES[i];
       if (g.signo) color = s.datos.map(v => (v >= 0) === (g.signo !== 'pos_malo') ? C.pos : C.neg);
       return { ...base, backgroundColor: color, borderRadius: 4, borderSkipped: false, maxBarThickness: 26,
                borderColor: C.surface, borderWidth: g.series.length > 1 ? 1 : 0 };
     });
+    // intervalo (mínimo–máximo) sombreado detrás de las líneas
+    if (g.banda) datasets.push(
+      { label: 'Máximo esperado', data: g.banda.max, borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, tension: .25, fill: '+1', backgroundColor: SERIES[1] + '33', order: 9 },
+      { label: 'Mínimo esperado', data: g.banda.min, borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, tension: .25, fill: false, backgroundColor: SERIES[1] + '33', order: 9 });
     const ejeValor = {
       grid: { color: C.grid, drawTicks: false }, border: { display: false },
       ticks: { padding: 6, callback: v => fmt(v, g.fmt, true), maxTicksLimit: 6 }
@@ -122,7 +128,7 @@
         responsive: true, maintainAspectRatio: false, indexAxis: horizontal ? 'y' : 'x',
         interaction: { mode: 'index', intersect: false, axis: horizontal ? 'y' : 'x' },
         scales: horizontal ? { x: ejeValor, y: ejeCat } : { x: ejeCat, y: { ...ejeValor, beginAtZero: g.tipo !== 'linea' || ['usd', 'num'].includes(g.fmt) } },
-        plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmt(c.raw, g.fmt)}` } } }
+        plugins: { tooltip: { filter: c => c.raw !== null, callbacks: { label: c => ` ${c.dataset.label}: ${fmt(c.raw, g.fmt)}` } } }
       },
       plugins: [crosshair]
     });

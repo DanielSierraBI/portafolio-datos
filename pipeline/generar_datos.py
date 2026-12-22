@@ -1,5 +1,5 @@
 """
-Generador de datos sintéticos para los 7 proyectos del portafolio.
+Generador de datos sintéticos para los 9 proyectos del portafolio.
 
 Produce archivos CRUDOS en data/raw/, con los problemas típicos de datos reales
 (para que el ETL tenga trabajo de verdad):
@@ -414,9 +414,191 @@ def gen_consumo():
     guardar(deq.drop(columns="factor_desgaste"), "consumo", "equipos.csv")
 
 
+# ----------------------------------------------------------------------------
+# 08 · Pronóstico: demanda diaria por familia y región, 4 años de historia
+# ----------------------------------------------------------------------------
+FERIADOS = ["01-01", "05-01", "05-24", "08-10", "10-09", "11-02", "11-03", "12-25"]           # fijos (Ecuador)
+FERIADOS_MOVILES = ["2023-02-20", "2023-02-21", "2023-04-07", "2024-02-12", "2024-02-13", "2024-03-29",
+                    "2025-03-03", "2025-03-04", "2025-04-18", "2026-02-16", "2026-02-17", "2026-04-03",
+                    "2027-02-08", "2027-02-09", "2027-03-26"]                                   # carnaval y viernes santo
+
+
+def gen_pronostico():
+    global rng
+    rng = np.random.default_rng(SEMILLA + 8)   # semilla propia: no altera los datos de los otros proyectos
+    # el calendario llega 13 semanas más allá del corte: feriados y promociones futuras ya se conocen
+    cal = pd.DataFrame({"fecha": pd.date_range("2023-01-02", "2027-02-28", freq="D")})
+    cal["feriado"] = (cal.fecha.dt.strftime("%m-%d").isin(FERIADOS) | cal.fecha.dt.strftime("%Y-%m-%d").isin(FERIADOS_MOVILES)).astype(int)
+    familias = {  # base diaria, crecimiento anual, amplitud estacional, mes pico, efecto promo, ruido
+        "Bebidas": (520, .06, .22, 2, .30, .10), "Lácteos": (410, .03, .05, 9, .18, .07),
+        "Snacks": (300, .10, .10, 12, .35, .11), "Limpieza": (230, .02, .04, 1, .28, .09),
+        "Cuidado personal": (180, .07, .12, 12, .25, .10)}
+    regiones = {"Costa": 1.35, "Sierra": 1.05, "Austro": .55, "Oriente": .30}
+    promos = []
+    for fam in familias:                       # 9 promociones por año, de 7 días
+        for anio in range(2023, 2028):
+            for sem in sorted(rng.choice(52, 9, replace=False)):
+                ini = pd.Timestamp(f"{anio}-01-02") + pd.Timedelta(weeks=int(sem))
+                promos.append([fam, ini, ini + pd.Timedelta(days=6)])
+    promos = pd.DataFrame(promos, columns=["familia", "inicio", "fin"])
+    promos = promos[promos.inicio <= cal.fecha.max()]
+    hist = cal[cal.fecha <= FECHA_FIN]
+    n = len(hist)
+    dow = np.array([.92, .90, .95, 1.0, 1.18, 1.25, .80])[hist.fecha.dt.dayofweek]
+    t = np.arange(n) / 365.25
+    partes = []
+    for fam, (base, crec, amp, pico, ef, ruido) in familias.items():
+        enp = np.zeros(n, bool)
+        for pr in promos[promos.familia == fam].itertuples():
+            enp |= hist.fecha.between(pr.inicio, pr.fin).to_numpy()
+        comun = np.convolve(rng.normal(0, .035, n + 20), np.ones(21) / 4.6, "valid")  # vaivén compartido entre regiones
+        for reg, peso in regiones.items():
+            dic = np.where((hist.fecha.dt.month == 12) & (hist.fecha.dt.day >= 10), 1.22, 1.0)
+            y = base * peso * (1 + crec) ** t * estacional(pd.DatetimeIndex(hist.fecha), amp, pico) * dow * dic
+            y = y * (1 + ef * enp) * np.where(hist.feriado == 1, .62, 1) * (1 + comun) * rng.normal(1, ruido, n)
+            quiebre = rng.random(n) < .004     # quiebres de stock: la venta cae aunque haya demanda
+            y[quiebre] *= rng.uniform(.05, .3, quiebre.sum())
+            partes.append(pd.DataFrame({"fecha": hist.fecha.to_numpy(), "familia": fam, "region": reg,
+                                        "unidades": np.maximum(y, 0).round(0), "quiebre_stock": np.where(quiebre, "SI", "NO")}))
+    df = pd.concat(partes, ignore_index=True)
+    df = meter_nulos(df, ["unidades"], .006)
+    df["fecha"] = ensuciar_fechas(df["fecha"], .05)
+    df["familia"], df["region"] = ensuciar_texto(df["familia"], .04), ensuciar_texto(df["region"], .04)
+    df["unidades"] = ensuciar_numeros(df["unidades"], .02)
+    guardar(duplicar(df, .008), "pronostico", "ventas_diarias.csv")
+    guardar(cal, "pronostico", "calendario.csv")
+    guardar(promos, "pronostico", "promociones.csv")
+
+
+# ----------------------------------------------------------------------------
+# 09 · Riesgo: créditos, comportamiento de pago mensual y transacciones con fraude
+# ----------------------------------------------------------------------------
+def gen_riesgo():
+    global rng
+    rng = np.random.default_rng(SEMILLA + 9)
+    ciudades = np.array(["Guayaquil", "Quito", "Cuenca", "Manta", "Machala", "Ambato", "Santo Domingo", "Loja"])
+    p_ciu = [.30, .26, .10, .08, .08, .07, .07, .04]
+    nc = 5000
+    cli = pd.DataFrame({"id_cliente": [f"CL{i:05d}" for i in range(1, nc + 1)],
+                        "ciudad": rng.choice(ciudades, nc, p=p_ciu),
+                        "ocupacion": rng.choice(["Dependiente", "Independiente", "Comerciante", "Jubilado"], nc, p=[.52, .22, .20, .06]),
+                        "edad": np.clip(rng.normal(41, 12, nc), 19, 78).round(0),
+                        "ingreso_mensual": np.clip(rng.lognormal(6.75, .48, nc), 470, 9000).round(2),
+                        "antiguedad_laboral_meses": np.clip(rng.exponential(58, nc), 1, 420).round(0)})
+    solvencia = rng.normal(0, 1, nc)           # calidad crediticia real, que nadie observa directamente
+
+    # ---- créditos otorgados
+    k = 7000
+    ix = rng.integers(0, nc, k)
+    prod = rng.choice(["Consumo", "Microcrédito", "Vehicular"], k, p=[.55, .33, .12])
+    par = {"Consumo": (8.1, .55, [12, 18, 24, 36], .158), "Microcrédito": (7.7, .60, [12, 18, 24], .205), "Vehicular": (9.55, .28, [36, 48, 60], .148)}
+    monto = np.array([np.exp(rng.normal(par[p][0], par[p][1])) for p in prod]).clip(300, 45000).round(-1)
+    plazo = np.array([rng.choice(par[p][2]) for p in prod])
+    tasa = np.array([par[p][3] for p in prod]) + rng.normal(0, .006, k)
+    i = tasa / 12
+    cuota = monto * i / (1 - (1 + i) ** -plazo)
+    ingreso = cli.ingreso_mensual.to_numpy()[ix]
+    s = solvencia[ix]
+    desem = pd.Timestamp("2024-01-01") + pd.to_timedelta(rng.integers(0, 1034, k), unit="D")   # hasta oct-2026
+    score = np.clip(650 + 115 * (.80 * s + .60 * rng.normal(0, 1, k)), 150, 995).round(0)
+    moras = rng.poisson(np.exp(-1.35 - .75 * s))
+    carga = np.clip(cuota / ingreso + rng.beta(2, 7, k), .03, 1.4)
+    antig = cli.antiguedad_laboral_meses.to_numpy()[ix]
+    cre = pd.DataFrame({"id_credito": [f"CR{j:05d}" for j in range(1, k + 1)], "id_cliente": cli.id_cliente.to_numpy()[ix],
+                        "producto": prod, "canal": rng.choice(["Agencia", "Digital", "Fuerza de ventas"], k, p=[.5, .3, .2]),
+                        "fecha_desembolso": desem, "monto": monto, "plazo_meses": plazo, "tasa_anual": tasa.round(4), "cuota": cuota.round(2),
+                        "garantia": np.where(prod == "Vehicular", "Prendaria", rng.choice(["Sin garantía", "Garante"], k, p=[.7, .3])),
+                        "score_buro": score, "moras_ult_12m": moras, "carga_financiera": carga.round(3)})
+
+    # ---- comportamiento mensual: cadena de estados 0 (al día) → 4 (90+ días)
+    z = (-1.05 * s + 1.5 * (carga - .35) - .0022 * np.minimum(antig, 120) + np.where(prod == "Microcrédito", .35, np.where(prod == "Vehicular", -.45, 0))
+         + np.where(cre.canal == "Digital", .22, 0) + rng.normal(0, .55, k))
+    # en el primer semestre de 2025 se aprobó con más laxitud: esa cosecha sale peor
+    z += np.where((desem >= "2025-01-01") & (desem < "2025-07-01"), .38, 0)
+    sig = lambda x: 1 / (1 + np.exp(-x))
+    est, saldo, en90 = np.zeros(k, int), monto.astype(float).copy(), np.zeros(k, int)
+    vivo = np.ones(k, bool)
+    mes0 = pd.PeriodIndex(desem, freq="M")
+    filas = []
+    for m in pd.period_range("2024-01", "2026-11", freq="M"):
+        mob = (m.year - mes0.year) * 12 + (m.month - mes0.month)
+        act = np.asarray(vivo & (mob >= 0))
+        mov = act & np.asarray(mob >= 1)
+        u = rng.random(k)
+        nuevo = est.copy()
+        p01 = sig(-4.0 + z)
+        nuevo[mov & (est == 0) & (u < p01)] = 1
+        for e, cura, rueda in [(1, .56, .24), (2, .34, .42), (3, .18, .62)]:
+            en = mov & (est == e)
+            pr = np.clip(rueda * (1 + .35 * z), .05, .92)
+            pc = np.clip(cura * (1 - .25 * z), .03, .92 - pr * .5)
+            nuevo[en & (u < pr)] = e + 1
+            nuevo[en & (u >= pr) & (u < pr + pc)] = 0
+        nuevo[mov & (est == 4) & (u < .025)] = 0
+        est = nuevo
+        paga = mov & (est == 0)
+        saldo[paga] = np.maximum(saldo[paga] * (1 + i[paga]) - cuota[paga], 0)
+        en90 = np.where(est == 4, en90 + 1, 0)
+        dias = np.select([est == 0, est == 1, est == 2, est == 3], [0, rng.integers(1, 31, k), rng.integers(31, 61, k), rng.integers(61, 91, k)], 91 + 30 * (en90 - 1))
+        filas.append(pd.DataFrame({"fecha_corte": m.to_timestamp("M").normalize(), "id_credito": cre.id_credito[act], "saldo": saldo[act].round(2), "dias_mora": dias[act]}))
+        vivo &= ~(act & ((saldo < 1) | (en90 >= 9) | (mov & (est == 0) & (rng.random(k) < .006))))   # pagado, castigado o precancelado
+    car = pd.concat(filas, ignore_index=True)
+
+    # ---- transacciones 2026, con tres patrones de fraude
+    nt = 90000
+    it = rng.choice(nc, nt, p=(w := rng.gamma(1.4, 1, nc)) / w.sum())
+    tipico = np.exp(rng.normal(3.35, .55, nc))
+    p_h = np.array([1, .6, .4, .3, .3, .6, 1.6, 3, 4.5, 5.5, 6, 6.5, 7.5, 7, 6, 5.8, 6, 6.8, 7.8, 8, 7, 5, 3.2, 1.8])
+    hora = rng.choice(24, nt, p=p_h / p_h.sum())
+    dia = rng.integers(0, 334, nt)
+    canal = rng.choice(["POS", "E-commerce", "Transferencia", "Cajero"], nt, p=[.46, .22, .22, .10])
+    mt = tipico[it] * np.exp(rng.normal(0, .75, nt)) * np.where(canal == "Transferencia", 2.4, 1)
+    nuevo_d, exterior = rng.random(nt) < .045, rng.random(nt) < .018
+    seg = hora * 3600 + rng.integers(0, 3600, nt)
+    fraude, patron = np.zeros(nt, bool), np.full(nt, "", object)
+    a = rng.choice(nt, 270, replace=False)     # toma de cuenta: dispositivo nuevo, transferencia alta, de noche
+    canal[a] = rng.choice(["Transferencia", "E-commerce"], 270, p=[.75, .25])
+    mt[a] = tipico[it[a]] * np.exp(rng.normal(1.9, .7, 270)); nuevo_d[a] = rng.random(270) < .78
+    noche = rng.random(270) < .6
+    seg[a] = np.where(noche, rng.integers(0, 6 * 3600, 270), seg[a])
+    b = rng.choice(np.setdiff1d(np.arange(nt), a), 130, replace=False)   # tarjeta clonada en el exterior
+    canal[b] = rng.choice(["POS", "Cajero", "E-commerce"], 130); exterior[b] = rng.random(130) < .7
+    mt[b] = tipico[it[b]] * np.exp(rng.normal(1.3, .8, 130))
+    fraude[a] = fraude[b] = True; patron[a] = "Toma de cuenta"; patron[b] = "Tarjeta clonada"
+    tx = pd.DataFrame({"id_cliente": cli.id_cliente.to_numpy()[it], "fecha_hora": pd.Timestamp("2026-01-01") + pd.to_timedelta(dia * 86400 + seg, unit="s"),
+                       "canal": canal, "monto": mt, "dispositivo_nuevo": nuevo_d, "exterior": exterior, "fraude": fraude, "patron_fraude": patron})
+    raf = []                                   # prueba de tarjeta: ráfagas de compras pequeñas en minutos
+    for c in rng.choice(nc, 55, replace=False):
+        ini = pd.Timestamp("2026-01-01") + pd.to_timedelta(int(rng.integers(0, 333 * 86400)), unit="s")
+        q = int(rng.integers(3, 7))
+        raf.append(pd.DataFrame({"id_cliente": cli.id_cliente[c], "fecha_hora": ini + pd.to_timedelta(np.cumsum(rng.integers(20, 400, q)), unit="s"),
+                                 "canal": "E-commerce", "monto": rng.uniform(1, 18, q), "dispositivo_nuevo": rng.random(q) < .5,
+                                 "exterior": rng.random(q) < .35, "fraude": True, "patron_fraude": "Prueba de tarjeta"}))
+    tx = pd.concat([tx] + raf, ignore_index=True).sort_values("fecha_hora").reset_index(drop=True)
+    tx.insert(0, "id_transaccion", [f"TX{j:06d}" for j in range(1, len(tx) + 1)])
+    tx["monto"] = tx.monto.clip(1, 12000).round(2)
+    for c in ["dispositivo_nuevo", "exterior", "fraude"]:
+        tx[c] = tx[c].astype(int)
+
+    # ---- ensuciar y guardar
+    cli["ciudad"], cli["ocupacion"] = ensuciar_texto(cli["ciudad"], .06), ensuciar_texto(cli["ocupacion"], .05)
+    cli = meter_nulos(cli, ["antiguedad_laboral_meses"], .03)
+    cre["fecha_desembolso"] = ensuciar_fechas(cre["fecha_desembolso"], .10)
+    cre["producto"], cre["canal"] = ensuciar_texto(cre["producto"], .05), ensuciar_texto(cre["canal"], .05)
+    cre["monto"] = ensuciar_numeros(cre["monto"], .04)
+    cre = meter_nulos(cre, ["score_buro"], .025)
+    tx["canal"] = ensuciar_texto(tx["canal"], .02)
+    tx.loc[rng.random(len(tx)) < .001, "monto"] *= -1      # reversos mal registrados
+    guardar(duplicar(cli, .01), "riesgo", "clientes.csv")
+    guardar(duplicar(cre, .01), "riesgo", "creditos.csv")
+    guardar(duplicar(car, .003), "riesgo", "cartera_mensual.csv")
+    guardar(duplicar(tx, .004), "riesgo", "transacciones.csv")
+
+
 GENERADORES = {
     "gerencial": gen_gerencial, "entregas": gen_entregas, "ventas": gen_ventas, "inventario": gen_inventario,
     "financiero": gen_financiero, "mantenimiento": gen_mantenimiento, "consumo": gen_consumo,
+    "pronostico": gen_pronostico, "riesgo": gen_riesgo,
 }
 
 

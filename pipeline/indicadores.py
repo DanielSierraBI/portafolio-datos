@@ -496,7 +496,197 @@ def ind_consumo(t):
             "vistas": por_anio(c, "fecha", vista)}
 
 
+# ======================================================= 08 PRONÓSTICO
+def _semana(f):
+    return f"{f.day} {MESES[f.month - 1]} {str(f.year)[2:]}"
+
+
+NOMBRES_VAR = {"lag52_rel": "Forma del año anterior", "dias_promo": "Días en promoción", "cos": "Época del año", "sen": "Época del año",
+               "promo_prev": "Promociones del año anterior", "crec": "Crecimiento anual", "corto": "Tendencia del último mes",
+               "h": "Semanas hacia adelante", "feriados": "Feriados", "feriados_prev": "Feriados"}
+
+
+def ind_pronostico(t):
+    sem, fut, bt, info = t["fact_demanda_semanal"], t["fact_pronostico"], t["fact_validacion"], t["modelo_info"].iloc[0]
+    cal = t["dim_calendario_semanal"]
+    imp = t["modelo_variables"].assign(v=lambda d: d.variable.map(NOMBRES_VAR).fillna("Familia de producto")).groupby("v").importancia.sum().sort_values() * 100
+    w = lambda d, c: 100 * (d.real - d[c]).abs().sum() / d.real.sum()
+    ing, gan = "Repetir año anterior", info.ganador
+    otros = [m for m in ["Repetir año anterior", "Año ant. + tendencia", "Random Forest"]]
+
+    def vista(fam):
+        f_ = lambda d: d if fam is None else d[d.familia == fam]
+        s, f, b = f_(sem), f_(fut), f_(bt)
+        nivel = "total" if fam is None else "familia"
+        lo, hi = info[f"{nivel}_min"], info[f"{nivel}_max"]
+        real = s.groupby("semana").demanda.sum().sort_index()
+        pro = f.groupby("semana").pronostico.sum().sort_index()
+        prev = real.reindex(pro.index - pd.Timedelta(weeks=52)).to_numpy()
+        ult = real.iloc[-52:]
+        na = [None] * (len(ult) - 1)
+        g1 = linea("pron", "Demanda semanal y pronóstico a 13 semanas (unidades)", [_semana(x) for x in ult.index.append(pro.index)],
+                   [("Demanda real", list(ult.values) + [None] * len(pro)), ("Pronóstico", na + [ult.iloc[-1]] + list(pro.values))], "num",
+                   nota="Zona sombreada: rango donde cayó 8 de cada 10 veces la demanda real en las pruebas")
+        g1["series"][1]["punteado"] = True
+        g1["banda"] = {"min": na + [r(ult.iloc[-1])] + [r(x * (1 + lo)) for x in pro.values], "max": na + [r(ult.iloc[-1])] + [r(x * (1 + hi)) for x in pro.values]}
+        g1["ancho"] = 2
+        v = b.groupby("semana")[["real", "pronostico"]].sum().sort_index()
+        ex = b[b.pliegue == b.pliegue.max()]
+        errs = [w(ex, m) for m in otros]
+        reg = pd.DataFrame({"Próximas 13 semanas": f.groupby("region").pronostico.sum()})
+        reg["Mismas semanas, año anterior"] = s[s.semana.isin(pro.index - pd.Timedelta(weeks=52))].groupby("region").demanda.sum()
+        reg["Variación %"] = (reg.iloc[:, 0] / reg.iloc[:, 1] - 1) * 100
+        reg["Error del modelo %"] = [w(ex[ex.region == x], "pronostico") for x in reg.index]
+        reg = reg.sort_values("Próximas 13 semanas", ascending=False).reset_index().rename(columns={"region": "Región"})
+        c = f_(cal[cal.semana.isin(pro.index)]).groupby("semana").agg(fe=("feriados", "max"), pr=("dias_promo", lambda x: (x > 0).sum()))
+        plan = pd.DataFrame({"Semana del": [_semana(x) for x in pro.index], "Mínimo": pro.values * (1 + lo), "Pronóstico": pro.values, "Máximo": pro.values * (1 + hi),
+                             "Año anterior": prev, "Feriados": c.fe.values, "Familias en promoción": c.pr.values})
+        pico = pro.idxmax()
+        return {"kpis": [
+                    kpi("Demanda próximas 13 semanas", pro.sum(), "num", np.nansum(prev), nota="unidades, vs las mismas semanas del año anterior"),
+                    kpi("Semana pico", pro.max(), "num", nota=f"semana del {_semana(pico)}"),
+                    kpi("Error del pronóstico", errs[otros.index(gan)], "pct1", nota="por región y semana, en el trimestre de prueba (WAPE)"),
+                    kpi("Error de repetir el año anterior", errs[0], "pct1", nota="la referencia a vencer"),
+                    kpi("Sesgo", 100 * (ex.pronostico.sum() / ex.real.sum() - 1), "pct1s", nota="+ pronostica de más, − pronostica de menos")],
+                "graficos": [g1,
+                    linea("valida", "Prueba: lo que el modelo habría dicho vs lo que pasó", [_semana(x) for x in v.index],
+                          [("Demanda real", v.real.values), ("Pronóstico hecho antes", v.pronostico.values)], "num", nota="Cada trimestre se pronosticó solo con datos anteriores a él"),
+                    barras("modelos", "Error por método (menos es mejor)", otros[::-1], [("Error (WAPE)", errs[::-1])], "pct1", horizontal=True, nota="Último trimestre, que no se usó para elegir el modelo"),
+                    barras("vars", "¿Qué mira el modelo?", imp.index, [("Peso en la decisión", imp.values)], "pct1", horizontal=True, nota="El modelo es uno solo para todas las familias"),
+                    linea("hist", "Historia completa de la demanda semanal", [_semana(x) for x in real.index], [("Demanda", real.values)], "num"),
+                    tabla("region", "Pronóstico por región", reg, {"Próximas 13 semanas": "num", "Mismas semanas, año anterior": "num", "Variación %": "pct1s", "Error del modelo %": "pct1"},
+                          colores={"Variación %": "sube_bueno"}),
+                    tabla("plan", "Plan semanal para compras e inventario", plan, {k: "num" for k in plan.columns[1:]}, nota="Usa el máximo para productos que no pueden faltar y el pronóstico para el resto")]}
+
+    fams = sorted(sem.familia.unique())
+    return {"titulo": "Pronóstico de demanda", "subtitulo": "5 familias de producto · 4 regiones · próximas 13 semanas",
+            "filtro": {"nombre": "Familia", "opciones": ["Todas"] + fams}, "vistas": {"Todas": vista(None), **{x: vista(x) for x in fams}}}
+
+
+# ======================================================= 09 RIESGO Y FRAUDE
+def ind_riesgo(t):
+    car, tx, pe, cre, pru = t["fact_cartera"], t["fact_transacciones"], t["fact_perdida_esperada"], t["dim_credito"], t["modelo_prueba_score"]
+    M = {(a, b): v for a, b, v in t["modelo_metricas"].itertuples(index=False)}
+    fin, ant = car.fecha_corte.max(), car.fecha_corte.max() - pd.DateOffset(years=1)
+    c26, c25 = car[car.fecha_corte == fin], car[car.fecha_corte == ant]
+    par = lambda d, n: 100 * d.saldo[d.dias_mora > n].sum() / d.saldo.sum()
+    por = lambda d, col, n: d.assign(m=d.saldo.where(d.dias_mora > n, 0)).groupby(col)[["m", "saldo"]].sum().pipe(lambda g: 100 * g.m / g.saldo)
+    meses = sorted(car.mes.unique())[6:]                      # los primeros meses tienen muy pocos créditos
+    lm = [etiqueta_mes(m) for m in meses]
+    p30, p90 = por(car, "mes", 30).reindex(meses), por(car, "mes", 90).reindex(meses)
+    vs = f"vs {etiqueta_mes(ant.strftime('%Y-%m'))}"
+    k_mora = [kpi("Cartera total", c26.saldo.sum(), "usd", c25.saldo.sum(), nota=vs),
+              kpi("Cartera con más de 30 días de mora", par(c26, 30), "pct1", par(c25, 30), mejor="down", nota=vs),
+              kpi("Cartera con más de 90 días de mora", par(c26, 90), "pct1", par(c25, 90), mejor="down", nota=vs)]
+    k_pe = kpi("Pérdida esperada", pe.perdida_esperada.sum(), "usd", nota=f"{100 * pe.perdida_esperada.sum() / pe.saldo.sum():.1f} % de la cartera".replace(".", ","))
+    g_mora = linea("par", "Morosidad de la cartera", lm, [("Más de 30 días", p30.values), ("Más de 90 días", p90.values)], "pct1")
+    fr = tx[tx.fraude == 1]
+    fm = fr.groupby("mes").monto.sum()
+    te = tx[tx.periodo == "Prueba"]
+    ftxt = "oct–nov 2026, meses que el modelo no vio"
+
+    # ---- resumen
+    seg = pe.groupby(["producto", "canal"]).agg(n=("saldo", "size"), s=("saldo", "sum"), p=("perdida_esperada", "sum"))
+    seg["mora"] = por(c26, ["producto", "canal"], 30)
+    seg["pp"] = 100 * seg.p / seg.s
+    seg = seg.sort_values("p", ascending=False).reset_index()
+    seg.columns = ["Producto", "Canal", "Créditos", "Saldo", "Pérdida esperada", "Mora > 30 días %", "Pérdida / saldo %"]
+    f_seg = {"Créditos": "num", "Saldo": "usd", "Pérdida esperada": "usd", "Mora > 30 días %": "pct1", "Pérdida / saldo %": "pct1"}
+    pp = pe.groupby("producto").perdida_esperada.sum().sort_values()
+    resumen = {"kpis": k_mora + [k_pe, kpi("Fraude detectado", M["Fraude · modelo", "deteccion"], "pct1", nota=f"de los casos, {ftxt}")],
+               "graficos": [g_mora,
+                            linea("saldo", "Saldo de la cartera", lm, [("Saldo", car.groupby("mes").saldo.sum().reindex(meses).values)], "usd"),
+                            barras("pe", "Pérdida esperada por producto", pp.index, [("Pérdida esperada", pp.values)], "usd", horizontal=True,
+                                   nota="Probabilidad de impago × saldo × parte que no se recupera (supuesto: 60 % consumo, 65 % microcrédito, 35 % vehicular)"),
+                            barras("fm", "Monto en transacciones fraudulentas por mes", [etiqueta_mes(m) for m in fm.index], [("Monto", fm.values)], "usd"),
+                            tabla("seg", "Dónde está el riesgo de crédito", seg, f_seg)]}
+
+    # ---- cartera
+    orden = ["Al día", "1–30", "31–60", "61–90", "Más de 90"]
+    tr = c26.groupby("tramo").saldo.sum().reindex(orden)
+    d0 = cre.set_index("id_credito").fecha_desembolso
+    prim = car[car.dias_mora > 90].groupby("id_credito").meses_vida.min()
+    edad = (fin.year - d0.dt.year) * 12 + fin.month - d0.dt.month
+    coh = pd.Series(np.select([d0 < "2025-01-01", d0 < "2025-07-01", d0 < "2026-01-01"], ["2024", "1.er semestre 2025", "2.º semestre 2025"], ""), index=d0.index)
+    curvas = []
+    for c in ["2024", "1.er semestre 2025", "2.º semestre 2025"]:
+        ids = coh.index[coh == c]
+        tope = edad[ids].min()
+        curvas.append((c, [100 * (prim.reindex(ids) <= m).mean() if m <= tope else np.nan for m in range(3, 19)]))
+    x = car.sort_values(["id_credito", "fecha_corte"]).assign(previo=lambda d: d.groupby("id_credito").tramo.shift())
+    x = x[(x.fecha_corte > fin - pd.DateOffset(months=6)) & x.previo.notna()]
+    mig = (pd.crosstab(x.previo, x.tramo, normalize="index") * 100).reindex(index=orden, columns=orden).fillna(0).reset_index().rename(columns={"previo": "Estaba en"})
+    mig.columns = ["Estaba en"] + ["→ " + o for o in orden]
+    ciu = por(c26, "ciudad", 30).sort_values()
+    rueda = mig.iloc[1]["→ 31–60"]
+    cartera = {"kpis": k_mora + [k_pe, kpi("Pasan de 1–30 a 31–60 días", rueda, "pct1", nota="cada mes, promedio de los últimos 6")],
+               "graficos": [g_mora,
+                            barras("tramos", "Saldo por días de atraso", orden, [("Saldo", tr.values)], "usd"),
+                            linea("cosechas", "Créditos que llegaron a 90 días de mora, según cuándo se otorgaron", [f"mes {m}" for m in range(3, 19)], curvas, "pct1",
+                                  nota="Compara cada grupo a la misma edad. El primer semestre de 2025 se deteriora más rápido"),
+                            barras("ciudad", "Mora de más de 30 días por ciudad", ciu.index, [("Mora", ciu.values)], "pct1", horizontal=True),
+                            tabla("mig", "Migración mensual: de qué tramo a cuál pasan los créditos", mig, {c: "pct1" for c in mig.columns[1:]},
+                                  nota="Cada fila suma 100 %. Promedio de los últimos 6 meses"),
+                            tabla("seg", "Detalle por producto y canal", seg, f_seg)]}
+
+    # ---- score
+    b = pru.groupby("banda").agg(n=("monto", "size"), est=("pd_12m", "mean"), real=("malo_12m", "mean"))
+    co = t["modelo_coeficientes"]
+    co = co[co.peso.abs() > .02].sort_values("peso")
+    sim, orden_b = [], list("ABCDE")
+    for i in range(5):
+        ap = pru[pru.banda.isin(orden_b[:i + 1])]
+        sim.append(["Solo " + orden_b[0] if i == 0 else f"A hasta {orden_b[i]}" + (" (todos)" if i == 4 else ""), 100 * len(ap) / len(pru), ap.monto.sum(), 100 * ap.malo_12m.mean(), ap.malo_12m.sum()])
+    sim = pd.DataFrame(sim, columns=["Bandas que se aprueban", "Solicitudes aprobadas %", "Monto colocado", "Impago real %", "Créditos impagos"])
+    hoy = pe.groupby("banda").agg(n=("saldo", "size"), s=("saldo", "sum"), p=("perdida_esperada", "sum"))
+    score = {"kpis": [kpi("AUC en prueba", M["Score de crédito", "auc"], "dec", nota=f"0,5 es azar; el score de buró por sí solo logra {M['Score de crédito', 'auc_buro']:.2f}".replace("0.", "0,")),
+                      kpi("KS", M["Score de crédito", "ks"], "dec", nota="separación entre buenos y malos pagadores (0 a 100)"),
+                      kpi("Impago en banda A", b.real["A"] * 100, "pct1", nota="las solicitudes más seguras"),
+                      kpi("Impago en banda E", b.real["E"] * 100, "pct1", nota="las solicitudes más riesgosas"),
+                      kpi("Créditos de prueba", len(pru), "num", nota="otorgados de abr a nov 2025")],
+             "graficos": [barras("bandas", "Impago estimado vs real por banda de riesgo", b.index, [("Estimado por el modelo", b.est.values * 100), ("Real a 12 meses", b.real.values * 100)], "pct1",
+                                 nota="Impago: llegar a más de 90 días de mora en los primeros 12 meses"),
+                          barras("saldo_b", "Cartera actual por banda", hoy.index, [("Saldo", hoy.s.values), ("Pérdida esperada", hoy.p.values)], "usd"),
+                          barras("coef", "Qué sube y qué baja el riesgo", co.variable, [("Peso", co.peso.values)], "dec", horizontal=True, signo="pos_malo",
+                                    nota="Rojo: aumenta el riesgo. Azul: lo reduce. Edad y ciudad se excluyeron para no discriminar"),
+                          tabla("sim", "¿Qué pasa si cambio la política de aprobación?", sim, {"Solicitudes aprobadas %": "pct1", "Monto colocado": "usd", "Impago real %": "pct1", "Créditos impagos": "num"},
+                                nota="Simulación sobre los créditos de prueba")]}
+
+    # ---- fraude
+    mo, re_ = [{k: M[f"Fraude · {q}", k] for k in ("deteccion", "precision", "alertas_dia", "monto_detectado", "monto_fraude", "alertas")} for q in ("modelo", "regla")]
+    pat = te[te.fraude == 1].groupby("patron_fraude").agg(m=("alerta", "mean"), r=("alerta_regla", "mean")).sort_values("m") * 100
+    hora = tx.groupby(tx.fecha_hora.dt.hour).fraude.mean() * 100
+    can = (tx.groupby("canal").fraude.mean() * 100).sort_values()
+
+    def motivo(a):
+        m = []
+        if a.ratio_monto > 4: m.append(f"monto {a.ratio_monto:.0f} veces lo habitual")
+        if a.dispositivo_nuevo: m.append("dispositivo nuevo")
+        if a.exterior: m.append("en el exterior")
+        if a.madrugada: m.append("de madrugada")
+        if a.tx_1h >= 2: m.append(f"{a.tx_1h + 1} operaciones en una hora")
+        s = ", ".join(m) or "combinación inusual de señales"
+        return s[0].upper() + s[1:]
+    al = te[te.alerta].nlargest(15, "puntaje")
+    alt = pd.DataFrame({"Fecha": al.fecha_hora.dt.strftime("%Y-%m-%d %H:%M"), "Cliente": al.id_cliente, "Canal": al.canal, "Monto": al.monto, "Habitual": al.mediana_previa, "Puntaje": al.puntaje * 100,
+                        "Por qué se marcó": [motivo(a) for a in al.itertuples()], "Resultado": np.where(al.fraude == 1, "Fraude", "Falsa alarma")})
+    fraude = {"kpis": [kpi("Fraudes detectados", mo["deteccion"], "pct1", nota=ftxt), kpi("Alertas acertadas", mo["precision"], "pct1", nota="las demás son falsas alarmas"),
+                       kpi("Alertas por día", mo["alertas_dia"], "dec", nota="carga de trabajo del equipo revisor"),
+                       kpi("Monto detectado", mo["monto_detectado"], "usd", nota=f"de ${mo['monto_fraude']:,.0f} en fraudes".replace(",", ".")),
+                       kpi("Transacciones con fraude", M["Fraude · modelo", "tasa_base"], "dec", nota="por cada 100")],
+              "graficos": [barras("vs", "Modelo vs regla fija", ["Fraudes detectados", "Alertas acertadas"], [("Modelo", [mo["deteccion"], mo["precision"]]), ("Regla fija", [re_["deteccion"], re_["precision"]])], "pct1",
+                                  nota="Regla: monto 5 veces lo habitual con dispositivo nuevo, compra en el exterior o 3 operaciones en una hora"),
+                           barras("pat", "Detección por tipo de fraude", pat.index, [("Modelo", pat.m.values), ("Regla fija", pat.r.values)], "pct1", horizontal=True),
+                           barras("hora", "Fraude por hora del día", [f"{h}h" for h in hora.index], [("% de transacciones", hora.values)], "dec", nota="% de transacciones que son fraude, ene–nov 2026"),
+                           barras("canal", "Fraude por canal", can.index, [("% de transacciones", can.values)], "dec", horizontal=True, nota="% de transacciones que son fraude, ene–nov 2026"),
+                           tabla("alertas", "Alertas con mayor puntaje", alt, {"Monto": "usd2", "Habitual": "usd2", "Puntaje": "num"}, nota="Una alerta pide revisión humana; no bloquea ni acusa a nadie")]}
+    return {"titulo": "Riesgo de crédito y fraude", "subtitulo": "7.000 créditos · 90 mil transacciones · morosidad, score y alertas",
+            "filtro": {"nombre": "Vista", "opciones": ["Resumen", "Cartera", "Score de crédito", "Fraude"]},
+            "vistas": {"Resumen": resumen, "Cartera": cartera, "Score de crédito": score, "Fraude": fraude}}
+
+
 INDICADORES = {
     "gerencial": ind_gerencial, "entregas": ind_entregas, "ventas": ind_ventas, "inventario": ind_inventario,
     "financiero": ind_financiero, "mantenimiento": ind_mantenimiento, "consumo": ind_consumo,
+    "pronostico": ind_pronostico, "riesgo": ind_riesgo,
 }

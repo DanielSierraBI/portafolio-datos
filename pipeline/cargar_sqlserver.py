@@ -26,7 +26,8 @@ log = logging.getLogger("pipeline")
 
 BASE = "PortafolioDatos"
 ESQUEMAS = {"gerencial": "gerencial", "entregas": "entregas", "ventas": "ventas", "inventario": "inventario",
-            "financiero": "finanzas", "mantenimiento": "mantenimiento", "consumo": "consumo"}
+            "financiero": "finanzas", "mantenimiento": "mantenimiento", "consumo": "consumo",
+            "pronostico": "pronostico", "riesgo": "riesgo"}
 
 VISTAS = {
     # vistas que simplifican el modelo en Power BI y muestran T-SQL en el portafolio
@@ -57,6 +58,32 @@ VISTAS = {
     "consumo.vw_alertas": """
         SELECT fecha, id_equipo, equipo, tipo, zona, recurso, consumo_hora, esperado_hora, exceso_pct
         FROM consumo.fact_consumo WHERE alerta = 1""",
+    "pronostico.vw_real_y_pronostico": """
+        SELECT semana, familia, region, 'Real' AS tipo, demanda AS unidades,
+               CAST(NULL AS float) AS minimo, CAST(NULL AS float) AS maximo
+        FROM pronostico.fact_demanda_semanal
+        UNION ALL
+        SELECT semana, familia, region, 'Pronóstico', pronostico, minimo, maximo
+        FROM pronostico.fact_pronostico""",
+    "riesgo.vw_morosidad_mensual": """
+        SELECT mes, producto, canal, ciudad,
+               COUNT(*) AS creditos, SUM(saldo) AS saldo,
+               SUM(CASE WHEN dias_mora > 30 THEN saldo ELSE 0 END) AS saldo_mora_30,
+               SUM(CASE WHEN dias_mora > 90 THEN saldo ELSE 0 END) AS saldo_mora_90,
+               SUM(CASE WHEN dias_mora > 30 THEN saldo ELSE 0 END) / NULLIF(SUM(saldo), 0) AS morosidad_30
+        FROM riesgo.fact_cartera
+        GROUP BY mes, producto, canal, ciudad""",
+    "riesgo.vw_migracion_mora": """
+        WITH t AS (SELECT id_credito, fecha_corte, tramo,
+                          LAG(tramo) OVER (PARTITION BY id_credito ORDER BY fecha_corte) AS tramo_anterior
+                   FROM riesgo.fact_cartera)
+        SELECT fecha_corte, tramo_anterior, tramo, COUNT(*) AS creditos
+        FROM t WHERE tramo_anterior IS NOT NULL
+        GROUP BY fecha_corte, tramo_anterior, tramo""",
+    "riesgo.vw_alertas_fraude": """
+        SELECT id_transaccion, id_cliente, fecha_hora, ciudad, canal, monto, mediana_previa, ratio_monto,
+               dispositivo_nuevo, exterior, tx_1h, puntaje, fraude, patron_fraude, periodo
+        FROM riesgo.fact_transacciones WHERE alerta = 1""",
 }
 
 

@@ -1,6 +1,6 @@
 """
 Reportes automáticos de cada corrida:
-  - reportes/reporte_AAAA-MM-DD.html : resumen ejecutivo de los 7 proyectos + calidad de datos
+  - reportes/reporte_AAAA-MM-DD.html : resumen ejecutivo de los 9 proyectos + calidad de datos
   - reportes/reporte_AAAA-MM-DD.xlsx : KPIs y registro de calidad en Excel
   - reportes/ultimo.html             : copia del más reciente (enlace fijo para la web)
 """
@@ -14,7 +14,8 @@ import pandas as pd
 from pipeline.config import REPORTES
 
 ARCHIVO_DASH = {"gerencial": "gerencial", "entregas": "entregas", "ventas": "ventas", "inventario": "inventario",
-                "financiero": "financiero", "mantenimiento": "mantenimiento", "consumo": "consumo"}
+                "financiero": "financiero", "mantenimiento": "mantenimiento", "consumo": "consumo",
+                "pronostico": "pronostico", "riesgo": "riesgo"}
 
 
 def fmt(v, f):

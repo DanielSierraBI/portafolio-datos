@@ -196,9 +196,96 @@ def etl_consumo():
     return {"fact_consumo": c, "dim_equipo": eq, "dim_precios": pr}
 
 
+# ---------------------------------------------------------------- 08 pronóstico
+def etl_pronostico():
+    from pipeline.modelos import pronostico_demanda
+    p = "pronostico"
+    lim = (Limpiador(leer_csv(p, "ventas_diarias.csv"), p, "fact_demanda")
+           .fechas(["fecha"]).texto(["familia", "region", "quiebre_stock"]).numeros(["unidades"])
+           .duplicados(["fecha", "familia", "region"]))
+    d = lim.df.sort_values(["familia", "region", "fecha"]).reset_index(drop=True)
+    cal = leer_csv(p, "calendario.csv")
+    cal["fecha"], cal["feriado"] = pd.to_datetime(cal.fecha), cal.feriado.astype(int)
+    pro = leer_csv(p, "promociones.csv")
+    pro[["inicio", "fin"]] = pro[["inicio", "fin"]].apply(pd.to_datetime)
+    promo = pd.concat([pd.DataFrame({"familia": x.familia, "fecha": pd.date_range(x.inicio, x.fin)}) for x in pro.itertuples()]).assign(promo=1)
+    cal_f = cal.merge(pd.DataFrame({"familia": sorted(d.familia.unique())}), how="cross").merge(promo, on=["familia", "fecha"], how="left").fillna({"promo": 0})
+    d = d.merge(cal_f, on=["familia", "fecha"], how="left")
+    # venta ≠ demanda: en un quiebre de stock (o lectura nula) se estima con las semanas vecinas del mismo día
+    d["dow"] = d.fecha.dt.dayofweek
+    sin_dato, quiebre = d.unidades.isna(), d.quiebre_stock.str.upper() == "SI"
+    d["demanda"] = d.unidades.where(~(sin_dato | quiebre))
+    vecina = d.groupby(["familia", "region", "dow"]).demanda.transform(lambda s: s.rolling(9, min_periods=3, center=True).median())
+    d["demanda"] = d.demanda.fillna(vecina)
+    CAL.anotar(p, "fact_demanda", "Ventas nulas estimadas (mediana del mismo día de la semana)", int(sin_dato.sum()), len(d))
+    CAL.anotar(p, "fact_demanda", "Quiebres de stock corregidos a demanda", int((quiebre & ~sin_dato).sum()), len(d))
+    # semanas de lunes a domingo; la última semana incompleta se descarta
+    lunes = lambda f: f - pd.to_timedelta(f.dt.dayofweek, unit="D")
+    d["semana"], cal_f["semana"] = lunes(d.fecha), lunes(cal_f.fecha)
+    sem = d.groupby(["semana", "familia", "region"], as_index=False).agg(demanda=("demanda", "sum"), venta=("unidades", "sum"), dias=("fecha", "nunique"))
+    sem = sem[sem.dias == 7].drop(columns="dias")
+    cal_s = cal_f.groupby(["semana", "familia"], as_index=False).agg(feriados=("feriado", "sum"), dias_promo=("promo", "sum"))
+    fut, bt, met, imp, info = pronostico_demanda(sem, cal_s)
+    return {"fact_demanda": d.drop(columns=["dow"]), "fact_demanda_semanal": sem, "fact_pronostico": fut, "fact_validacion": bt,
+            "modelo_metricas": met, "modelo_variables": imp.rename_axis("variable").reset_index(name="importancia"),
+            "modelo_info": pd.DataFrame([{"ganador": info["ganador"], **{f"{k}_{x}": v for k, q in info["q"].items() if isinstance(q, tuple) for x, v in zip(["min", "max"], q)},
+                                          **{k: v for k, v in info["q"].items() if not isinstance(v, tuple)}}]),
+            "dim_calendario_semanal": cal_s}
+
+
+# ---------------------------------------------------------------- 09 riesgo
+# Pérdida si el crédito cae (LGD): supuestos ilustrativos, se reemplazan con el historial de recuperación de cada entidad
+LGD = {"Consumo": .60, "Microcrédito": .65, "Vehicular": .35}
+
+
+def etl_riesgo():
+    from pipeline.modelos import score_credito, detectar_fraude
+    p = "riesgo"
+    cli = (Limpiador(leer_csv(p, "clientes.csv"), p, "dim_cliente").duplicados(["id_cliente"]).texto(["ciudad", "ocupacion"])
+           .numeros(["edad", "ingreso_mensual", "antiguedad_laboral_meses"]).df)
+    cre = (Limpiador(leer_csv(p, "creditos.csv"), p, "dim_credito").duplicados(["id_credito"]).fechas(["fecha_desembolso"]).texto(["producto", "canal"])
+           .numeros(["monto"]).df)
+    num = ["plazo_meses", "tasa_anual", "cuota", "score_buro", "moras_ult_12m", "carga_financiera"]
+    cre[num] = cre[num].astype(float)
+    CAL.anotar(p, "dim_credito", "Score de buró ausente (el modelo usa la mediana)", int(cre.score_buro.isna().sum()), len(cre))
+    cre = cre.merge(cli, on="id_cliente", how="left").sort_values("id_credito").reset_index(drop=True)
+    car = (Limpiador(leer_csv(p, "cartera_mensual.csv"), p, "fact_cartera").duplicados(["fecha_corte", "id_credito"]).fechas(["fecha_corte"])
+           .numeros(["saldo", "dias_mora"]).df)
+    car = car.merge(cre[["id_credito", "producto", "canal", "ciudad", "fecha_desembolso", "monto"]], on="id_credito", how="left").sort_values(["id_credito", "fecha_corte"])
+    car["mes"] = mes(car.fecha_corte)
+    car["meses_vida"] = (car.fecha_corte.dt.year - car.fecha_desembolso.dt.year) * 12 + car.fecha_corte.dt.month - car.fecha_desembolso.dt.month
+    car["tramo"] = pd.cut(car.dias_mora, [-1, 0, 30, 60, 90, 1e6], labels=["Al día", "1–30", "31–60", "61–90", "Más de 90"]).astype(str)
+    # objetivo del modelo: ¿llegó a 90+ días en sus primeros 12 meses? Solo se conoce si ya pasaron 12 meses
+    malo = car[(car.meses_vida <= 12) & (car.dias_mora > 90)].id_credito.unique()
+    fin = car.fecha_corte.max()
+    cre["malo_12m"] = cre.id_credito.isin(malo).astype(int)
+    cre["observado_12m"] = ((fin.year - cre.fecha_desembolso.dt.year) * 12 + fin.month - cre.fecha_desembolso.dt.month) >= 12
+    pds, prueba, met, coef = score_credito(cre)
+    cre = cre.merge(pds, on="id_credito")
+    # pérdida esperada del último corte = PD × LGD × saldo (si ya pasó de 90 días, PD = 100 %)
+    ult = car[car.fecha_corte == fin].merge(cre[["id_credito", "pd_12m", "banda"]], on="id_credito")
+    ult["pd"] = np.where(ult.dias_mora > 90, 1.0, np.where(ult.dias_mora > 0, np.maximum(ult.pd_12m, ult.dias_mora.map(lambda x: .15 if x <= 30 else .45 if x <= 60 else .75)), ult.pd_12m))
+    ult["lgd"] = ult.producto.map(LGD)
+    ult["perdida_esperada"] = ult.pd * ult.lgd * ult.saldo
+
+    lim = (Limpiador(leer_csv(p, "transacciones.csv"), p, "fact_transacciones").duplicados(["id_transaccion"]).fechas(["fecha_hora"]).texto(["canal"])
+           .numeros(["monto", "dispositivo_nuevo", "exterior", "fraude"]))
+    lim.filtro(lim.df.monto > 0, "Montos negativos (reversos mal registrados)")
+    tx, met_f = detectar_fraude(lim.df)
+    tx = tx.merge(cli[["id_cliente", "ciudad"]], on="id_cliente", how="left")
+    tx["mes"] = mes(tx.fecha_hora)
+    tx["patron_fraude"] = tx.patron_fraude.fillna("")
+    metricas = pd.DataFrame([{"modelo": "Score de crédito", "metrica": k, "valor": v} for k, v in met.items()] +
+                            [{"modelo": f"Fraude · {m}", "metrica": k, "valor": v} for m in ("modelo", "regla") for k, v in met_f[m].items()] +
+                            [{"modelo": "Fraude · modelo", "metrica": k, "valor": met_f[k]} for k in ("ap", "umbral", "tasa_base")])
+    return {"fact_cartera": car, "fact_transacciones": tx, "fact_perdida_esperada": ult, "dim_credito": cre, "dim_cliente": cli,
+            "modelo_prueba_score": prueba, "modelo_metricas": metricas, "modelo_coeficientes": coef.rename_axis("variable").reset_index(name="peso")}
+
+
 ETLS = {
     "gerencial": etl_gerencial, "entregas": etl_entregas, "ventas": etl_ventas, "inventario": etl_inventario,
     "financiero": etl_financiero, "mantenimiento": etl_mantenimiento, "consumo": etl_consumo,
+    "pronostico": etl_pronostico, "riesgo": etl_riesgo,
 }
 
 
