@@ -5,7 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daniel Sierra · Analista de Datos</title>
 <meta name="description" content="Portafolio de Daniel Sierra, analista de datos en Guayaquil: dashboards en Power BI, pipelines ETL con Python y SQL Server, y modelos predictivos.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://danielsierrabi.github.io/portafolio-datos/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Daniel Sierra, analista de datos">
+<meta property="og:description" content="9 dashboards interactivos, un pipeline ETL automatizado y su código. Power BI, SQL Server y Python.">
+<meta property="og:url" content="https://danielsierrabi.github.io/portafolio-datos/">
+<meta property="og:image" content="https://danielsierrabi.github.io/portafolio-datos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -32,7 +45,7 @@
     background:radial-gradient(900px 400px at 85% 0%,rgba(45,212,191,.12),transparent 60%)}
   .tag{display:inline-block;font-size:.8rem;color:var(--accent);border:1px solid rgba(45,212,191,.35);
     padding:4px 12px;border-radius:999px;margin-bottom:20px}
-  h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+  h1{font-size:clamp(2.2rem,4.4vw,3.3rem);line-height:1.1;font-weight:800;letter-spacing:-.02em}
   h1 em{font-style:normal;color:var(--accent)}
   .lead{max-width:640px;margin-top:20px;font-size:1.12rem;color:var(--muted)}
   .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
@@ -60,7 +73,7 @@
     padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem}
   .filters button.on{border-color:var(--accent);color:var(--accent)}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:20px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
     overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
   .card:hover{transform:translateY(-3px);border-color:rgba(45,212,191,.45)}
@@ -88,6 +101,15 @@
   footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.85rem}
 
 
+  section{scroll-margin-top:60px}
+  :focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:4px}
+  .hero-g{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .demo{display:block;color:var(--muted);font-size:.9rem}
+  .demo img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin-bottom:12px}
+  .demo:hover img{border-color:var(--accent)}
+  .empresa{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+
   .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
   .ico.lg{width:34px;height:34px}
   .badge{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;
@@ -110,7 +132,12 @@
   @media (max-width:900px){.flow{grid-template-columns:1fr 1fr}.step::after{display:none}}
 
   @media (max-width:760px){
-    nav ul{display:none}
+    nav .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:0;padding-top:12px}
+    nav ul{width:100%;overflow-x:auto;gap:20px;scrollbar-width:none}
+    nav ul a{display:block;padding:11px 0;white-space:nowrap}
+    .hero-g{grid-template-columns:1fr!important}
+    .skills{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.skill{padding:16px;overflow-wrap:break-word;hyphens:auto}.skill .badge{display:none}
+    .filters{flex-wrap:nowrap;overflow-x:auto;margin-right:-24px;padding-right:24px}.filters button{flex:none;min-height:40px}
     .about{grid-template-columns:1fr}
     header{padding:64px 0 48px}
   }
@@ -153,13 +180,17 @@
 
 <header>
   <div class="wrap">
-    <span class="tag mono">● Analista de Datos · Guayaquil, Ecuador</span>
+    <div class="hero-g"><div>
+    <span class="tag mono">Analista de Datos en Guayaquil, Ecuador</span>
     <h1>Convierto datos operativos en <em>decisiones de negocio</em>.</h1>
     <p class="lead">Construyo dashboards, pipelines ETL con Python y SQL Server, y modelos predictivos que ayudan a gerencia y operaciones a ver lo que pasa y actuar a tiempo.</p>
     <div class="cta">
       <a class="btn primary" href="#proyectos">Ver dashboards</a>
       <a class="btn ghost" href="https://github.com/DanielSierraBI" target="_blank" rel="noopener">GitHub</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/disierra23" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    </div>
+    <a class="demo" href="dashboards/pronostico.html"><img src="proyectos/08-pronostico-demanda/img/portada.webp" width="1000" height="562" alt="Dashboard de pronóstico de demanda con rango mínimo y máximo">Abrir el pronóstico de demanda: 13 semanas por familia y región</a>
     </div>
     <div class="stats">
       <div class="stat"><svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg><div><b>Power BI · DAX</b><small>Dashboards gerenciales</small></div></div>
@@ -176,21 +207,21 @@
     <p class="sub">Dashboards de distintas áreas del negocio. Algunos parten de mi trabajo real en el sector acuícola; todos usan datos sintéticos o anonimizados.</p>
 
     <div class="filters" id="filters">
-      <button class="on" data-f="all">Todos</button>
-      <button data-f="ger">Gerencial</button>
-      <button data-f="com">Comercial</button>
-      <button data-f="sc">Cadena de suministro</button>
-      <button data-f="fin">Finanzas</button>
-      <button data-f="ops">Operaciones</button>
-      <button data-f="ml">Modelos predictivos</button>
+      <button class="on" aria-pressed="true" data-f="all">Todos</button>
+      <button aria-pressed="false" data-f="ger">Gerencial</button>
+      <button aria-pressed="false" data-f="com">Comercial</button>
+      <button aria-pressed="false" data-f="sc">Cadena de suministro</button>
+      <button aria-pressed="false" data-f="fin">Finanzas</button>
+      <button aria-pressed="false" data-f="ops">Operaciones</button>
+      <button aria-pressed="false" data-f="ml">Modelos predictivos</button>
     </div>
 
     <div class="grid" id="grid">
 
       <article class="card" data-k="ger">
-        <div class="thumb"><img src="proyectos/01-gerencial-comparativo-2025-2026/img/portada.png" alt="Gestión anual y comparativo 2025 vs 2026" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <a class="thumb" href="dashboards/gerencial.html" tabindex="-1" aria-hidden="true"><img src="proyectos/01-gerencial-comparativo-2025-2026/img/portada.webp" width="1000" height="562" loading="lazy" alt="Gestión anual y comparativo 2025 vs 2026"></a>
         <div class="body">
-          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-brief"/></svg>Dashboard gerencial · Dashboard</span>
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-brief"/></svg>Gerencial</span>
           <h3>Gestión anual y comparativo 2025 vs 2026</h3>
           <p>Resumen ejecutivo para gerencia general: indicadores clave de la división, pedidos por rubro y zona, y variación entre periodos en una sola vista.</p>
           <div class="impact"><b>KPIs:</b> Variación interanual por rubro y zona, top proveedores, cumplimiento del plan</div>
@@ -200,9 +231,9 @@
       </article>
 
       <article class="card" data-k="sc">
-        <div class="thumb"><img src="proyectos/02-tiempos-entrega-supply-chain/img/portada.png" alt="Tiempos de entrega y cumplimiento de pedidos" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <a class="thumb" href="dashboards/entregas.html" tabindex="-1" aria-hidden="true"><img src="proyectos/02-tiempos-entrega-supply-chain/img/portada.webp" width="1000" height="562" loading="lazy" alt="Tiempos de entrega y cumplimiento de pedidos"></a>
         <div class="body">
-          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Cadena de suministro · Dashboard</span>
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Cadena de suministro</span>
           <h3>Tiempos de entrega y cumplimiento de pedidos</h3>
           <p>Seguimiento del ciclo pedido → despacho → entrega para un e-commerce: lead time, entregas a tiempo, retrasos por transportista, ciudad y categoría.</p>
           <div class="impact"><b>KPIs:</b> Lead time promedio, % OTIF (a tiempo y completo), pedidos atrasados, costo de envío</div>
@@ -212,9 +243,9 @@
       </article>
 
       <article class="card" data-k="com">
-        <div class="thumb"><img src="proyectos/03-ventas-retail/img/portada.png" alt="Dashboard comercial de ventas retail" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <a class="thumb" href="dashboards/ventas.html" tabindex="-1" aria-hidden="true"><img src="proyectos/03-ventas-retail/img/portada.webp" width="1000" height="562" loading="lazy" alt="Dashboard comercial de ventas retail"></a>
         <div class="body">
-          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>Comercial · Dashboard</span>
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>Comercial</span>
           <h3>Dashboard comercial de ventas retail</h3>
           <p>Desempeño de ventas por tienda, vendedor, categoría y canal, con comparación contra meta y contra el año anterior.</p>
           <div class="impact"><b>KPIs:</b> Ventas vs meta, ticket promedio, margen bruto, top productos, ventas por canal</div>
@@ -224,9 +255,9 @@
       </article>
 
       <article class="card" data-k="sc">
-        <div class="thumb"><img src="proyectos/04-inventario-proveedores/img/portada.png" alt="Análisis de inventario, compras y proveedores" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <a class="thumb" href="dashboards/inventario.html" tabindex="-1" aria-hidden="true"><img src="proyectos/04-inventario-proveedores/img/portada.webp" width="1000" height="562" loading="lazy" alt="Análisis de inventario, compras y proveedores"></a>
         <div class="body">
-          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Inventario y compras · Dashboard</span>
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Inventario y compras</span>
           <h3>Análisis de inventario, compras y proveedores</h3>
           <p>Movimientos de inventario (entradas, salidas, ajustes), rotación de materiales, stock crítico y desempeño de proveedores en precio y plazo.</p>
           <div class="impact"><b>KPIs:</b> Rotación, días de inventario, stock bajo mínimo, compras por proveedor, variación de precio</div>
@@ -236,9 +267,9 @@
       </article>
 
       <article class="card" data-k="fin">
-        <div class="thumb"><img src="proyectos/05-financiero/img/portada.png" alt="Dashboard financiero" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <a class="thumb" href="dashboards/financiero.html" tabindex="-1" aria-hidden="true"><img src="proyectos/05-financiero/img/portada.webp" width="1000" height="562" loading="lazy" alt="Dashboard financiero"></a>
         <div class="body">
-          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Finanzas · Dashboard</span>
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Finanzas</span>
           <h3>Dashboard financiero</h3>
           <p>Estado de resultados, presupuesto vs real, gastos por centro de costo y flujo de caja mensual, con detalle desde el total hasta la cuenta.</p>
           <div class="impact"><b>KPIs:</b> Ingresos, EBITDA, margen neto, desviación presupuestaria, gasto por centro de costo</div>
@@ -248,9 +279,9 @@
       </article>
 
       <article class="card" data-k="ops">
-        <div class="thumb"><img src="proyectos/06-operatividad-mantenimiento/img/portada.png" alt="Control de operatividad y mantenimiento de maquinaria" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <a class="thumb" href="dashboards/mantenimiento.html" tabindex="-1" aria-hidden="true"><img src="proyectos/06-operatividad-mantenimiento/img/portada.webp" width="1000" height="562" loading="lazy" alt="Control de operatividad y mantenimiento de maquinaria"></a>
         <div class="body">
-          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg>Operaciones · Dashboard</span>
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg>Operaciones</span>
           <h3>Control de operatividad y mantenimiento de maquinaria</h3>
           <p>Disponibilidad de equipos, horas de operación, paradas, mantenimientos preventivos vs correctivos y órdenes pendientes por equipo y zona.</p>
           <div class="impact"><b>KPIs:</b> Disponibilidad %, MTBF, MTTR, cumplimiento del plan preventivo, costo de mantenimiento</div>
@@ -260,9 +291,9 @@
       </article>
 
       <article class="card" data-k="ops">
-        <div class="thumb"><img src="proyectos/07-consumo-combustible-energia/img/portada.png" alt="Monitoreo de consumo de combustible y energía" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <a class="thumb" href="dashboards/consumo.html" tabindex="-1" aria-hidden="true"><img src="proyectos/07-consumo-combustible-energia/img/portada.webp" width="1000" height="562" loading="lazy" alt="Monitoreo de consumo de combustible y energía"></a>
         <div class="body">
-          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>Consumo de recursos · Dashboard</span>
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>Consumo de recursos</span>
           <h3>Monitoreo de consumo de combustible y energía</h3>
           <p>Consumo de diésel y energía eléctrica por equipo, zona y periodo: rendimiento, costo y alertas cuando un consumo se sale de lo normal.</p>
           <div class="impact"><b>KPIs:</b> Galones y kWh por periodo, costo por unidad producida, consumo vs línea base, desvíos</div>
@@ -272,9 +303,9 @@
       </article>
 
       <article class="card" data-k="ml">
-        <div class="thumb"><img src="proyectos/08-pronostico-demanda/img/portada.png" alt="Pronóstico de demanda a 13 semanas" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <a class="thumb" href="dashboards/pronostico.html" tabindex="-1" aria-hidden="true"><img src="proyectos/08-pronostico-demanda/img/portada.webp" width="1000" height="562" loading="lazy" alt="Pronóstico de demanda a 13 semanas"></a>
         <div class="body">
-          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-net"/></svg>Modelo predictivo · Dashboard</span>
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-net"/></svg>Modelo predictivo</span>
           <h3>Pronóstico de demanda a 13 semanas</h3>
           <p>Cuánto se va a vender por familia y región en el próximo trimestre, con rango mínimo y máximo para planificar compras. Se probó en meses que el modelo no conocía.</p>
           <div class="impact"><b>KPIs:</b> Error del pronóstico, demanda esperada, semana pico, sesgo, mejora frente a repetir el año anterior</div>
@@ -284,9 +315,9 @@
       </article>
 
       <article class="card" data-k="fin ml">
-        <div class="thumb"><img src="proyectos/09-riesgo-credito-fraude/img/portada.png" alt="Riesgo de crédito y detección de fraude" onerror="this.replaceWith('Captura pendiente')"><span class="live">● Dashboard en vivo</span></div>
+        <a class="thumb" href="dashboards/riesgo.html" tabindex="-1" aria-hidden="true"><img src="proyectos/09-riesgo-credito-fraude/img/portada.webp" width="1000" height="562" loading="lazy" alt="Riesgo de crédito y detección de fraude"></a>
         <div class="body">
-          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Riesgo financiero · Dashboard</span>
+          <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Riesgo financiero</span>
           <h3>Riesgo de crédito y detección de fraude</h3>
           <p>Morosidad de la cartera, score para aprobar créditos y alertas de transacciones sospechosas, pensado para bancos, cooperativas y empresas que venden a crédito.</p>
           <div class="impact"><b>KPIs:</b> Cartera en mora, pérdida esperada, impago por banda de riesgo, fraudes detectados, falsas alarmas</div>
@@ -356,12 +387,12 @@
   <div class="wrap">
     <h2>¿Hablamos?</h2>
     <p class="sub">Estoy abierto a proyectos de dashboards, automatización y análisis de datos.</p>
-    <p class="sub" style="margin-top:-20px">¿Necesitas esto para tu empresa? Conoce <a href="ciframatica/">Ciframática</a>, mi servicio de dashboards y automatización para negocios.</p>
-    <div class="cta">
+        <div class="cta">
       <a class="btn primary" href="mailto:disierra23@gmail.com">disierra23@gmail.com</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/disierra23" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn ghost" href="https://github.com/DanielSierraBI" target="_blank" rel="noopener">GitHub</a>
     </div>
+    <p class="empresa">¿Necesitas esto para tu empresa? Conoce <a href="ciframatica/">Ciframática</a>, mi servicio de dashboards y automatización para negocios.</p>
   </div>
 </section>
 
@@ -371,8 +402,7 @@
   const btns = document.querySelectorAll('#filters button');
   const cards = document.querySelectorAll('#grid .card');
   btns.forEach(b => b.addEventListener('click', () => {
-    btns.forEach(x => x.classList.remove('on'));
-    b.classList.add('on');
+    btns.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
     const f = b.dataset.f;
     cards.forEach(c => {
       c.style.display = (f === 'all' || c.dataset.k.split(' ').includes(f)) ? '' : 'none';
