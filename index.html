@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daniel Sierra · Analista de Datos</title>
 <meta name="description" content="Portafolio de Daniel Sierra, analista de datos en Guayaquil: dashboards en Power BI, pipelines ETL con Python y SQL Server, y modelos predictivos.">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0c3a45">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://danielsierrabi.github.io/portafolio-datos/">
 <meta property="og:type" content="website">
@@ -17,133 +17,147 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b1220; --panel:#111a2e; --line:#1f2b45; --text:#e6ecf5; --muted:#8fa0bd;
-    --accent:#2dd4bf; --accent2:#f5b942; --radius:14px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  .mono{font-family:"IBM Plex Mono",monospace}
+@font-face{font-family:Schibsted;src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--agua:#5fe3d6;--coral:#ff9478;--txt:#ecf8f6;--gris:#a9c9cb;--linea:rgba(190,240,238,.16);--hondo:#04141c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;background:var(--hondo)}
+/* el fondo es una columna de agua: clara en la superficie, oscura abajo */
+body{font:400 1.0625rem/1.6 Schibsted,system-ui,sans-serif;color:var(--txt);position:relative;overflow-x:clip;
+  background:radial-gradient(70vw 620px at 92% 120px,rgba(70,170,215,.26),transparent 70%),radial-gradient(80vw 800px at 5% 100px,rgba(95,227,214,.20),transparent 70%),
+  linear-gradient(180deg,#0f5560 0,#0b3e4a 700px,#082c38 1500px,#061f2a 55%,#04141c 100%)}
+a{color:var(--agua);text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+.w{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(2.45rem,5.6vw,4.3rem);font-weight:800;max-width:18ch}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:750}
+h3{font-size:1.2rem;font-weight:700}
+.sub{color:var(--gris);max-width:62ch;margin:14px 0 36px}
+section{padding:110px 0;scroll-margin-top:0}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.salto{position:absolute;left:-999px}.salto:focus{left:16px;top:16px;z-index:50;background:var(--txt);color:var(--hondo);padding:10px 16px;border-radius:10px}
 
-  nav{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-  nav .brand{font-weight:700;color:var(--text)}
-  nav .brand span{color:var(--accent)}
-  nav ul{display:flex;gap:22px;list-style:none;font-size:.92rem}
-  nav ul a{color:var(--muted)}
-  nav ul a:hover{color:var(--text);text-decoration:none}
+/* vidrio líquido: desenfoque, brillo en el borde y luz que sigue al cursor */
+.vidrio{--x:30%;--y:0%;position:relative;border-radius:28px;background:linear-gradient(160deg,rgba(200,250,246,.13),rgba(140,215,220,.045) 45%,rgba(200,250,246,.08));
+  -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 1px 0 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(255,255,255,.10),inset 0 0 28px rgba(160,240,235,.07),0 24px 60px -28px rgba(0,14,20,.75)}
+.vidrio::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--x) var(--y),rgba(220,255,252,.16),transparent 70%);opacity:.6;transition:opacity .3s}
+.vidrio:hover::before{opacity:1}
+.refracta{backdrop-filter:url(#refraccion) blur(3px) saturate(1.7)}
 
-  header{padding:96px 0 72px;border-bottom:1px solid var(--line);
-    background:radial-gradient(900px 400px at 85% 0%,rgba(45,212,191,.12),transparent 60%)}
-  .tag{display:inline-block;font-size:.8rem;color:var(--accent);border:1px solid rgba(45,212,191,.35);
-    padding:4px 12px;border-radius:999px;margin-bottom:20px}
-  h1{font-size:clamp(2.2rem,4.4vw,3.3rem);line-height:1.1;font-weight:800;letter-spacing:-.02em}
-  h1 em{font-style:normal;color:var(--accent)}
-  .lead{max-width:640px;margin-top:20px;font-size:1.12rem;color:var(--muted)}
-  .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-  .btn{padding:12px 22px;border-radius:10px;font-weight:600;font-size:.95rem}
-  .btn.primary{background:var(--accent);color:#04201c}
-  .btn.ghost{border:1px solid var(--line);color:var(--text)}
-  .btn:hover{text-decoration:none;opacity:.9}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:650;text-decoration:none;color:var(--txt);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.lleno,.links a:first-child{background:linear-gradient(180deg,#8ff3e8,#46cfc4);color:#032a2c;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+.btn.vidrio{border-radius:999px}
+.acc{display:flex;flex-wrap:wrap;gap:12px}
 
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:56px}
-  .stat{border-left:2px solid var(--accent);padding-left:14px}
-  .stat b{display:block;font-size:1.05rem}
-  .stat small{color:var(--muted)}
+nav{position:sticky;top:14px;z-index:20;height:0}
+nav .vidrio{display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 28px);margin:0 auto;padding:6px;border-radius:999px;background:rgba(10,60,70,.55);overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--txt);text-decoration:none;padding:9px 16px;border-radius:999px;font-size:.95rem;font-weight:550;white-space:nowrap;position:relative}
+nav a:hover{background:rgba(255,255,255,.10)}
+nav a.aqui{background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+nav .yo{font-weight:800}
 
-  section{padding:80px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:1.8rem;margin-bottom:8px}
-  .sub{color:var(--muted);margin-bottom:36px}
+header{position:relative;padding:112px 0 0}
+.quien{color:var(--gris);margin-bottom:18px}
+.lead{font-size:1.2rem;color:#cfe5e5;max-width:52ch;margin:24px 0 32px}
+.mar{position:relative;overflow:clip;margin-top:-24px;height:min(50vh,420px);min-height:320px}
+.mar canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mar input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y;margin:0}
+.mar input:focus-visible~.lectura{outline:3px solid var(--coral);outline-offset:3px}
+.lectura{position:absolute;left:0;top:0;padding:14px 20px;border-radius:22px;pointer-events:none;width:252px;font-size:.92rem;line-height:1.4;color:#d5eceb;will-change:transform}
+.lectura b{display:block;font-size:1.7rem;letter-spacing:-.02em;line-height:1.2;color:#fff}
+.pie{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--gris);font-size:.95rem;padding-top:18px}
+.pie i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:8px;vertical-align:4px;background:var(--agua)}
+.pie i.c{background:var(--coral)}
 
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-  .skill{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-  .skill h3{font-size:1rem;margin-bottom:8px}
-  .skill p{color:var(--muted);font-size:.92rem}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font:inherit;font-size:.95rem;font-weight:550;color:var(--gris);background:rgba(200,250,246,.06);border:0;box-shadow:inset 0 0 0 1px var(--linea);min-height:42px;padding:0 17px;border-radius:999px;cursor:pointer}
+.filters button:hover{color:var(--txt)}
+.filters button.on{background:var(--txt);color:#07313b;box-shadow:none}
+.lista{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px}
+.card{display:flex;flex-direction:column;overflow:hidden}
+.thumb{display:block;margin:10px 10px 0;border-radius:20px;overflow:hidden}
+.thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.body{padding:22px 28px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.kind{display:flex;align-items:center;gap:8px;color:var(--coral);font-weight:600;font-size:.95rem}
+.card h3{font-size:1.5rem}
+.card p,.impact{color:#c6dedf;max-width:68ch}
+.impact b{color:var(--txt)}
+.chips{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--gris);font-size:.92rem}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:auto;padding-top:8px;font-weight:600}
+.links a:first-child{text-decoration:none;padding:11px 22px;border-radius:999px}
+@media(min-width:900px){
+  .js .explora{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:28px;align-items:start}
+  .js .lista{display:flex;flex-direction:column;position:relative}
+  .lista button{font:600 1.05rem/1.3 Schibsted,sans-serif;text-align:left;color:var(--gris);background:none;border:0;border-bottom:1px solid var(--linea);padding:14px 18px;cursor:pointer;position:relative;transition:color .15s}
+  .lista button:hover{color:var(--txt)}
+  .lista button[aria-selected=true]{color:#fff}
+  .gota{position:absolute;left:0;right:0;top:0;height:50px;border-radius:18px;pointer-events:none;transition:transform .42s cubic-bezier(.3,1.35,.5,1),height .3s}
+  .js .grid{display:grid;grid-template-columns:minmax(0,1fr)}
+  .js .card{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .25s}
+  .js .card.ver{visibility:visible;opacity:1}
+}
+.lista button[hidden]{display:none}
 
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-  .filters button{background:transparent;border:1px solid var(--line);color:var(--muted);
-    padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem}
-  .filters button.on{border-color:var(--accent);color:var(--accent)}
+.tubo{display:grid;grid-template-columns:repeat(5,1fr);padding:7px;border-radius:999px;margin-bottom:22px}
+.tubo button{font:600 1rem Schibsted,sans-serif;color:var(--gris);background:none;border:0;min-height:46px;border-radius:999px;cursor:pointer;position:relative;z-index:1}
+.tubo button[aria-selected=true]{color:#07313b}
+.tubo .burb{position:absolute;top:7px;bottom:7px;left:7px;width:calc((100% - 14px)/5);border-radius:999px;background:linear-gradient(180deg,#fff,#c9f3ef);box-shadow:0 6px 18px -6px rgba(0,20,26,.6);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.etapa{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;padding:36px;min-height:430px;align-items:center}
+.etapa h3{font-size:1.7rem;margin-bottom:12px}.etapa p{color:#c6dedf}
+.dato{overflow-x:auto}
+.dato table{border-collapse:collapse;width:100%;font-size:.98rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dato th{font-weight:500;color:var(--gris);text-align:left}
+.dato th,.dato td{padding:7px 14px 7px 0;border-bottom:1px solid var(--linea)}
+.dato td:last-child,.dato th:last-child{text-align:right;padding-right:0}
+.mal{color:var(--coral);font-weight:650}.bien{color:var(--agua);font-weight:650}
+.fuera td{text-decoration:line-through;color:var(--gris)}
+.cifra{font-size:clamp(3rem,7vw,5rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+#pipeline .acc{margin-top:26px}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:20px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-    overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-  .card:hover{transform:translateY(-3px);border-color:rgba(45,212,191,.45)}
-  .thumb{aspect-ratio:16/9;background:#0e1628;display:flex;align-items:center;justify-content:center;
-    border-bottom:1px solid var(--line);color:var(--muted);font-size:.8rem;overflow:hidden}
-  .thumb img{width:100%;height:100%;object-fit:cover}
-  .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
-  .kind{font-size:.75rem;color:var(--accent2);text-transform:uppercase;letter-spacing:.08em}
-  .card h3{font-size:1.12rem;line-height:1.3}
-  .card p{color:var(--muted);font-size:.92rem}
-  .impact{font-size:.88rem;background:rgba(45,212,191,.07);border-left:2px solid var(--accent);padding:8px 12px;border-radius:4px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
-  .chip{font-size:.75rem;padding:3px 10px;border-radius:999px;background:#18233b;color:#c5d2e8}
-  .links{display:flex;gap:16px;font-size:.88rem;font-weight:600}
+.hab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.hab div{border-top:1px solid var(--linea);padding:22px 0 26px}
+.hab p{color:var(--gris);margin-top:6px}
+.yo2{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
+.yo2 p{color:#c6dedf;margin-top:16px}
+dl{padding:14px 28px}dl div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--linea)}dl div:last-child{border:0}
+dt{color:var(--gris)}dd{font-weight:600;text-align:right}
+.fin{padding:64px;background:radial-gradient(600px 320px at 90% 120%,rgba(255,148,120,.38),transparent 70%),linear-gradient(160deg,rgba(200,250,246,.14),rgba(140,215,220,.05))}
+.fin .empresa{margin-top:36px;color:#c6dedf}
+footer{padding:0 0 48px;color:var(--gris);font-size:.95rem}
 
-  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
-  .about p{color:var(--muted);margin-bottom:14px}
-  .facts{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;font-size:.92rem}
-  .facts div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
-  .facts div:last-child{border:none}
-  .facts span{color:var(--muted)}
-
-  .contact{text-align:center}
-  .contact .cta{justify-content:center}
-  footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.85rem}
-
-
-  section{scroll-margin-top:60px}
-  :focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:4px}
-  .hero-g{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
-  .demo{display:block;color:var(--muted);font-size:.9rem}
-  .demo img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin-bottom:12px}
-  .demo:hover img{border-color:var(--accent)}
-  .empresa{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
-
-  .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-  .ico.lg{width:34px;height:34px}
-  .badge{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-    background:rgba(45,212,191,.09);border:1px solid rgba(45,212,191,.25);color:var(--accent);margin-bottom:14px}
-  .skill .tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-  .stat{display:flex;gap:12px;align-items:flex-start;border-left:none;padding-left:0}
-  .stat .ico{color:var(--accent);margin-top:2px}
-  .kind{display:flex;align-items:center;gap:6px}
-  .kind .ico{width:16px;height:16px}
-  .thumb{position:relative} .thumb img{object-position:top}
-  .thumb .live{position:absolute;top:10px;right:10px;background:rgba(11,18,32,.85);border:1px solid rgba(45,212,191,.4);
-    color:var(--accent);font-size:.72rem;padding:3px 9px;border-radius:999px}
-  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:8px 0 28px}
-  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative}
-  .step:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);color:var(--accent);font-size:1.1rem}
-  .step .n{font-size:.72rem;color:var(--accent2);letter-spacing:.08em}
-  .step h3{font-size:.98rem;margin:6px 0} .step p{color:var(--muted);font-size:.84rem}
-  .step .ico{display:block;color:var(--accent);margin-bottom:8px}
-  .pipe-cta{display:flex;gap:12px;flex-wrap:wrap}
-  @media (max-width:900px){.flow{grid-template-columns:1fr 1fr}.step::after{display:none}}
-
-  @media (max-width:760px){
-    nav .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:0;padding-top:12px}
-    nav ul{width:100%;overflow-x:auto;gap:20px;scrollbar-width:none}
-    nav ul a{display:block;padding:11px 0;white-space:nowrap}
-    .hero-g{grid-template-columns:1fr!important}
-    .skills{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.skill{padding:16px;overflow-wrap:break-word;hyphens:auto}.skill .badge{display:none}
-    .filters{flex-wrap:nowrap;overflow-x:auto;margin-right:-24px;padding-right:24px}.filters button{flex:none;min-height:40px}
-    .about{grid-template-columns:1fr}
-    header{padding:64px 0 48px}
-  }
+@media(max-width:899px){
+  section{padding:92px 0 60px}
+  .etapa,.yo2{grid-template-columns:minmax(0,1fr)}
+  /* en celular los proyectos se deslizan con el dedo */
+  .js .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -28px;padding:4px 28px 24px;scrollbar-width:none}
+  .js .card{flex:0 0 min(86%,440px);scroll-snap-align:center}
+  .card .body{padding:18px 20px 22px}.card h3{font-size:1.3rem}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin-right:-28px;padding-right:28px;scrollbar-width:none}.filters button{flex:none}
+  .etapa{padding:26px 22px;gap:24px;align-items:start}
+  .fin{padding:40px 24px}
+}
+@media(max-width:620px){
+  .w{padding:0 20px}
+  .js .grid{margin:0 -20px;padding:4px 20px 24px}
+  header{padding-top:104px}
+  nav a{padding:9px 11px;font-size:.88rem}nav .yo{display:none}
+  .hab{grid-template-columns:minmax(0,1fr)}
+  .tubo{border-radius:26px;overflow-x:auto;grid-template-columns:repeat(5,104px);scrollbar-width:none}
+  .tubo .burb{width:104px}
+  .dato table{font-size:.88rem}.dato th,.dato td{padding-right:10px}
+  .acc .btn{padding:0 20px}.lectura{width:212px;padding:10px 16px}.lectura b{font-size:1.4rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-transparency:reduce){.vidrio{background:#0e3d49;backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body id="inicio">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <defs>
   <symbol id="i-code" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8h19"/><path d="M7 12.5l2.5 2-2.5 2M12 16.5h4.5"/></symbol>
@@ -164,49 +178,45 @@
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 15.5h6M9 19h4"/></symbol>
   </defs>
 </svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="refraccion" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="1" seed="4" result="n"/><feGaussianBlur in="n" stdDeviation="3" result="s"/><feDisplacementMap in="SourceGraphic" in2="s" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<a class="salto" href="#proyectos">Saltar a los proyectos</a>
 
-<nav>
-  <div class="wrap">
-    <a class="brand mono" href="#">daniel<span>.sierra</span></a>
-    <ul>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#pipeline">Pipeline</a></li>
-      <li><a href="#habilidades">Habilidades</a></li>
-      <li><a href="#sobre-mi">Sobre mí</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
-  </div>
-</nav>
+<nav aria-label="Secciones"><div class="vidrio" data-refracta>
+  <a class="yo" href="#inicio">Daniel Sierra</a>
+  <a href="#proyectos">Proyectos</a>
+  <a href="#pipeline">Pipeline</a>
+  <a href="#habilidades">Habilidades</a>
+  <a href="#sobre-mi">Sobre mí</a>
+  <a href="#contacto">Contacto</a>
+</div></nav>
 
 <header>
-  <div class="wrap">
-    <div class="hero-g"><div>
-    <span class="tag mono">Analista de Datos en Guayaquil, Ecuador</span>
-    <h1>Convierto datos operativos en <em>decisiones de negocio</em>.</h1>
+  <div class="w">
+    <p class="quien">Daniel Sierra, analista de datos en Guayaquil, Ecuador</p>
+    <h1>Convierto datos operativos en decisiones de negocio.</h1>
     <p class="lead">Construyo dashboards, pipelines ETL con Python y SQL Server, y modelos predictivos que ayudan a gerencia y operaciones a ver lo que pasa y actuar a tiempo.</p>
-    <div class="cta">
-      <a class="btn primary" href="#proyectos">Ver dashboards</a>
-      <a class="btn ghost" href="https://github.com/DanielSierraBI" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/disierra23" target="_blank" rel="noopener">LinkedIn</a>
+    <div class="acc">
+      <a class="btn lleno" href="#proyectos">Ver dashboards</a>
+      <a class="btn vidrio" href="https://github.com/DanielSierraBI" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn vidrio" href="https://www.linkedin.com/in/disierra23" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    </div>
-    <a class="demo" href="dashboards/pronostico.html"><img src="proyectos/08-pronostico-demanda/img/portada.webp" width="1000" height="562" alt="Dashboard de pronóstico de demanda con rango mínimo y máximo">Abrir el pronóstico de demanda: 13 semanas por familia y región</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg><div><b>Power BI · DAX</b><small>Dashboards gerenciales</small></div></div>
-      <div class="stat"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg><div><b>SQL Server</b><small>T-SQL, modelado y auditoría</small></div></div>
-      <div class="stat"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><div><b>Python</b><small>ETL, pandas, automatización</small></div></div>
-      <div class="stat"><svg class="ico" aria-hidden="true"><use href="#i-net"/></svg><div><b>Modelos predictivos</b><small>Random Forest, regresión</small></div></div>
-    </div>
+  </div>
+  <div class="mar" id="mar">
+    <canvas id="ola" aria-hidden="true"></canvas>
+    <input id="rango" type="range" min="0" max="64" step="1" aria-label="Recorrer la demanda semana a semana">
+    <div class="lectura vidrio" id="lectura" data-refracta></div>
+  </div>
+  <div class="w pie">
+    <span><i></i>Demanda semanal</span><span><i class="c"></i>Pronóstico a 13 semanas</span>
+    <span>Mueve la lente para leer cada semana. Datos sintéticos del <a href="dashboards/pronostico.html">dashboard de pronóstico</a>.</span>
   </div>
 </header>
 
-<section id="proyectos">
-  <div class="wrap">
-    <h2>Proyectos</h2>
-    <p class="sub">Dashboards de distintas áreas del negocio. Algunos parten de mi trabajo real en el sector acuícola; todos usan datos sintéticos o anonimizados.</p>
-
-    <div class="filters" id="filters">
+<main>
+<section id="proyectos"><div class="w">
+  <h2>Proyectos</h2>
+  <p class="sub">Dashboards de distintas áreas del negocio. Algunos parten de mi trabajo real en el sector acuícola; todos usan datos sintéticos o anonimizados.</p>
+  <div class="filters" id="filters">
       <button class="on" aria-pressed="true" data-f="all">Todos</button>
       <button aria-pressed="false" data-f="ger">Gerencial</button>
       <button aria-pressed="false" data-f="com">Comercial</button>
@@ -215,10 +225,10 @@
       <button aria-pressed="false" data-f="ops">Operaciones</button>
       <button aria-pressed="false" data-f="ml">Modelos predictivos</button>
     </div>
-
+  <div class="explora">
+    <div class="lista" id="lista" role="tablist" aria-label="Proyectos" aria-orientation="vertical"></div>
     <div class="grid" id="grid">
-
-      <article class="card" data-k="ger">
+      <article class="card vidrio" data-k="ger">
         <a class="thumb" href="dashboards/gerencial.html" tabindex="-1" aria-hidden="true"><img src="proyectos/01-gerencial-comparativo-2025-2026/img/portada.webp" width="1000" height="562" loading="lazy" alt="Gestión anual y comparativo 2025 vs 2026"></a>
         <div class="body">
           <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-brief"/></svg>Gerencial</span>
@@ -226,11 +236,10 @@
           <p>Resumen ejecutivo para gerencia general: indicadores clave de la división, pedidos por rubro y zona, y variación entre periodos en una sola vista.</p>
           <div class="impact"><b>KPIs:</b> Variación interanual por rubro y zona, top proveedores, cumplimiento del plan</div>
           <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Time intelligence</span><span class="chip">Python</span></div>
-          <div class="links"><a href="dashboards/gerencial.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/01-gerencial-comparativo-2025-2026/">Ver código</a></div>
+          <div class="links"><a href="dashboards/gerencial.html">Abrir dashboard</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/01-gerencial-comparativo-2025-2026/">Ver código</a></div>
         </div>
       </article>
-
-      <article class="card" data-k="sc">
+      <article class="card vidrio" data-k="sc">
         <a class="thumb" href="dashboards/entregas.html" tabindex="-1" aria-hidden="true"><img src="proyectos/02-tiempos-entrega-supply-chain/img/portada.webp" width="1000" height="562" loading="lazy" alt="Tiempos de entrega y cumplimiento de pedidos"></a>
         <div class="body">
           <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Cadena de suministro</span>
@@ -238,11 +247,10 @@
           <p>Seguimiento del ciclo pedido → despacho → entrega para un e-commerce: lead time, entregas a tiempo, retrasos por transportista, ciudad y categoría.</p>
           <div class="impact"><b>KPIs:</b> Lead time promedio, % OTIF (a tiempo y completo), pedidos atrasados, costo de envío</div>
           <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">SQL Server</span><span class="chip">Datos sintéticos</span></div>
-          <div class="links"><a href="dashboards/entregas.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/02-tiempos-entrega-supply-chain/">Ver código</a></div>
+          <div class="links"><a href="dashboards/entregas.html">Abrir dashboard</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/02-tiempos-entrega-supply-chain/">Ver código</a></div>
         </div>
       </article>
-
-      <article class="card" data-k="com">
+      <article class="card vidrio" data-k="com">
         <a class="thumb" href="dashboards/ventas.html" tabindex="-1" aria-hidden="true"><img src="proyectos/03-ventas-retail/img/portada.webp" width="1000" height="562" loading="lazy" alt="Dashboard comercial de ventas retail"></a>
         <div class="body">
           <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>Comercial</span>
@@ -250,11 +258,10 @@
           <p>Desempeño de ventas por tienda, vendedor, categoría y canal, con comparación contra meta y contra el año anterior.</p>
           <div class="impact"><b>KPIs:</b> Ventas vs meta, ticket promedio, margen bruto, top productos, ventas por canal</div>
           <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Modelo estrella</span><span class="chip">Datos sintéticos</span></div>
-          <div class="links"><a href="dashboards/ventas.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/03-ventas-retail/">Ver código</a></div>
+          <div class="links"><a href="dashboards/ventas.html">Abrir dashboard</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/03-ventas-retail/">Ver código</a></div>
         </div>
       </article>
-
-      <article class="card" data-k="sc">
+      <article class="card vidrio" data-k="sc">
         <a class="thumb" href="dashboards/inventario.html" tabindex="-1" aria-hidden="true"><img src="proyectos/04-inventario-proveedores/img/portada.webp" width="1000" height="562" loading="lazy" alt="Análisis de inventario, compras y proveedores"></a>
         <div class="body">
           <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Inventario y compras</span>
@@ -262,11 +269,10 @@
           <p>Movimientos de inventario (entradas, salidas, ajustes), rotación de materiales, stock crítico y desempeño de proveedores en precio y plazo.</p>
           <div class="impact"><b>KPIs:</b> Rotación, días de inventario, stock bajo mínimo, compras por proveedor, variación de precio</div>
           <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Python</span><span class="chip">pandas</span></div>
-          <div class="links"><a href="dashboards/inventario.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/04-inventario-proveedores/">Ver código</a></div>
+          <div class="links"><a href="dashboards/inventario.html">Abrir dashboard</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/04-inventario-proveedores/">Ver código</a></div>
         </div>
       </article>
-
-      <article class="card" data-k="fin">
+      <article class="card vidrio" data-k="fin">
         <a class="thumb" href="dashboards/financiero.html" tabindex="-1" aria-hidden="true"><img src="proyectos/05-financiero/img/portada.webp" width="1000" height="562" loading="lazy" alt="Dashboard financiero"></a>
         <div class="body">
           <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Finanzas</span>
@@ -274,11 +280,10 @@
           <p>Estado de resultados, presupuesto vs real, gastos por centro de costo y flujo de caja mensual, con detalle desde el total hasta la cuenta.</p>
           <div class="impact"><b>KPIs:</b> Ingresos, EBITDA, margen neto, desviación presupuestaria, gasto por centro de costo</div>
           <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Excel</span><span class="chip">Datos sintéticos</span></div>
-          <div class="links"><a href="dashboards/financiero.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/05-financiero/">Ver código</a></div>
+          <div class="links"><a href="dashboards/financiero.html">Abrir dashboard</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/05-financiero/">Ver código</a></div>
         </div>
       </article>
-
-      <article class="card" data-k="ops">
+      <article class="card vidrio" data-k="ops">
         <a class="thumb" href="dashboards/mantenimiento.html" tabindex="-1" aria-hidden="true"><img src="proyectos/06-operatividad-mantenimiento/img/portada.webp" width="1000" height="562" loading="lazy" alt="Control de operatividad y mantenimiento de maquinaria"></a>
         <div class="body">
           <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg>Operaciones</span>
@@ -286,11 +291,10 @@
           <p>Disponibilidad de equipos, horas de operación, paradas, mantenimientos preventivos vs correctivos y órdenes pendientes por equipo y zona.</p>
           <div class="impact"><b>KPIs:</b> Disponibilidad %, MTBF, MTTR, cumplimiento del plan preventivo, costo de mantenimiento</div>
           <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">SQL Server</span></div>
-          <div class="links"><a href="dashboards/mantenimiento.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/06-operatividad-mantenimiento/">Ver código</a></div>
+          <div class="links"><a href="dashboards/mantenimiento.html">Abrir dashboard</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/06-operatividad-mantenimiento/">Ver código</a></div>
         </div>
       </article>
-
-      <article class="card" data-k="ops">
+      <article class="card vidrio" data-k="ops">
         <a class="thumb" href="dashboards/consumo.html" tabindex="-1" aria-hidden="true"><img src="proyectos/07-consumo-combustible-energia/img/portada.webp" width="1000" height="562" loading="lazy" alt="Monitoreo de consumo de combustible y energía"></a>
         <div class="body">
           <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>Consumo de recursos</span>
@@ -298,11 +302,10 @@
           <p>Consumo de diésel y energía eléctrica por equipo, zona y periodo: rendimiento, costo y alertas cuando un consumo se sale de lo normal.</p>
           <div class="impact"><b>KPIs:</b> Galones y kWh por periodo, costo por unidad producida, consumo vs línea base, desvíos</div>
           <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Python</span><span class="chip">Datos sintéticos</span></div>
-          <div class="links"><a href="dashboards/consumo.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/07-consumo-combustible-energia/">Ver código</a></div>
+          <div class="links"><a href="dashboards/consumo.html">Abrir dashboard</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/07-consumo-combustible-energia/">Ver código</a></div>
         </div>
       </article>
-
-      <article class="card" data-k="ml">
+      <article class="card vidrio" data-k="ml">
         <a class="thumb" href="dashboards/pronostico.html" tabindex="-1" aria-hidden="true"><img src="proyectos/08-pronostico-demanda/img/portada.webp" width="1000" height="562" loading="lazy" alt="Pronóstico de demanda a 13 semanas"></a>
         <div class="body">
           <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-net"/></svg>Modelo predictivo</span>
@@ -310,11 +313,10 @@
           <p>Cuánto se va a vender por familia y región en el próximo trimestre, con rango mínimo y máximo para planificar compras. Se probó en meses que el modelo no conocía.</p>
           <div class="impact"><b>KPIs:</b> Error del pronóstico, demanda esperada, semana pico, sesgo, mejora frente a repetir el año anterior</div>
           <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">Random Forest</span><span class="chip">Datos sintéticos</span></div>
-          <div class="links"><a href="dashboards/pronostico.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/08-pronostico-demanda/">Ver código</a></div>
+          <div class="links"><a href="dashboards/pronostico.html">Abrir dashboard</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/08-pronostico-demanda/">Ver código</a></div>
         </div>
       </article>
-
-      <article class="card" data-k="fin ml">
+      <article class="card vidrio" data-k="fin ml">
         <a class="thumb" href="dashboards/riesgo.html" tabindex="-1" aria-hidden="true"><img src="proyectos/09-riesgo-credito-fraude/img/portada.webp" width="1000" height="562" loading="lazy" alt="Riesgo de crédito y detección de fraude"></a>
         <div class="body">
           <span class="kind"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Riesgo financiero</span>
@@ -322,92 +324,171 @@
           <p>Morosidad de la cartera, score para aprobar créditos y alertas de transacciones sospechosas, pensado para bancos, cooperativas y empresas que venden a crédito.</p>
           <div class="impact"><b>KPIs:</b> Cartera en mora, pérdida esperada, impago por banda de riesgo, fraudes detectados, falsas alarmas</div>
           <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">SQL Server</span><span class="chip">Datos sintéticos</span></div>
-          <div class="links"><a href="dashboards/riesgo.html">Abrir dashboard →</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/09-riesgo-credito-fraude/">Ver código</a></div>
+          <div class="links"><a href="dashboards/riesgo.html">Abrir dashboard</a><a href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/proyectos/09-riesgo-credito-fraude/">Ver código</a></div>
         </div>
       </article>
-
     </div>
   </div>
-</section>
+</div></section>
 
-<section id="pipeline">
-  <div class="wrap">
-    <h2>Pipeline ETL automatizado</h2>
-    <p class="sub">Los 9 dashboards se alimentan de un mismo pipeline en Python que corre solo cada semana con GitHub Actions.</p>
-    <div class="flow">
-      <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span class="n mono">01 · EXTRACCIÓN</span><h3>Fuentes crudas</h3><p>CSV y 69 archivos Excel por bodega y mes, con encabezados distintos.</p></div>
-      <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-etl"/></svg><span class="n mono">02 · LIMPIEZA</span><h3>Reglas de calidad</h3><p>Duplicados, fechas en 3 formatos, textos, números como texto, nulos y reglas de negocio.</p></div>
-      <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg><span class="n mono">03 · CARGA</span><h3>Modelo estrella</h3><p>Tablas de hechos y dimensiones listas para Power BI o SQL Server.</p></div>
-      <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg><span class="n mono">04 · INDICADORES</span><h3>KPIs por área</h3><p>OTIF, MTBF, margen, rotación, EBITDA, pronóstico, morosidad, fraude y más.</p></div>
-      <div class="step"><svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg><span class="n mono">05 · SALIDAS</span><h3>Dashboards y reportes</h3><p>Dashboards HTML, reporte ejecutivo HTML y Excel con el registro de calidad.</p></div>
-    </div>
-    <div class="pipe-cta">
-      <a class="btn primary" href="reportes/ultimo.html">Ver último reporte automático</a>
-      <a class="btn ghost" href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/pipeline" target="_blank" rel="noopener">Ver código del pipeline</a>
-    </div>
+<section id="pipeline"><div class="w">
+  <h2>Sigue una semana de datos</h2>
+  <p class="sub">Los 9 dashboards salen de un mismo pipeline en Python que corre solo cada semana con GitHub Actions. Esto es lo que le pasa a un dato, de principio a fin.</p>
+  <div class="tubo vidrio" id="tubo" role="tablist" aria-label="Etapas del pipeline"><span class="burb" id="burb"></span>
+    <button type="button" role="tab" id="e0" aria-controls="etapa">Extracción</button><button type="button" role="tab" id="e1" aria-controls="etapa">Limpieza</button><button type="button" role="tab" id="e2" aria-controls="etapa">Modelo</button><button type="button" role="tab" id="e3" aria-controls="etapa">Indicador</button><button type="button" role="tab" id="e4" aria-controls="etapa">Salida</button>
   </div>
-</section>
-
-<section id="habilidades">
-  <div class="wrap">
-    <h2>Habilidades</h2>
-    <p class="sub">Herramientas con las que trabajo a diario.</p>
-    <div class="skills">
-      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-bars"/></svg></div><h3>Business Intelligence</h3><p>Power BI, DAX con variables, modelado dimensional, Power Query, diseño de dashboards para gerencia.</p><div class="tools"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span></div></div>
-      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-db"/></svg></div><h3>Bases de datos</h3><p>SQL Server (T-SQL), CTEs, funciones de ventana, consultas eficientes y auditoría de calidad de datos.</p><div class="tools"><span class="chip">SQL Server</span><span class="chip">T-SQL</span></div></div>
-      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-code"/></svg></div><h3>Python</h3><p>pandas, openpyxl, automatización de procesos ETL, limpieza de datos con manejo seguro de nulos.</p><div class="tools"><span class="chip">pandas</span><span class="chip">openpyxl</span><span class="chip">Chart.js</span></div></div>
-      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-net"/></svg></div><h3>Modelos predictivos</h3><p>Random Forest, regresión, evaluación de modelos y traducción de resultados a impacto en el negocio.</p><div class="tools"><span class="chip">scikit-learn</span><span class="chip">Random Forest</span></div></div>
-      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-grid"/></svg></div><h3>Excel avanzado</h3><p>VBA, macros, tablas dinámicas y automatización de reportes recurrentes.</p><div class="tools"><span class="chip">VBA</span><span class="chip">Macros</span></div></div>
-      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-flow"/></svg></div><h3>Automatización</h3><p>Pipelines programados, integración de fuentes y reportes que se generan solos.</p><div class="tools"><span class="chip">GitHub Actions</span><span class="chip">n8n</span></div></div>
-      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-gauge"/></svg></div><h3>Métricas de negocio</h3><p>KPIs operativos, financieros y comerciales: OTIF, MTBF, margen, rotación, cumplimiento de meta.</p><div class="tools"><span class="chip">KPIs</span><span class="chip">OKRs</span></div></div>
-      <div class="skill"><div class="badge"><svg class="ico lg" aria-hidden="true"><use href="#i-etl"/></svg></div><h3>Calidad de datos</h3><p>Duplicados, formatos mezclados, nulos y reglas de negocio, con registro de cada corrección.</p><div class="tools"><span class="chip">Data quality</span><span class="chip">Logs</span></div></div>
-    </div>
+  <div class="etapa vidrio" id="etapa" role="tabpanel"></div>
+  <div class="acc">
+    <a class="btn lleno" href="reportes/ultimo.html">Ver último reporte automático</a>
+    <a class="btn vidrio" href="https://github.com/DanielSierraBI/portafolio-datos/tree/main/pipeline" target="_blank" rel="noopener">Ver código del pipeline</a>
   </div>
-</section>
+</div></section>
 
-<section id="sobre-mi">
-  <div class="wrap about">
-    <div>
-      <h2>Sobre mí</h2>
-      <p class="sub" style="margin-bottom:20px">Licenciado en Gestión de la Información Gerencial.</p>
-      <p>Soy analista de datos en una empresa del sector acuícola en Ecuador. Mi trabajo es tomar información dispersa (archivos Excel por zona, sistemas que no se hablan entre sí, registros manuales) y convertirla en bases limpias y dashboards que la gerencia usa para decidir.</p>
-      <p>Me enfoco en soluciones limpias y escalables: primero auditar la calidad de los datos, luego automatizar lo repetitivo y al final mostrar los indicadores que de verdad mueven la operación.</p>
-    </div>
-    <div class="facts">
-      <div><span>Ubicación</span><b>Guayaquil, Ecuador</b></div>
-      <div><span>Rol</span><b>Analista de Datos</b></div>
-      <div><span>Sector</span><b>Acuicultura / Industria</b></div>
-      <div><span>Formación</span><b>Lic. Gestión de la Información</b></div>
-      <div><span>Universidad</span><b>Universidad de Guayaquil</b></div>
-    </div>
+<section id="habilidades"><div class="w">
+  <h2>Habilidades</h2>
+  <p class="sub">Herramientas con las que trabajo a diario.</p>
+  <div class="hab">
+    <div><h3>Business Intelligence</h3><p>Power BI, DAX con variables, modelado dimensional, Power Query, diseño de dashboards para gerencia.</p></div>
+    <div><h3>Bases de datos</h3><p>SQL Server (T-SQL), CTEs, funciones de ventana, consultas eficientes y auditoría de calidad de datos.</p></div>
+    <div><h3>Python</h3><p>pandas, openpyxl, automatización de procesos ETL, limpieza de datos con manejo seguro de nulos.</p></div>
+    <div><h3>Modelos predictivos</h3><p>Random Forest, regresión, evaluación de modelos y traducción de resultados a impacto en el negocio.</p></div>
+    <div><h3>Excel avanzado</h3><p>VBA, macros, tablas dinámicas y automatización de reportes recurrentes.</p></div>
+    <div><h3>Automatización</h3><p>Pipelines programados, integración de fuentes y reportes que se generan solos.</p></div>
+    <div><h3>Métricas de negocio</h3><p>KPIs operativos, financieros y comerciales: OTIF, MTBF, margen, rotación, cumplimiento de meta.</p></div>
+    <div><h3>Calidad de datos</h3><p>Duplicados, formatos mezclados, nulos y reglas de negocio, con registro de cada corrección.</p></div>
   </div>
-</section>
+</div></section>
 
-<section id="contacto" class="contact">
-  <div class="wrap">
-    <h2>¿Hablamos?</h2>
-    <p class="sub">Estoy abierto a proyectos de dashboards, automatización y análisis de datos.</p>
-        <div class="cta">
-      <a class="btn primary" href="mailto:disierra23@gmail.com">disierra23@gmail.com</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/disierra23" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="https://github.com/DanielSierraBI" target="_blank" rel="noopener">GitHub</a>
-    </div>
-    <p class="empresa">¿Necesitas esto para tu empresa? Conoce <a href="ciframatica/">Ciframática</a>, mi servicio de dashboards y automatización para negocios.</p>
+<section id="sobre-mi"><div class="w yo2">
+  <div>
+    <h2>Sobre mí</h2>
+    <p>Soy analista de datos en una empresa del sector acuícola en Ecuador. Mi trabajo es tomar información dispersa (archivos Excel por zona, sistemas que no se hablan entre sí, registros manuales) y convertirla en bases limpias y dashboards que la gerencia usa para decidir.</p>
+    <p>Me enfoco en soluciones limpias y escalables: primero audito la calidad de los datos, luego automatizo lo repetitivo y al final muestro los indicadores que de verdad mueven la operación.</p>
   </div>
-</section>
+  <dl class="vidrio">
+    <div><dt>Ubicación</dt><dd>Guayaquil, Ecuador</dd></div>
+    <div><dt>Sector</dt><dd>Acuicultura e industria</dd></div>
+    <div><dt>Formación</dt><dd>Licenciado en Gestión de la Información Gerencial</dd></div>
+    <div><dt>Universidad</dt><dd>Universidad de Guayaquil</dd></div>
+  </dl>
+</div></section>
 
-<footer><div class="wrap mono">© 2026 Daniel Sierra · Hecho con HTML y publicado en GitHub Pages</div></footer>
+<section id="contacto"><div class="w"><div class="fin vidrio">
+  <h2>¿Hablamos?</h2>
+  <p class="sub">Estoy abierto a proyectos de dashboards, automatización y análisis de datos.</p>
+  <div class="acc">
+    <a class="btn lleno" href="mailto:disierra23@gmail.com">disierra23@gmail.com</a>
+    <a class="btn vidrio" href="https://www.linkedin.com/in/disierra23" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn vidrio" href="https://github.com/DanielSierraBI" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <p class="empresa">¿Necesitas esto para tu empresa? Conoce <a href="https://ciframatica.netlify.app/">Ciframática</a>, mi servicio de dashboards y automatización para negocios.</p>
+</div></div></section>
+</main>
 
+<footer><div class="w">© 2026 Daniel Sierra</div></footer>
 <script>
-  const btns = document.querySelectorAll('#filters button');
-  const cards = document.querySelectorAll('#grid .card');
-  btns.forEach(b => b.addEventListener('click', () => {
-    btns.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
-    const f = b.dataset.f;
-    cards.forEach(c => {
-      c.style.display = (f === 'all' || c.dataset.k.split(' ').includes(f)) ? '' : 'none';
-    });
-  }));
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nf=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.');
+// La refracción real solo existe en navegadores Chromium; los demás usan el desenfoque normal
+if(navigator.userAgentData)document.querySelectorAll('[data-refracta]').forEach(e=>e.classList.add('refracta'));
+// Luz que sigue al cursor sobre cada vidrio
+addEventListener('pointermove',e=>{const v=e.target.closest?.('.vidrio');if(v){const r=v.getBoundingClientRect();v.style.setProperty('--x',e.clientX-r.left+'px');v.style.setProperty('--y',e.clientY-r.top+'px')}},{passive:true});
+// Menú: marca la sección visible
+const ns=[...document.querySelectorAll('nav a:not(.yo)')];
+const io=new IntersectionObserver(es=>es.forEach(e=>ns.forEach(a=>{if(a.hash==='#'+e.target.id){a.classList.toggle('aqui',e.isIntersecting);if(e.isIntersecting){const n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2})}e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}})),{rootMargin:'-45% 0px -50% 0px'});
+ns.forEach(a=>io.observe(document.querySelector(a.hash)));
+
+// ---------- Portada: la demanda real es la superficie del agua
+(async()=>{
+  const caja=$('mar'),cv=$('ola'),c=cv.getContext('2d'),rg=$('rango'),lec=$('lectura');
+  let g;try{g=(await(await fetch('dashboards/data/pronostico.json')).json()).vistas.Todas.graficos[0]}catch{caja.hidden=true;return}
+  const real=g.series[0].datos,pro=g.series[1].datos,N=g.labels.length,k0=real.filter(v=>v!==null).length-1;
+  const y0=real.map((v,i)=>v??pro[i]),hi=Math.max(...y0,...g.banda.max.filter(Boolean)),lo=Math.min(...y0);
+  let W,H,D,pos=N-11,meta=pos,vis=false,cor=0;const off=document.createElement('canvas'),o=off.getContext('2d');
+  rg.max=N-1;rg.value=pos;
+  const X=i=>i/(N-1)*W,Y=v=>H*.2+(hi-v)/(hi-lo)*H*.34;
+  // misma curva que se dibuja: suave entre semanas, exacta en cada semana
+  const val=p=>{const a=Math.min(Math.floor(p),N-2),t=p-a;let lo=0,hi=1;for(let n=0;n<14;n++){const m=(lo+hi)/2;1.5*m*(1-m)*(1-m)+1.5*m*m*(1-m)+m*m*m<t?lo=m:hi=m}const u=lo;return y0[a]+(y0[a+1]-y0[a])*(3*u*u-2*u*u*u)};
+  function med(){D=Math.min(devicePixelRatio||1,2);W=caja.clientWidth;H=caja.clientHeight;[cv,off].forEach(x=>{x.width=W*D;x.height=H*D})}
+  const curva=(q,f,a=0,b=N-1)=>{for(let i=a;i<=b;i++){const x=X(i),y=f(i);if(i===a)q.lineTo(x,y);else{const m=(X(i-1)+x)/2;q.bezierCurveTo(m,f(i-1),m,y,x,y)}}};
+  function escena(q,t){
+    q.clearRect(0,0,W,H);
+    // capas de agua bajo la superficie: solo decoran; la línea superior es el dato exacto
+    [[0,.5,'#2fb4b3'],[34,.45,'#17808a'],[78,.5,'#0b5563'],[132,.6,'#083743']].forEach(([d,al,co],n)=>{
+      const f=i=>Y(y0[i])+d+(n?Math.sin(i*.42+t*(.5+n*.13)+n*2)*(5+n*3):0);
+      const gr=q.createLinearGradient(0,H*.15,0,H);gr.addColorStop(0,co);gr.addColorStop(1,co+'00');
+      q.globalAlpha=al;q.fillStyle=gr;q.beginPath();q.moveTo(0,H);curva(q,f);q.lineTo(W,H);q.fill()});
+    q.globalAlpha=1;
+    const rf=q.createLinearGradient(X(k0),0,W,0);rf.addColorStop(0,'rgba(255,148,120,.12)');rf.addColorStop(1,'rgba(255,148,120,.45)');
+    q.fillStyle=rf;q.beginPath();q.moveTo(X(k0),Y(y0[k0]));curva(q,i=>Y(g.banda.max[i]),k0);
+    for(let i=N-1;i>=k0;i--){const y=Y(g.banda.min[i]);if(i===N-1)q.lineTo(X(i),y);else{const m=(X(i)+X(i+1))/2;q.bezierCurveTo(m,Y(g.banda.min[i+1]),m,y,X(i),y)}}q.fill();
+    q.lineWidth=2.5;q.lineCap='round';q.strokeStyle='#a5fbf0';q.beginPath();q.moveTo(0,Y(y0[0]));curva(q,i=>Y(y0[i]),0,k0);q.stroke();
+    q.strokeStyle='#ff9478';q.beginPath();q.moveTo(X(k0),Y(y0[k0]));curva(q,i=>Y(y0[i]),k0);q.stroke();
+  }
+  function pinta(ms){
+    o.setTransform(D,0,0,D,0,0);escena(o,quieto?0:ms/1000);
+    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.drawImage(off,0,0);c.setTransform(D,0,0,D,0,0);
+    pos=quieto?meta:pos+(meta-pos)*.16;
+    const R=W<620?40:54,xr=X(pos),x=Math.max(R+4,Math.min(W-R-4,xr)),y=Y(val(pos));
+    // lente: el centro aumenta y el borde comprime, como una gota
+    c.save();c.beginPath();c.arc(x,y,R,0,7);c.clip();c.fillStyle='#0d4a56';c.fillRect(x-R,y-R,2*R,2*R);
+    for(let n=8;n>0;n--){const f=n/8,z=1.75-.95*f**3;c.save();c.beginPath();c.arc(x,y,R*(.6+.4*f),0,7);c.clip();c.translate(x,y);c.scale(z,z);c.fillRect(-R*2,-R*2,R*4,R*4);c.drawImage(off,-x,-y,W,H);c.restore()}
+    let gr=c.createRadialGradient(x-R*.35,y-R*.55,2,x,y,R);gr.addColorStop(0,'rgba(255,255,255,.34)');gr.addColorStop(.45,'rgba(255,255,255,.03)');gr.addColorStop(.86,'rgba(255,255,255,.02)');gr.addColorStop(1,'rgba(225,255,252,.42)');
+    c.fillStyle=gr;c.fillRect(x-R,y-R,2*R,2*R);c.restore();
+    c.lineWidth=1.5;gr=c.createLinearGradient(x-R,y-R,x+R,y+R);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.5,'rgba(255,255,255,.18)');gr.addColorStop(1,'rgba(255,255,255,.7)');c.strokeStyle=gr;c.beginPath();c.arc(x,y,R,0,7);c.stroke();
+    c.fillStyle='#fff';c.beginPath();c.arc(Math.max(6,Math.min(W-6,xr)),y,4.5,0,7);c.fill();
+    const lw=lec.offsetWidth,lh=lec.offsetHeight,izq=x+R+16+lw>W-12;
+    const lx=W<620?Math.max(12,Math.min(W-lw-12,x-lw/2)):izq?x-R-16-lw:x+R+16;
+    lec.style.transform=`translate(${lx}px,${W<620?y+R+14:y-lh/2}px)`;
+    if(vis&&!quieto)cor=requestAnimationFrame(pinta);
+  }
+  function lee(){const i=Math.round(meta),f=i>k0;lec.innerHTML=`Semana del ${g.labels[i]}<b>${nf(y0[i])}</b>${f?`unidades previstas, entre ${nf(g.banda.min[i])} y ${nf(g.banda.max[i])}`:'unidades de demanda'}`;rg.setAttribute('aria-valuetext',lec.textContent)}
+  const pon=i=>{meta=Math.max(0,Math.min(N-1,Math.round(i)));rg.value=meta;lee();if(quieto)pinta(0)};
+  rg.addEventListener('input',()=>pon(+rg.value));
+  caja.addEventListener('pointermove',e=>pon((e.clientX-caja.getBoundingClientRect().left)/W*(N-1)));
+  med();lee();pinta(0);
+  new ResizeObserver(()=>{med();if(quieto)pinta(0)}).observe(caja);
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;cancelAnimationFrame(cor);if(vis&&!quieto)cor=requestAnimationFrame(pinta)}).observe(caja);
+})();
+
+// ---------- Proyectos: lista + vista previa (computador) o tarjetas deslizables (celular)
+const cards=[...document.querySelectorAll('#grid .card')],lista=$('lista'),gota=document.createElement('span');gota.className='gota vidrio';lista.append(gota);
+let act=7;
+const tabs=cards.map((k,i)=>{k.id='p'+i;const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='t'+i;b.setAttribute('aria-controls',k.id);b.textContent=k.querySelector('h3').textContent;b.onclick=()=>elige(i);lista.append(b);return b});
+const ancho=matchMedia('(min-width:900px)');
+function roles(){cards.forEach((k,i)=>{if(ancho.matches){k.setAttribute('role','tabpanel');k.setAttribute('aria-labelledby','t'+i)}else{k.removeAttribute('role');k.removeAttribute('aria-labelledby')}})}
+function mide(){const b=tabs[act];gota.style.height=b.offsetHeight-1+'px';gota.style.transform=`translateY(${b.offsetTop}px)`}
+function elige(i,foco){act=i;tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});cards.forEach((k,j)=>k.classList.toggle('ver',j===i));mide();if(foco)tabs[i].focus()}
+lista.addEventListener('keydown',e=>{const v=tabs.map((b,i)=>i).filter(i=>!tabs[i].hidden),n=v.indexOf(act),d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();elige(v[(n+d+v.length)%v.length],true)}});
+document.querySelectorAll('#filters button').forEach((b,_,t)=>b.onclick=()=>{
+  t.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});const f=b.dataset.f;let p=-1;
+  cards.forEach((k,i)=>{const si=f==='all'||k.dataset.k.split(' ').includes(f);k.style.display=si?'':'none';tabs[i].hidden=!si;if(si&&p<0)p=i});
+  if(tabs[act].hidden)elige(p);else mide();$('grid').scrollTo({left:0})});
+elige(act);roles();ancho.onchange=()=>{roles();mide()};document.fonts.ready.then(mide);addEventListener('resize',mide);
+
+// ---------- Pipeline: la misma semana de datos en cada etapa (filas reales de data/raw/pronostico)
+const D=[['2025-04-07','Sierra','180.0'],['2025/04/08','Sierra','214.0'],['2025-04-09','SIERRA','147,00'],['2025-04-10','Sierra','243.0'],['2025-04-11','Sierra','317.0'],['2025-04-12','Sierra','366.0'],['2025-04-13','Sierra','176.0'],['2025-04-13','Sierra','176.0']];
+const L=[['2025-04-07','180'],['2025-04-08','214'],['2025-04-09','147'],['2025-04-10','243'],['2025-04-11','317'],['2025-04-12','366'],['2025-04-13','176']];
+const m=(t,x)=>x?`<span class="mal">${t}</span>`:t,b=(t,x)=>x?`<span class="bien">${t}</span>`:t;
+const S=[1586,1991,2209,2367,1952,1909,2176,1908,1712,1413,1565,1678,1363,1522,1310,1420,1484,1569,1549,1643];
+const PX=i=>i*21+8,PY=v=>150-(v-1200)/1200*140,cab='<tr><th>Fecha</th><th>Región</th><th>Unidades</th></tr>';
+const E=[
+ ['Llegan los datos como son','Ventas de Cuidado personal en la Sierra durante una semana. Hay una fecha con otro formato, una región en mayúsculas, un número con coma y un domingo repetido.',
+  `<table>${cab}${D.map((r,i)=>`<tr><td>${m(r[0],i===1||i===7)}</td><td>${m(r[1],i===2||i===7)}</td><td>${m(r[2],i===2||i===7)}</td></tr>`).join('')}</table>`],
+ ['Se corrigen y queda registro','Las fechas y los números pasan a un solo formato, los nombres se unifican y el duplicado sale. Cada corrección se cuenta en el registro de calidad.',
+  `<table>${cab}${L.map((r,i)=>`<tr><td>${b(r[0],i===1)}</td><td>${b('Sierra',i===2)}</td><td>${b(r[1],i===2)}</td></tr>`).join('')}<tr class="fuera"><td>2025-04-13</td><td>Sierra</td><td>176</td></tr></table>`],
+ ['Se cargan en un modelo estrella','Los siete días se suman en una fila de la tabla de hechos semanal, lista para Power BI o SQL Server.',
+  `<table><tr><th>Semana</th><th>Familia</th><th>Región</th><th>Demanda</th></tr><tr><td>2025-04-07</td><td>Cuidado personal</td><td>Sierra</td><td><span class="bien">1643</span></td></tr></table>`],
+ ['El número gana contexto','1.643 unidades por sí solas no dicen nada. Frente a las 1.306 de la misma semana de 2024, sí.',`<div class="cifra bien">+25,8 %</div><p>más que la misma semana del año anterior</p>`],
+ ['Y llega a quien decide','La semana se suma a la historia que alimenta el dashboard y el pronóstico, que se actualizan solos cada lunes.',
+  `<svg viewBox="0 0 420 165" role="img" aria-label="Demanda semanal de Cuidado personal en la Sierra, 20 semanas hasta la del 7 de abril de 2025"><path d="M${S.map((v,i)=>PX(i)+' '+PY(v)).join('L')}" fill="none" stroke="#5fe3d6" stroke-width="3" stroke-linejoin="round"/><circle cx="${PX(19)}" cy="${PY(1643)}" r="7" fill="#ff9478"/></svg><p>20 semanas de demanda. El punto es la semana que acabas de ver.</p>`]];
+const et=[...document.querySelectorAll('#tubo button')];
+function etapa(i,foco){et.forEach((x,j)=>{x.setAttribute('aria-selected',i===j);x.tabIndex=i===j?0:-1});$('burb').style.transform=`translateX(${i*100}%)`;
+  $('etapa').setAttribute('aria-labelledby',et[i].id);$('etapa').innerHTML=`<div><h3>${E[i][0]}</h3><p>${E[i][1]}</p></div><div class="dato">${E[i][2]}</div>`;
+  if(foco){et[i].focus({preventScroll:true});const T=$('tubo');T.scrollTo({left:et[i].offsetLeft-T.clientWidth/2+et[i].offsetWidth/2,behavior:quieto?'auto':'smooth'})}}
+et.forEach((x,i)=>x.onclick=()=>etapa(i,true));
+$('tubo').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();etapa((et.findIndex(x=>x.tabIndex===0)+d+5)%5,true)}});
+etapa(0);
 </script>
 </body>
 </html>
